@@ -207,7 +207,7 @@ const LOGO_FUNNELIA = '<svg viewBox="0 0 48 48" role="img"><rect width="48" heig
 function resultatsVierges() {
   const vide = () => Array(NB_ETAPES).fill(0);
   return {
-    nom: "", portefeuille: null, profil: "terrain", exigence: "standard", son: true,
+    nom: "", portefeuille: null, profil: "terrain", exigence: "standard", son: true, enchaine: false,
     meilleurs: { terrain: vide(), sedentaire: vide() },
     etoiles: { terrain: vide(), sedentaire: vide() },
     tentatives: { terrain: vide(), sedentaire: vide() },
@@ -5450,7 +5450,7 @@ const M4 = {
   reflexeRequin: (EN ? "Forcing the signature with a maximum discount, false urgency and extra licences: the customer signs… and leaves at the first renewal. A lasting conversion sizes to the real need, concedes only in exchange for something and signs a customer who stays for years." : "Forcer la signature à coups de remise maximale, de fausse urgence et de licences en trop : le client signe… et part au premier renouvellement. Une conversion durable dimensionne au juste besoin, ne concède que contre contrepartie et signe un client qui reste des années."),
   mode: { terrain: (EN ? "Presentations in a client room" : "Soutenances en salon client"), sedentaire: (EN ? "Video presentations" : "Soutenances en visio") },
   titre: (EN ? "Convert opportunities into customers" : "Convertir les opportunités en clients"),
-  contexte: (EN ? "End of quarter. Three opportunities have passed the demo stage and are waiting for a proposal. You have eight business days to build your proposals, present them, negotiate and follow up until signature." : "Fin de trimestre. Trois opportunités ont passé l'étape de la démonstration et attendent une proposition. Vous avez huit jours ouvrés pour construire vos propositions, les soutenir, négocier et relancer jusqu'à la signature."),
+  contexte: (EN ? "End of quarter. Your opportunities have passed the demo stage and are waiting for a proposal. You have eight business days to build your proposals, present them, negotiate and follow up until signature." : "Fin de trimestre. Vos opportunités ont passé l'étape de la démonstration et attendent une proposition. Vous avez huit jours ouvrés pour construire vos propositions, les soutenir, négocier et relancer jusqu'à la signature."),
   objectifBusiness: (EN ? "Last stage of the funnel: turn opportunities into customers, with a signature that sets up a lasting relationship (CLV is decided from the proposal onwards). Key activities: proposal, negotiation, follow-ups. KPIs: closing rate, customer acquisition cost (CPA), sales cycle, average deal size." : "Dernier étage du tunnel : transformer les opportunités en clients, avec une signature qui prépare une relation durable (la CLV se joue dès la proposition). Activités clés : proposition, négociation, relances. Indicateurs : taux de closing, coût d'acquisition (CPA), cycle de vente, panier moyen."),
   params: {
     standard: { objectif: 2, fenetre: 900, objections: 2, nb: 3 },
@@ -5482,11 +5482,12 @@ const M4 = {
     const moyens = melanger(["batinord", "medilys", "optiwatt", "transalp"]);
     const cles = [petits[0], moyens[0], "larcher"];
     if (p.nb > 3) cles.push(moyens[1]);
+    while (cles.length > p.nb) cles.shift();   // parcours enchaîné : une opportunité de moins
     cles.forEach(cle => {
       const c = COMPTES[cle];
       const o = {
         id: cle, c, etat: "proposition", proposition: null, calc: null, approbation: 0, condition: null,
-        confiance: 50, age: entier(18, 32), debut: null, heures: 0, deplacements: 0, minuteur: 0, signature: null, relanceLongue: false
+        confiance: 50 + (p.confianceBonus || 0), age: entier(18, 32), debut: null, heures: 0, deplacements: 0, minuteur: 0, signature: null, relanceLongue: false
       };
       o.pnj = placerContact(c);
       o.inter = ajouterInteractif({
@@ -6102,7 +6103,7 @@ const M5 = {
     melanger(Object.keys(COMPTES)).slice(0, Math.min(pp.nb, 7)).forEach((cle, i) => {
       const c = COMPTES[cle];
       const arr = arrCatalogue(c);
-      const sante = santes[i];
+      const sante = clamp(santes[i] + (pp.santeBonus || 0), 30, 95);   // parcours enchaîné
       const cl = {
         id: cle, c, contact: c.contact, arr, arrInitial: arr, licences: c.utilisateurs,
         sante, adoption: clamp(sante + entier(-12, 6), 30, 95),
@@ -6751,8 +6752,11 @@ function majReglages() {
   if (jeu.mode === "menu" && $("trajectoire-posture")) afficherTrajectoire();
   document.querySelectorAll("[data-exigence]").forEach(b => b.classList.toggle("actif", b.dataset.exigence === resultats.exigence));
   $("case-son").checked = !!resultats.son;
+  $("case-enchaine").checked = !!resultats.enchaine;
   $("btn-son").textContent = resultats.son ? T("Son : activé (M)", "Sound: on (M)") : T("Son : coupé (M)", "Sound: off (M)");
-  $("profil-description").textContent = PROFILS[resultats.profil].description;
+  $("profil-description").textContent = PROFILS[resultats.profil].description + (resultats.enchaine
+    ? (EN ? " Linked funnel: each mission inherits the result of the previous stage (fewer contacts after a failure, a small advantage after 2 stars or more)." : " Parcours enchaîné : chaque mission hérite du résultat de l'étape précédente (moins de contacts après un échec, un petit avantage après 2 étoiles ou plus).")
+    : "");
   afficherProfilResume();
   const nb = portefeuille();
   const desc = $("portefeuille-description");
@@ -6768,7 +6772,7 @@ function afficherProfilResume() {
   const nb = portefeuille();
   const tag = (t, classe = "") => `<span class="tag ${classe}">${t}</span>`;
   $("profil-resume").innerHTML = `<span class="pr-label">${T("Votre profil :", "Your profile:")}</span>` +
-    (resultats.nom ? tag(echapper(resultats.nom)) : "") + tag(PROFILS[resultats.profil].nom) + tag(libelleExigence()) +
+    (resultats.nom ? tag(echapper(resultats.nom)) : "") + tag(PROFILS[resultats.profil].nom) + tag(libelleExigence()) + (resultats.enchaine ? tag(T("Parcours enchaîné", "Linked funnel")) : "") +
     (portefeuilleParDefaut() ? tag(T(`${nombre(nb)} clients · par défaut`, `${nombre(nb)} customers · default`), "tag-defaut") : tag(T(`${nombre(nb)} client${nb > 1 ? "s" : ""}`, `${nombre(nb)} customer${nb > 1 ? "s" : ""}`))) +
     `<button type="button" id="btn-profil" class="btn-lien" aria-expanded="${accueil.profilOuvert}" aria-controls="profil-carte">${accueil.profilOuvert ? T("Masquer", "Hide") : T("Modifier", "Edit")}</button>`;
   $("btn-profil").addEventListener("click", () => {
@@ -6917,11 +6921,63 @@ function placerJoueur(x, z, angle = 0, etage = 1) {
   jeu.tangage = -0.05;
 }
 
+/* Parcours enchaîné (option de l'accueil) : chaque étape du tunnel hérite du résultat
+   de la précédente, pour le même profil et la même exigence. Une étape ratée laisse
+   moins de matière à la suivante ; une étape réussie avec au moins 2 étoiles lui donne
+   un petit avantage. Ce qu'on rate en amont se paie en aval. La démo n'est jamais concernée. */
+function heritageMission(i) {
+  if (!resultats.enchaine || demo.actif || i === 0) return null;
+  const prec = NIVEAUX[i - 1];
+  const h = resultats.historique.filter(x => x.etapeId === prec.id && x.profilId === resultats.profil && x.exigenceId === resultats.exigence).pop();
+  if (!h) return { niveau: "aucun", prec, effet: "" };
+  const niveau = h.statut !== "reussi" ? "fragile" : h.etoiles >= 2 ? "solide" : "normal";
+  return { niveau, prec, etoiles: h.etoiles, effet: "" };
+}
+function appliquerHeritage(i, params, her) {
+  const p = JSON.parse(JSON.stringify(params));
+  if (!her || her.niveau === "aucun" || her.niveau === "normal") return p;
+  const fragile = her.niveau === "fragile";
+  const id = NIVEAUX[i].id;
+  if (id === "interet") {
+    if (fragile) { p.volume.decouverte = Math.max(1, p.volume.decouverte - 1); p.volume.voir = Math.max(1, p.volume.voir - 1); }
+    else { p.volume.demo += 1; p.volume.preuves += 1; }
+    her.effet = fragile ? (EN ? "2 fewer inbound prospects this week" : "2 prospects entrants de moins cette semaine") : (EN ? "2 more inbound prospects, including one demo request" : "2 prospects entrants de plus, dont une demande de démonstration");
+  } else if (id === "consideration") {
+    if (fragile) { p.nb = Math.max(2, p.nb - 1); p.serieux = Math.max(p.objectif, p.serieux - 1); }
+    else { p.nb += 1; p.serieux += 1; }
+    her.effet = fragile ? (EN ? "one serious lead fewer to qualify" : "un lead sérieux de moins à qualifier") : (EN ? "one more serious lead to qualify" : "un lead sérieux de plus à qualifier");
+  } else if (id === "decision") {
+    if (fragile) p.nb = Math.max(p.objectif, p.nb - 1);
+    else p.confianceBonus = 10;
+    her.effet = fragile ? (EN ? "one opportunity fewer: you must sign almost all of them" : "une opportunité de moins : il faut presque toutes les signer") : (EN ? "better-qualified opportunities: each customer starts with +10 trust" : "des opportunités mieux qualifiées : chaque client démarre avec +10 de confiance");
+  } else if (id === "fidelisation") {
+    p.santeBonus = fragile ? -8 : 6;
+    her.effet = fragile ? (EN ? "customers signed under pressure: every account starts with −8 health" : "des clients signés dans de mauvaises conditions : chaque compte démarre avec −8 de santé") : (EN ? "customers well onboarded: every account starts with +6 health" : "des clients bien accompagnés : chaque compte démarre avec +6 de santé");
+  }
+  return p;
+}
+function texteHeritage(her) {
+  if (!her) return "";
+  const nom = echapper(her.prec.phase);
+  const t = {
+    aucun: (EN ? `You have not played the ${nom} stage yet with this profile and difficulty: this mission starts with its usual resources.` : `Vous n'avez pas encore joué l'étape ${nom} avec ce profil et cette exigence : la mission démarre avec ses moyens habituels.`),
+    normal: (EN ? `Your ${nom} stage reached its target: this mission starts with its usual resources.` : `Votre étape ${nom} a atteint son objectif : la mission démarre avec ses moyens habituels.`),
+    fragile: (EN ? `Your last ${nom} stage did not reach its target. Consequence: <strong>${echapper(her.effet)}</strong>. What you miss upstream, you pay for downstream.` : `Votre dernière étape ${nom} n'a pas atteint son objectif. Conséquence : <strong>${echapper(her.effet)}</strong>. Ce qu'on rate en amont se paie en aval.`),
+    solide: (EN ? `Your ${nom} stage succeeded with ${her.etoiles} stars. Advantage: <strong>${echapper(her.effet)}</strong>.` : `Votre étape ${nom} est réussie avec ${her.etoiles} étoiles. Avantage : <strong>${echapper(her.effet)}</strong>.`)
+  }[her.niveau];
+  return `<p class="heritage heritage-${her.niveau}"><strong>${EN ? "Linked funnel" : "Parcours enchaîné"}</strong> · ${t}</p>`;
+}
+function libelleHeritage(her) {
+  if (!her) return "";
+  return { aucun: (EN ? "no previous stage" : "sans étape précédente"), normal: (EN ? "normal" : "normal"), fragile: (EN ? "weakened" : "affaibli"), solide: (EN ? "strengthened" : "renforcé") }[her.niveau];
+}
+
 function lancerNiveau(i) {
   enregistrerAbandon();
   viderNiveau();
   const def = NIVEAUX[i];
-  const p = def.params[resultats.exigence] || def.params.standard;
+  const heritage = heritageMission(i);
+  const p = appliquerHeritage(i, def.params[resultats.exigence] || def.params.standard, heritage);
   jeu.profil = resultats.profil;
   initialiserAlea(`libre|${def.id}|${Date.now()}|${Math.random()}`);
   const per = def.periode(p);
@@ -6931,7 +6987,7 @@ function lancerNiveau(i) {
     minutes: per.debut, debutMinutes: per.debut, finMinutes: per.fin, rythme: per.rythme, affichage: per.affichage, zoom: reglages().zoom,
     focusPanneau: false, cleFocusPanneau: "", indexFocusPanneau: 0,
     posture: resultats.posture[resultats.profil], postureDepart: resultats.posture[resultats.profil], reflexesRequin: [], gestesPartenaire: 0,
-    echangesDepart: vie.echanges, reseauDepart: reseauInterne()
+    echangesDepart: vie.echanges, reseauDepart: reseauInterne(), heritage
   });
   appliquerCouleurNiveau(def);
   const d = def.depart();
@@ -6963,6 +7019,8 @@ function lancerNiveau(i) {
   $("briefing-profil-titre").textContent = (EN ? `Your profile · ${PROFILS[jeu.profil].nom}` : `Votre profil · ${PROFILS[jeu.profil].nom}`);
   $("briefing-profil").textContent = def.profilNote();
   const pst = posture();
+  $("briefing-heritage").innerHTML = texteHeritage(heritage);
+  $("briefing-heritage").classList.toggle("cache", !heritage);
   $("briefing-posture").innerHTML = frisePassage(def) + (EN ? `<p>Your funnel progress: <strong>stage ${pst.icone} · ${pst.nom}</strong> (${Math.round(jeu.posture)}/100) — ${echapper(pst.description)}</p>` : `<p>Votre progression dans le tunnel : <strong>étape ${pst.icone} · ${pst.nom}</strong> (${Math.round(jeu.posture)}/100) — ${echapper(pst.description)}</p>`) +
     (EN ? `<p><strong>The conversion blocker to avoid:</strong> ${echapper(def.reflexeRequin)}</p>` : `<p><strong>Le frein à la conversion à éviter :</strong> ${echapper(def.reflexeRequin)}</p>`) +
     (EN ? `<p>Every decision that moves a contact forward advances your funnel progress; every conversion blocker (pressure, false urgency, discount with nothing in return, over-selling, premature selling) sets it back. The further you progress, the longer your customers stay: current projected lifetime <strong>${ansTexte(dureeViePosture(jeu.posture))}</strong>, i.e. a CLV of <strong>${euros(clvPosture(jeu.posture))}</strong> for a typical customer.</p>` : `<p>Chaque décision qui fait avancer un contact fait progresser votre jauge ; chaque frein à la conversion (pression, fausse urgence, remise sans contrepartie, sur-vente, vente prématurée) la fait reculer. Plus vous progressez, plus vos clients restent longtemps : durée de vie projetée actuelle <strong>${ansTexte(dureeViePosture(jeu.posture))}</strong>, soit une CLV de <strong>${euros(clvPosture(jeu.posture))}</strong> pour un client type.</p>`);
@@ -7074,6 +7132,7 @@ function terminerNiveau(succes, etoiles, texte, options = {}) {
     etapeId: def.id, profilId: profil, exigenceId: resultats.exigence,
     statut, statutTexte, etoiles: succes ? etoiles : 0, score, erreurs: jeu.erreurs, aides: jeu.aides, duree, dureeSec, signature,
     conversion: tunnel ? Math.round(tauxTunnel(tunnel)) : null, posture: posture().nom, reflexesRequin: jeu.reflexesRequin.length,
+    heritage: libelleHeritage(jeu.heritage),
     kpis: kpis.map(k => `${k.nom} : ${k.valeur}`).join(" | "),
     competences: competences.map(c => `${c.nom} : ${c.pct} %`).join(" | "),
     ...tempsDetailles(date), fin: "terminee"
@@ -7192,14 +7251,14 @@ function basculerSon() {
 function exporterCSV() {
   const entete = ["Date", "Participant", (EN ? "Customers in portfolio" : "Clients en portefeuille"), (EN ? "Portfolio value" : "Valeur du portefeuille"), (EN ? "Profile" : "Profil"), (EN ? "Stage" : "Étape"), (EN ? "Difficulty" : "Exigence"), (EN ? "Status" : "Statut"), (EN ? "Level" : "Niveau"), "Score", (EN ? "Errors" : "Erreurs"), (EN ? "Aids" : "Aides"), (EN ? "Time" : "Durée"), (EN ? "Result code" : "Code résultat"), (EN ? "Conversion rate" : "Taux de conversion"), (EN ? "Funnel stage reached" : "Étape atteinte dans le tunnel"), (EN ? "Conversion blockers" : "Freins à la conversion"), (EN ? "Indicators" : "Indicateurs"), (EN ? "Skills" : "Compétences"),
     (EN ? "Mission end" : "Fin de mission"), (EN ? "Real duration (s)" : "Durée réelle (s)"), (EN ? "Time paused (s)" : "Temps en pause (s)"),
-    (EN ? "Time accelerated ×3 (s)" : "Temps accéléré ×3 (s)"), (EN ? "Accelerations" : "Accélérations"), (EN ? "Simulated duration (min)" : "Durée simulée (min)"), (EN ? "Timestamp (ISO)" : "Horodatage (ISO)")];
+    (EN ? "Time accelerated ×3 (s)" : "Temps accéléré ×3 (s)"), (EN ? "Accelerations" : "Accélérations"), (EN ? "Simulated duration (min)" : "Durée simulée (min)"), (EN ? "Timestamp (ISO)" : "Horodatage (ISO)"), (EN ? "Linked funnel" : "Parcours enchaîné")];
   // Missions terminées et abandonnées, dans l'ordre chronologique (les entrées des
   // versions précédentes, sans horodatage, restent en tête dans leur ordre d'origine).
   const sessions = [...resultats.historique, ...resultats.abandons]
     .map((h, i) => ({ h, i })).sort((a, b) => (a.h.horodatage || "").localeCompare(b.h.horodatage || "") || a.i - b.i).map(x => x.h);
   const fin = h => h.fin === "abandon" ? T("abandon", "abandoned") : h.fin === "terminee" ? T("terminée", "completed") : "";
   const lignes = sessions.map(h => [h.date, h.nom, h.portefeuille || "", h.portefeuille ? (h.portefeuilleDefaut ? (EN ? "default" : "par défaut") : (EN ? "real" : "réelle")) : "", h.profil, h.etape, h.exigence, h.statutTexte, h.etoiles, h.score, h.erreurs, h.aides || 0, h.duree, h.signature || "", h.conversion ?? "", h.posture || "", h.reflexesRequin ?? "", h.kpis, h.competences,
-    fin(h), h.dureeSec ?? "", h.tempsPauseSec ?? "", h.tempsAccelereSec ?? "", h.accelerations ?? "", h.dureeSimuleeMin ?? "", h.horodatage || ""]);
+    fin(h), h.dureeSec ?? "", h.tempsPauseSec ?? "", h.tempsAccelereSec ?? "", h.accelerations ?? "", h.dureeSimuleeMin ?? "", h.horodatage || "", h.heritage || ""]);
   const csv = [entete, ...lignes].map(l => l.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
   const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
   const lien = document.createElement("a");
@@ -7237,6 +7296,7 @@ document.querySelectorAll("[data-exigence]").forEach(b => b.addEventListener("cl
   son("clic");
 }));
 $("case-son").addEventListener("change", e => { resultats.son = e.target.checked; sauverResultats(); majReglages(); son("clic"); });
+$("case-enchaine").addEventListener("change", e => { resultats.enchaine = e.target.checked; sauverResultats(); majReglages(); son("clic"); });
 $("btn-son").addEventListener("click", basculerSon);
 $("btn-pause-equipe").addEventListener("click", () => ouvrirOrganigramme());
 $("btn-pause-kpi").addEventListener("click", () => ouvrirTableauDeBord());

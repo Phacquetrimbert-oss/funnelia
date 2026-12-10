@@ -554,6 +554,9 @@ body.avec-panneau .dialogue { width: min(800px, calc(100vw - var(--largeur-panne
 .segment-option { font: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border: none; background: var(--blanc); color: var(--gris); cursor: pointer; }
 .segment-option + .segment-option { border-left: 1px solid var(--bord); }
 .segment-option.actif { background: var(--principal); color: #fff; }
+.heritage { border-radius: 8px; padding: 9px 12px; margin: 0 0 10px; line-height: 1.5; font-size: 13px; background: #f1f5f9; border-left: 4px solid #64748b; color: #1e293b; }
+.heritage-fragile { background: #fef2f2; border-left-color: #b91c1c; }
+.heritage-solide { background: #f0fdf4; border-left-color: #15803d; }
 .profil-description { font-size: 13px; color: #334155; background: var(--surface); border-radius: 8px; padding: 9px 12px; margin: 10px 0 4px; line-height: 1.5; }
 
 /* ---------- Tunnel de conversion : couleurs des étapes (définies dans :root) ---------- */

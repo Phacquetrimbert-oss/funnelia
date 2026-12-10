@@ -283,6 +283,10 @@
             <input id="case-son" type="checkbox">
             <span data-en="Sound effects">Effets sonores</span>
           </label>
+          <label class="champ champ-case" title="Chaque mission hérite du résultat de l'étape précédente du tunnel" data-en-title="Each mission inherits the result of the previous funnel stage">
+            <input id="case-enchaine" type="checkbox">
+            <span data-en="Linked funnel">Parcours enchaîné</span>
+          </label>
         </div>
         <p id="profil-description" class="profil-description"></p>
         <p id="portefeuille-description" class="profil-description portefeuille-description"></p>
@@ -356,6 +360,7 @@
       <div class="bloc bloc-accent">
         <h3 data-en="Your mission">Votre mission</h3>
         <p id="briefing-mission" class="fort"></p>
+        <div id="briefing-heritage" class="cache"></div>
         <ul id="briefing-consignes" class="liste"></ul>
       </div>
       <!-- Le détail se replie : la mission suffit pour démarrer -->
