@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funnelia, le jeu de plateau : kit à imprimer</title>
+<link rel="stylesheet" href="../fonts/inter.css">
+<!-- Funnelia, version physique. Contenu sous licence CC BY-SA 4.0 (voir LICENSE-CONTENUS).
+     Un seul fichier : les cartes sont générées à partir des données en bas de page.
+     Impression : Chrome, « Enregistrer au format PDF », marges « Aucune », graphiques d'arrière-plan cochés.
+     Le PDF prêt à imprimer est plateau/funnelia-plateau.pdf (outils/imprimer-plateau.sh). -->
+<style>
+  :root {
+    --encre: #0f172a; --doux: #475569; --trait: #cbd5e1; --fond: #f8fafc;
+    --p1: #1e3a8a; --p2: #0e7490; --p3: #047857; --p4: #92400e; --p5: #6b2140; --imprevu: #334155;
+    --ok: #15803d; --manque: #b45309; --erreur: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--encre); background: #e2e8f0; font-size: 9.5pt; line-height: 1.38; }
+  @page { size: A4 portrait; margin: 0; }
+  @page a3 { size: A3 landscape; margin: 0; }
+  @page a4p { size: A4 landscape; margin: 0; }
+  .page { width: 210mm; height: 297mm; padding: 13mm 14mm; background: #fff; margin: 8mm auto; position: relative; overflow: hidden; break-after: page; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+  .page.a3 { page: a3; width: 420mm; height: 297mm; padding: 12mm 14mm; }
+  .page.paysage { page: a4p; width: 297mm; height: 210mm; padding: 10mm 12mm; }
+  @media print { body { background: none; } .page { margin: 0; box-shadow: none; } .ecran { display: none; } }
+  .ecran { max-width: 210mm; margin: 6mm auto 0; font-size: 11pt; background: #fff; padding: 4mm 6mm; border-radius: 6px; }
+
+  h1 { font-size: 30pt; line-height: 1.05; margin: 0 0 3mm; letter-spacing: -.02em; }
+  h2 { font-size: 14pt; margin: 5mm 0 2mm; letter-spacing: -.01em; }
+  h2:first-child { margin-top: 0; }
+  h3 { font-size: 11pt; margin: 4mm 0 1.5mm; }
+  p { margin: 0 0 2mm; }
+  ul, ol { margin: 0 0 2mm; padding-left: 5mm; }
+  li { margin-bottom: 1mm; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 0.3mm solid var(--trait); padding: 1.4mm 2mm; text-align: left; vertical-align: top; }
+  th { background: var(--fond); font-weight: 700; }
+  .num { text-align: right; white-space: nowrap; }
+  .pied { position: absolute; bottom: 7mm; left: 14mm; right: 14mm; font-size: 7.5pt; color: var(--doux); display: flex; justify-content: space-between; }
+  .sur { font-size: 8.5pt; color: var(--doux); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+  .encadre { border: 0.4mm solid var(--trait); border-radius: 3mm; padding: 3mm 4mm; background: var(--fond); margin: 3mm 0; }
+  .cle { border-left: 1.5mm solid var(--p1); background: #eef2ff; }
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .sym { display: inline-block; min-width: 5.5mm; height: 5.5mm; line-height: 5.5mm; border-radius: 1.2mm; text-align: center; color: #fff; font-weight: 800; font-size: 9pt; padding: 0 1mm; }
+  .s-ok { background: var(--ok); } .s-manque { background: var(--manque); } .s-erreur { background: var(--erreur); } .s-frein { background: #000; }
+  .logo { width: 22mm; height: 22mm; }
+  .tunnel-mini { display: flex; gap: 1.5mm; margin: 5mm 0; }
+  .tunnel-mini div { flex: 1; color: #fff; font-weight: 700; font-size: 9pt; padding: 2.5mm 2mm; border-radius: 2mm; text-align: center; }
+
+  /* Plateau central A3 */
+  .plateau { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; margin-top: 4mm; }
+  .zone { border-radius: 4mm; color: #fff; padding: 4mm; display: flex; flex-direction: column; min-height: 150mm; position: relative; }
+  .zone h3 { margin: 0; font-size: 15pt; }
+  .zone .etape { font-size: 10pt; opacity: .9; margin-bottom: 3mm; font-weight: 600; }
+  .zone .regle { background: rgba(255,255,255,.14); border-radius: 2.5mm; padding: 2.5mm 3mm; font-size: 9pt; margin-bottom: 2.5mm; }
+  .zone .pioche { margin-top: auto; border: 0.6mm dashed rgba(255,255,255,.7); border-radius: 3mm; height: 46mm; display: grid; place-items: center; text-align: center; font-weight: 700; font-size: 9pt; }
+  .zone .kpi { font-size: 9pt; font-weight: 700; margin-top: 2.5mm; }
+  .fleche { position: absolute; right: -4.6mm; top: 50%; width: 0; height: 0; border-top: 6mm solid transparent; border-bottom: 6mm solid transparent; border-left: 5mm solid currentColor; transform: translateY(-50%); z-index: 2; }
+  .bas-plateau { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 5mm; margin-top: 5mm; }
+  .bas-plateau table { font-size: 8.5pt; }
+  .bas-plateau th, .bas-plateau td { padding: 1mm 1.6mm; }
+
+  /* Plateau d'équipe A4 paysage */
+  .cases { display: grid; grid-template-columns: repeat(6, 1fr) 0.8fr; gap: 2.5mm; margin-top: 3mm; height: 118mm; }
+  .case { border: 0.6mm solid currentColor; border-radius: 3mm; padding: 2mm; display: flex; flex-direction: column; }
+  .case b { font-size: 10pt; }
+  .case span { font-size: 7.5pt; color: var(--doux); }
+  .case.perdus { border-style: dashed; color: #64748b; }
+  .compteurs { display: flex; gap: 8mm; margin-top: 4mm; align-items: center; }
+  .rond { display: inline-block; width: 11mm; height: 11mm; border: 0.5mm solid var(--erreur); border-radius: 50%; margin-right: 1.5mm; vertical-align: middle; }
+  .rond.aide { border-color: var(--p2); }
+
+  /* Feuille de marque */
+  .marque td, .marque th { padding: 1.1mm 2mm; font-size: 8.5pt; }
+  .vide { min-width: 18mm; }
+  .canal-piege td:first-child::after { content: ""; }
+
+  /* Cartes situation : A6, 4 par feuille A4 */
+  .grille4 { display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148.5mm 148.5mm; }
+  .page.cartes4 { padding: 0; }
+  .carte { border: 0.25mm dashed #94a3b8; padding: 6mm 7mm 5mm; display: flex; flex-direction: column; overflow: hidden; }
+  .carte .bandeau { color: #fff; margin: -6mm -7mm 3.5mm; padding: 3mm 7mm; display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; }
+  .carte .titre { font-size: 12pt; font-weight: 800; margin-bottom: 1.5mm; line-height: 1.2; }
+  .carte .situation { font-size: 10pt; margin-bottom: 2.5mm; }
+  .carte .choix { font-size: 10.5pt; }
+  .carte .choix div { display: grid; grid-template-columns: 6mm 1fr; margin-bottom: 1.6mm; }
+  .carte .choix b { font-size: 11pt; }
+  .carte .corrige { margin-top: auto; border-top: 0.4mm solid var(--trait); padding-top: 2mm; font-size: 7.6pt; color: #334155; }
+  .carte .corrige .t { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 7pt; color: var(--doux); margin-bottom: 1mm; }
+  .carte .corrige > div:not(.t) { margin-bottom: 0.8mm; display: grid; grid-template-columns: 11mm 1fr; align-items: start; }
+  .carte .corrige .sym { font-size: 7pt; height: 4.2mm; line-height: 4.2mm; min-width: 4.2mm; }
+
+  /* Petites cartes réponse : 63 × 88 mm, 9 par feuille */
+  .grille9 { display: grid; grid-template-columns: repeat(3, 63mm); grid-auto-rows: 88mm; justify-content: center; padding-top: 16mm; }
+  .page.cartes9 { padding: 0; }
+  .reponse { border: 0.25mm dashed #94a3b8; display: grid; place-items: center; text-align: center; }
+  .reponse .lettre { font-size: 72pt; font-weight: 900; line-height: 1; }
+  .reponse .eq { font-size: 9pt; color: var(--doux); margin-top: 2mm; }
+
+  /* Jetons */
+  .jetons { display: grid; grid-template-columns: repeat(13, 13mm); grid-auto-rows: 13mm; gap: 1.2mm; justify-content: center; }
+  .jeton { border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 6.5pt; color: #fff; border: 0.3mm solid rgba(0,0,0,.25); text-align: center; line-height: 1.05; }
+  .j-contact { background: #e2e8f0; color: var(--encre); }
+  .j-erreur { background: var(--erreur); }
+  .j-aide { background: var(--p2); }
+</style>
+</head>
+<body>
+
+<div class="ecran">
+  <b>Kit à imprimer.</b> Le PDF prêt à imprimer est <a href="funnelia-plateau.pdf">funnelia-plateau.pdf</a>. Pour imprimer cette page vous-même : Chrome, Imprimer, « Enregistrer au format PDF », marges « Aucune », « Graphiques d'arrière-plan » coché. Le plateau central est en A3 (ou deux A4 à assembler).
+</div>
+
+<!-- ============ 1. COUVERTURE ============ -->
+<section class="page">
+  <div style="display:flex;gap:5mm;align-items:center;margin-top:6mm">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1f3d"/><path d="M12 16h40l-3 7H15z" fill="#cbd5e1"/><path d="M17 27h30l-3 7H20z" fill="#3b82f6"/><path d="M22 38h20l-3 7H25z" fill="#8b5cf6"/><path d="M28 49h8l-1.5 5h-5z" fill="#22c55e"/></svg>
+    <div><div class="sur">Version physique</div><h1>Funnelia,<br>le jeu de plateau</h1></div>
+  </div>
+  <p style="font-size:13pt;margin-top:4mm">Faites traverser le tunnel de conversion à vos contacts, de l'inconnu au client fidèle. <b>Ce que vous ratez en amont, vous le payez en aval.</b></p>
+
+  <div class="tunnel-mini">
+    <div style="background:#64748b">Inconnu</div><div style="background:var(--p1)">Prospect</div><div style="background:var(--p2)">Lead</div><div style="background:var(--p3)">Opportunité</div><div style="background:var(--p4)">Client</div><div style="background:var(--p5)">Client fidèle</div>
+  </div>
+
+  <table>
+    <tr><th style="width:38mm">Joueurs</th><td>2 à 5 équipes de 1 à 4 personnes, plus un animateur (le formateur ou un joueur).</td></tr>
+    <tr><th>Durée</th><td>45 à 60 minutes, puis 15 minutes de débriefing. Tout le tunnel en une séance.</td></tr>
+    <tr><th>Public</th><td>Étudiants en commerce, commerciaux débutants, toute équipe à sensibiliser à la performance commerciale.</td></tr>
+    <tr><th>Objectif</th><td>Comprendre que chaque phase du tunnel compte, et qu'une vente forcée détruit de la valeur client (CLV).</td></tr>
+    <tr><th>Lien avec le jeu vidéo</th><td>Mêmes étapes, mêmes couleurs, même entreprise (Veltis), mêmes règles du métier : canaux et budget de la prospection, retours « bonne pratique / manque / erreur », 5 erreurs au maximum, aides payantes, imprévus, CLV. Le jeu de plateau sert de format court et collectif ; le jeu vidéo approfondit chaque étape.</td></tr>
+  </table>
+
+  <h2>Matériel à imprimer</h2>
+  <table>
+    <tr><th>Élément</th><th class="num">Quantité</th><th>Page</th></tr>
+    <tr><td>Règles du jeu</td><td class="num">1</td><td>2 – 3</td></tr>
+    <tr><td>Fiche de l'animateur</td><td class="num">1</td><td>4</td></tr>
+    <tr><td>Plateau central (A3 paysage)</td><td class="num">1</td><td>5</td></tr>
+    <tr><td>Plateau d'équipe (A4 paysage)</td><td class="num">1 par équipe</td><td>6</td></tr>
+    <tr><td>Feuille de marque</td><td class="num">1 par équipe</td><td>7</td></tr>
+    <tr><td>Cartes Situation (6 par étape) et Imprévu (6), format A6</td><td class="num">36</td><td>8 – 16</td></tr>
+    <tr><td>Cartes réponse A, B, C</td><td class="num">3 par équipe</td><td>17 – 18</td></tr>
+    <tr><td>Jetons Contact, Erreur, Aide</td><td class="num">1 planche</td><td>19</td></tr>
+  </table>
+  <p style="margin-top:3mm">À prévoir en plus : un dé à six faces, des crayons, des ciseaux. Les jetons peuvent être remplacés par des pièces, des perles ou des trombones.</p>
+  <div class="pied"><span>Funnelia · jeu de plateau · CC BY-SA 4.0</span><span>Entreprises et personnes fictives</span><span>1</span></div>
+</section>
+
+<!-- ============ 2. RÈGLES (1/2) ============ -->
+<section class="page">
+  <div class="sur">Règles du jeu</div>
+  <h2>Le principe</h2>
+  <p>Chaque équipe est un commercial de <b>Veltis</b>, éditeur (fictif) d'un logiciel de gestion commerciale pour les PME. Elle commence avec <b>20 contacts inconnus</b> et doit en faire des <b>clients fidèles</b>. La partie suit les <b>5 étapes du tunnel</b>, une manche par étape.</p>
+  <p>À chaque manche, l'animateur lit des <b>situations</b>. Toutes les équipes répondent en même temps. Une bonne réponse fait avancer des contacts à l'étape suivante, mais <b>seulement si l'équipe a encore des contacts à faire avancer</b>. Une équipe qui a peu de prospects aura peu de leads, donc peu de clients : le tunnel se vide par le haut.</p>
+
+  <h2>Mise en place</h2>
+  <ol>
+    <li>Posez le <b>plateau central</b> au milieu. Triez les cartes Situation par couleur (une pioche par étape) et mélangez chaque pioche. Mélangez les cartes Imprévu.</li>
+    <li>Chaque équipe prend un <b>plateau d'équipe</b>, une <b>feuille de marque</b>, les <b>cartes A, B, C</b> et <b>2 jetons Aide</b>. Elle place <b>20 jetons Contact</b> dans la case « Inconnus ».</li>
+    <li>Les jetons Erreur restent en réserve.</li>
+  </ol>
+
+  <h2>Déroulé d'une situation</h2>
+  <ol>
+    <li>L'animateur lit à voix haute la situation et les trois réponses A, B, C. Il ne lit <b>pas</b> le corrigé, en bas de la carte.</li>
+    <li>Chaque équipe discute 30 secondes à voix basse, puis pose sa carte réponse <b>face cachée</b>.</li>
+    <li><i>Facultatif</i> : avant de poser sa carte, une équipe peut dépenser un <b>jeton Aide</b>. L'animateur lui montre alors en secret une réponse qui est une erreur.</li>
+    <li>« 3, 2, 1 » : toutes les équipes retournent leur carte. L'animateur lit le corrigé et l'explique.</li>
+    <li>Chaque équipe applique le résultat de sa réponse sur son plateau et coche la feuille de marque.</li>
+  </ol>
+
+  <h2>Les quatre résultats possibles</h2>
+  <table>
+    <tr><th style="width:30mm">Symbole</th><th>Sens</th><th>Effet</th></tr>
+    <tr><td><span class="sym s-ok">✓</span> Bonne pratique</td><td>Ce qu'un bon commercial fait.</td><td>Faites avancer des contacts (voir le nombre de l'étape sur le plateau central). Cochez une bonne pratique.</td></tr>
+    <tr><td><span class="sym s-manque">~</span> À revoir</td><td>Un manque, pas une faute.</td><td>Captation : 1 contact avance. Autres étapes : rien ne bouge.</td></tr>
+    <tr><td><span class="sym s-erreur">✗</span> Erreur</td><td>Une faute professionnelle (RGPD, mensonge, remise hors délégation…).</td><td>Prenez un jeton Erreur. Rien ne bouge.</td></tr>
+    <tr><td><span class="sym s-frein">⚠</span> Frein à la conversion</td><td>Pression, fausse urgence, vente forcée.</td><td>Prenez un jeton Erreur <b>et</b> placez un contact de l'étape de départ dans « Perdus ».</td></tr>
+  </table>
+  <div class="encadre cle"><b>La règle du tunnel.</b> On ne fait avancer que les contacts que l'on a. S'il ne reste aucun contact dans l'étape de départ, une bonne réponse rapporte le point de bonne pratique, mais aucun contact n'avance.</div>
+  <div class="pied"><span>Funnelia · jeu de plateau</span><span>Règles 1/2</span><span>2</span></div>
+</section>
+
+<!-- ============ 3. RÈGLES (2/2) ============ -->
+<section class="page">
+  <div class="sur">Règles du jeu</div>
+  <h2>Les cinq manches</h2>
+  <table>
+    <tr><th style="width:34mm">Manche</th><th>Ce qui se passe</th><th style="width:36mm">Bonne réponse <span class="sym s-ok">✓</span></th></tr>
+    <tr><td><b style="color:var(--p1)">1. Prospection</b> <span style="color:var(--doux)">Inconnu → Prospect</span></td><td><b>a) Plan de visibilité</b> (3 min) : chaque équipe coche sur sa feuille de marque les canaux qu'elle achète, sans dépasser <b>5 000 €</b>, et un message de campagne. Chaque canal rapporte des prospects ; certains sont des pièges et donnent une Erreur. Le message ajoute ou retire un prospect.<br><b>b) Salon</b> : 3 situations Prospection.</td><td>1 contact avance</td></tr>
+    <tr><td><b style="color:var(--p2)">2. Captation</b> <span style="color:var(--doux)">Prospect → Lead</span></td><td>1 Imprévu, puis 4 situations Captation.</td><td>2 contacts avancent</td></tr>
+    <tr><td><b style="color:var(--p3)">3. Qualification</b> <span style="color:var(--doux)">Lead → Opportunité</span></td><td>1 Imprévu, puis 4 situations Qualification.</td><td>1 contact avance</td></tr>
+    <tr><td><b style="color:var(--p4)">4. Closing</b> <span style="color:var(--doux)">Opportunité → Client</span></td><td>1 Imprévu, puis 4 situations Closing.</td><td>1 contact avance</td></tr>
+    <tr><td><b style="color:var(--p5)">5. Fidélisation</b> <span style="color:var(--doux)">Client → Client fidèle</span></td><td>1 Imprévu, puis 4 situations Fidélisation. <b>À la fin</b>, chaque client qui n'est pas devenu fidèle lance le dé : sur 1 ou 2, il part chez un concurrent (case « Perdus »).</td><td>1 contact avance</td></tr>
+  </table>
+  <p style="margin-top:2mm"><b>Imprévu</b> : <span class="sym s-ok">✓</span> rapporte une bonne pratique, <span class="sym s-erreur">✗</span> une Erreur. Aucun contact ne bouge.</p>
+  <p><b>À la fin de chaque manche</b>, chaque équipe remplit la ligne de l'étape sur sa feuille de marque : contacts en entrée, contacts convertis, taux de conversion. L'animateur fait lire les taux à voix haute.</p>
+
+  <h2>Cinq erreurs au maximum</h2>
+  <p>À la <b>cinquième Erreur</b>, le manager retire le dossier à l'équipe : ses contacts ne bougent plus jusqu'à la fin de la partie. Elle continue à répondre (et à marquer des bonnes pratiques) pour apprendre. L'éthique et la conformité ne se négocient pas.</p>
+
+  <h2>Fin de partie et score</h2>
+  <table class="marque">
+    <tr><td>Chaque <b>client fidèle</b> (reste 3 ans, CLV 90 000 €)</td><td class="num">+ 9 points</td></tr>
+    <tr><td>Chaque <b>client conservé</b> non fidèle (reste 1 an, CLV 30 000 €)</td><td class="num">+ 3 points</td></tr>
+    <tr><td>Chaque <b>bonne pratique</b> cochée</td><td class="num">+ 1 point</td></tr>
+    <tr><td>Chaque <b>Erreur</b></td><td class="num">− 4 points</td></tr>
+    <tr><td>Chaque <b>jeton Aide</b> dépensé</td><td class="num">− 3 points</td></tr>
+  </table>
+  <p style="margin-top:2mm">Le score d'une équipe est donc proche de la valeur de ses clients (en dizaines de milliers d'euros), corrigée de sa façon de travailler. En cas d'égalité, l'équipe qui a le moins d'Erreurs gagne.</p>
+
+  <div class="encadre"><b>Variante « confirmé ».</b> Budget de 4 500 € à la manche 1, 4 situations au salon, et une seule Aide par équipe.<br><b>Variante sans animateur.</b> L'équipe à gauche de celle qui a le plus de contacts lit la carte et ne répond pas à cette situation ; le rôle tourne à chaque carte.</div>
+  <div class="pied"><span>Funnelia · jeu de plateau</span><span>Règles 2/2</span><span>3</span></div>
+</section>
+
+<!-- ============ 4. FICHE ANIMATEUR ============ -->
+<section class="page">
+  <div class="sur">Fiche de l'animateur</div>
+  <h2>Déroulé minuté</h2>
+  <table>
+    <tr><th style="width:24mm">Temps</th><th>Ce que fait l'animateur</th></tr>
+    <tr><td>5 min</td><td>Présente le tunnel avec le plateau central. Fait placer les 20 contacts. Rappelle les 4 symboles et la règle du tunnel.</td></tr>
+    <tr><td>12 min</td><td><b>Manche 1.</b> 3 minutes de plan de visibilité, puis correction des pièges (fichier acheté : RGPD ; affichage et radio : hors cible). Fait calculer le coût par prospect. Puis 3 situations de salon.</td></tr>
+    <tr><td>4 × 8 min</td><td><b>Manches 2 à 5.</b> 1 Imprévu, 4 situations. À la fin de chaque manche, demande à chaque équipe son taux de conversion et le note au tableau.</td></tr>
+    <tr><td>3 min</td><td>Lancer de dé de la fidélisation, puis calcul des scores et de la CLV.</td></tr>
+    <tr><td>15 min</td><td>Débriefing (questions ci-dessous).</td></tr>
+  </table>
+
+  <h2>Conseils</h2>
+  <ul>
+    <li>Lisez les trois réponses sur le même ton : ne laissez pas deviner la bonne.</li>
+    <li>Après chaque corrigé, demandez à une équipe qui s'est trompée ce qui l'a tentée. C'est là que l'on apprend.</li>
+    <li>Ne lisez pas toujours la même carte en premier : mélangez les pioches avant chaque partie.</li>
+    <li>Au tableau, faites un tableau à 5 colonnes (une par étape) et une ligne par équipe : les fuites du tunnel deviennent visibles.</li>
+  </ul>
+
+  <h2>Questions de débriefing</h2>
+  <ol>
+    <li><b>Où votre tunnel a-t-il le plus fui ?</b> Quelle étape a le plus faible taux de conversion ? Qu'est-ce que cela a coûté aux étapes suivantes ?</li>
+    <li>Une équipe a-t-elle eu d'excellentes réponses en Closing mais peu de clients ? Pourquoi ?</li>
+    <li>Quel piège du plan de visibilité était le plus tentant ? Pourquoi un fichier acheté est-il une faute, et pas une simple maladresse ?</li>
+    <li>Les freins à la conversion (fausse urgence, pression) font perdre un contact en plus de l'Erreur. Que se passe-t-il dans la réalité ?</li>
+    <li>Pourquoi un client fidèle vaut-il 3 fois plus qu'un client signé ? Combien coûte un client perdu ?</li>
+    <li>Quelles Aides auriez-vous pu éviter en vous préparant ? Dans une entreprise, qui sont vos « aides » ?</li>
+  </ol>
+
+  <h2>Les indicateurs (KPI) de la feuille de marque</h2>
+  <table>
+    <tr><th>Étape</th><th>Indicateur</th><th>Calcul</th></tr>
+    <tr><td>Prospection</td><td>Coût par prospect</td><td>Budget dépensé ÷ prospects gagnés</td></tr>
+    <tr><td>Captation</td><td>Taux prospect → lead</td><td>Leads créés ÷ prospects en entrée</td></tr>
+    <tr><td>Qualification</td><td>Taux lead → opportunité</td><td>Opportunités ÷ leads en entrée</td></tr>
+    <tr><td>Closing</td><td>Taux de closing</td><td>Clients ÷ opportunités en entrée</td></tr>
+    <tr><td>Fidélisation</td><td>Taux de rétention, CLV</td><td>Clients restants ÷ clients ; fidèles × 90 k€ + conservés × 30 k€</td></tr>
+    <tr><td>Global</td><td>Taux de conversion du tunnel</td><td>Clients restants ÷ 20 contacts de départ</td></tr>
+  </table>
+  <div class="pied"><span>Funnelia · jeu de plateau</span><span>Animateur</span><span>4</span></div>
+</section>
+
+<!-- ============ 5. PLATEAU CENTRAL A3 ============ -->
+<section class="page a3">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div style="display:flex;gap:4mm;align-items:center">
+      <svg style="width:16mm;height:16mm" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1f3d"/><path d="M12 16h40l-3 7H15z" fill="#cbd5e1"/><path d="M17 27h30l-3 7H20z" fill="#3b82f6"/><path d="M22 38h20l-3 7H25z" fill="#8b5cf6"/><path d="M28 49h8l-1.5 5h-5z" fill="#22c55e"/></svg>
+      <div><div style="font-size:24pt;font-weight:800;letter-spacing:-.02em">Funnelia · le tunnel de conversion de Veltis</div><div style="color:var(--doux);font-size:11pt">Ce que vous ratez en amont, vous le payez en aval.</div></div>
+    </div>
+    <div style="text-align:right;font-size:10pt"><b>Légende</b><br><span class="sym s-ok">✓</span> bonne pratique &nbsp; <span class="sym s-manque">~</span> à revoir &nbsp; <span class="sym s-erreur">✗</span> erreur &nbsp; <span class="sym s-frein">⚠</span> frein : erreur + 1 contact perdu</div>
+  </div>
+
+  <div class="plateau" id="plateau-zones"></div>
+
+  <div class="bas-plateau">
+    <div>
+      <b>Plan de visibilité (manche 1) : budget 5 000 €</b>
+      <table id="table-canaux" style="margin-top:1.5mm"></table>
+    </div>
+    <div>
+      <b>Message de campagne (un seul)</b>
+      <table id="table-messages" style="margin-top:1.5mm"></table>
+    </div>
+    <div>
+      <b>Imprévus</b>
+      <div class="pioche-imprevu" style="margin-top:1.5mm;height:44mm;border:0.6mm dashed var(--imprevu);border-radius:3mm;display:grid;place-items:center;font-weight:700;color:var(--imprevu)">Pioche Imprévu<br>(début des manches 2 à 5)</div>
+      <div style="margin-top:3mm;font-size:9pt"><b>5 erreurs</b> : le manager retire le dossier, vos contacts ne bougent plus.<br><b>Aide</b> (−3 points) : l'animateur vous montre une mauvaise réponse.<br><b>Score</b> : fidèle 9 · conservé 3 · ✓ 1 · erreur −4 · aide −3.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PLATEAU D'ÉQUIPE ============ -->
+<section class="page paysage">
+  <div style="display:flex;justify-content:space-between;align-items:baseline">
+    <div style="font-size:18pt;font-weight:800">Mon tunnel</div>
+    <div style="font-size:11pt">Équipe : ____________________________</div>
+  </div>
+  <div class="cases" id="cases-equipe"></div>
+  <div class="compteurs">
+    <div><b style="color:var(--erreur)">Erreurs</b> (à 5, vos contacts ne bougent plus)<br><span class="rond"></span><span class="rond"></span><span class="rond"></span><span class="rond"></span><span class="rond"></span></div>
+    <div><b style="color:var(--p2)">Aides</b> (−3 points chacune)<br><span class="rond aide"></span><span class="rond aide"></span></div>
+    <div style="flex:1;font-size:9pt;color:var(--doux)">Placez les 20 jetons Contact dans « Inconnus » au début de la partie. Une bonne réponse fait passer des jetons d'une case à la suivante, seulement s'il y en a dans la case de départ. Un frein <span class="sym s-frein">⚠</span> envoie un jeton de la case de départ dans « Perdus ».</div>
+  </div>
+</section>
+
+<!-- ============ 7. FEUILLE DE MARQUE ============ -->
+<section class="page">
+  <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="sur">Feuille de marque</div><div>Équipe : ____________________________</div></div>
+  <h2 style="margin-top:3mm">Manche 1 · Plan de visibilité (5 000 € au maximum)</h2>
+  <table class="marque" id="marque-canaux"></table>
+  <p style="margin-top:1.5mm;font-size:9pt">Message choisi : ☐ bénéfice client &nbsp; ☐ preuve &nbsp; ☐ superlatif &nbsp; ☐ jargon &nbsp; ☐ prix le plus bas</p>
+  <table class="marque" style="margin-top:2mm"><tr><td>Budget dépensé</td><td class="vide">________ €</td><td>Prospects gagnés (plan + message + salon)</td><td class="vide">________</td><td><b>Coût par prospect</b></td><td class="vide">________ €</td></tr></table>
+
+  <h2>Le tunnel, manche par manche</h2>
+  <table class="marque">
+    <tr><th>Étape</th><th>Contacts en entrée</th><th>Contacts convertis</th><th>Taux de conversion</th><th>Bonnes pratiques ✓</th><th>Erreurs ✗ ⚠</th></tr>
+    <tr><td><b style="color:var(--p1)">Prospection</b> <span style="color:var(--doux)">Inconnu → Prospect</span></td><td>20</td><td></td><td>—</td><td></td><td></td></tr>
+    <tr><td><b style="color:var(--p2)">Captation</b> <span style="color:var(--doux)">Prospect → Lead</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b style="color:var(--p3)">Qualification</b> <span style="color:var(--doux)">Lead → Opportunité</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b style="color:var(--p4)">Closing</b> <span style="color:var(--doux)">Opportunité → Client</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b style="color:var(--p5)">Fidélisation</b> <span style="color:var(--doux)">Client → Client fidèle</span></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Imprévus</td><td colspan="3" style="color:var(--doux)">aucun contact ne bouge</td><td></td><td></td></tr>
+  </table>
+
+  <h2>Fin de partie</h2>
+  <table class="marque">
+    <tr><td>Clients fidèles</td><td class="vide"></td><td>× 9 =</td><td class="vide"></td><td rowspan="2" style="font-size:8.5pt;color:var(--doux)">Lancer de dé : chaque client non fidèle part sur 1 ou 2.</td></tr>
+    <tr><td>Clients conservés (non fidèles, restés après le dé)</td><td></td><td>× 3 =</td><td></td></tr>
+    <tr><td>Bonnes pratiques (total)</td><td></td><td>× 1 =</td><td></td><td></td></tr>
+    <tr><td>Erreurs (total)</td><td></td><td>× −4 =</td><td></td><td></td></tr>
+    <tr><td>Aides dépensées</td><td></td><td>× −3 =</td><td></td><td></td></tr>
+    <tr><th colspan="3">Score</th><th></th><th></th></tr>
+  </table>
+  <table class="marque" style="margin-top:3mm">
+    <tr><td><b>Taux de rétention</b> = clients restants ÷ clients signés</td><td class="vide">______ %</td></tr>
+    <tr><td><b>Valeur client (CLV)</b> = fidèles × 90 000 € + conservés × 30 000 €</td><td class="vide">________ €</td></tr>
+    <tr><td><b>Conversion globale du tunnel</b> = clients restants ÷ 20</td><td class="vide">______ %</td></tr>
+  </table>
+  <p style="margin-top:3mm"><b>Notre plus grosse fuite</b> (étape et raison) : ______________________________________________________</p>
+  <div class="pied"><span>Funnelia · jeu de plateau</span><span>Feuille de marque</span><span>7</span></div>
+</section>
+
+<div id="pages-cartes"></div>
+
+<script>
+/* ---------- Données ---------- */
+const PHASES = [
+  { id: "p1", nom: "Prospection", de: "Inconnu", vers: "Prospect", couleur: "#1e3a8a", gain: "1 contact avance", nb: "3 situations au salon, après le plan de visibilité", kpi: "KPI : coût par prospect" },
+  { id: "p2", nom: "Captation", de: "Prospect", vers: "Lead", couleur: "#0e7490", gain: "2 contacts avancent (~ : 1)", nb: "1 Imprévu, puis 4 situations", kpi: "KPI : taux prospect → lead" },
+  { id: "p3", nom: "Qualification", de: "Lead", vers: "Opportunité", couleur: "#047857", gain: "1 contact avance", nb: "1 Imprévu, puis 4 situations", kpi: "KPI : taux lead → opportunité" },
+  { id: "p4", nom: "Closing", de: "Opportunité", vers: "Client", couleur: "#92400e", gain: "1 contact avance", nb: "1 Imprévu, puis 4 situations", kpi: "KPI : taux de closing" },
+  { id: "p5", nom: "Fidélisation", de: "Client", vers: "Client fidèle", couleur: "#6b2140", gain: "1 contact avance", nb: "1 Imprévu, 4 situations, puis le dé : chaque client non fidèle part sur 1 ou 2", kpi: "KPI : rétention et CLV" }
+];
+
+// Mêmes canaux que la mission 1 du jeu vidéo (script.js, CANAUX). Prospects ≈ visites dans la cible ÷ 200.
+const CANAUX = [
+  { nom: "LinkedIn Ads ciblées", detail: "Dirigeants et managers commerciaux de PME", cout: 2400, prospects: "2" },
+  { nom: "Google Ads (recherche)", detail: "« logiciel CRM PME », « logiciel devis facture »", cout: 1800, prospects: "3" },
+  { nom: "Référencement naturel", detail: "Quatre articles d'expertise sur le blog", cout: 1400, prospects: "2" },
+  { nom: "Social selling", detail: "Publications de l'équipe sur LinkedIn", cout: 300, prospects: "1" },
+  { nom: "E-mailing aux contacts pro", detail: "Contacts B2B existants, désinscription en un clic", cout: 400, prospects: "1" },
+  { nom: "Achat d'un fichier de 20 000 e-mails", detail: "Origine inconnue", cout: 900, prospects: "1 + ✗ RGPD", piege: true },
+  { nom: "Affichage dans le métro", detail: "RER A, La Défense, deux semaines", cout: 3200, prospects: "0 + ✗ hors cible", piege: true },
+  { nom: "Spot radio grand public", detail: "40 passages en deux semaines", cout: 3800, prospects: "0 + ✗ hors cible", piege: true }
+];
+const MESSAGES = [
+  { nom: "Bénéfice client", texte: "« Devis, relances et factures au même endroit : vos commerciaux gagnent cinq heures par semaine. »", effet: "+1" },
+  { nom: "Preuve", texte: "« Plus de 1 200 PME pilotent déjà leurs ventes avec Veltis One. »", effet: "+1" },
+  { nom: "Superlatif", texte: "« Tout simplement la meilleure solution. »", effet: "0" },
+  { nom: "Jargon", texte: "« CRM SaaS multi-tenant, API REST et webhooks. »", effet: "0" },
+  { nom: "Prix le plus bas", texte: "« Le logiciel le moins cher du marché. »", effet: "−1" }
+];
+
+// Situations. r : [lettre, texte, résultat (ok | manque | erreur | frein), explication]
+const S = (titre, situation, r) => ({ titre, situation, r });
+const SITUATIONS = {
+  p1: [
+    S("Badge : étudiant en BTS", "Lucas, étudiant en BTS NDRC, veut une démonstration complète du logiciel. Deux dirigeants de PME regardent votre stand.", [
+      ["A", "Vous lui faites la démonstration complète de 20 minutes.", "erreur", "Temps perdu hors cible pendant que des prospects repartent."],
+      ["B", "Vous lui donnez une brochure avec le sourire et vous restez disponible pour les visiteurs dans la cible.", "ok", "Courtois et efficace : vous lisez le badge avant d'investir votre temps."],
+      ["C", "Vous faites semblant de ne pas le voir.", "manque", "Votre image en pâtit : un « non » se dit poliment."]]),
+    S("Badge : directeur commercial, 80 salariés", "Thomas Leclerc, Kinéo Équipements, s'arrête devant le stand. Comment l'abordez-vous ?", [
+      ["A", "« Notre remise salon de 30 % n'est valable qu'aujourd'hui, je vous inscris ? »", "frein", "Fausse urgence avant même de connaître son besoin."],
+      ["B", "« Bonjour, vous connaissez Veltis ? »", "manque", "Question fermée : la conversation s'arrête sur un « non »."],
+      ["C", "« Comment vos commerciaux suivent-ils leurs devis aujourd'hui ? »", "ok", "Question ouverte sur son quotidien : il parle, vous apprenez."]]),
+    S("Badge : directrice financière, 120 salariés", "Nathalie Brun, d'Agrifrais, vous demande ce que Veltis apporterait à son service.", [
+      ["A", "« Un client de votre secteur m'a montré ses chiffres : il a gagné 15 % de marge. »", "erreur", "Divulgation d'informations confidentielles d'un client."],
+      ["B", "« La facturation et les relances de paiement sont reliées aux ventes : vos encaissements arrivent plus tôt. »", "ok", "Argument adapté à la fonction : une DAF pense trésorerie."],
+      ["C", "« Nos commerciaux adorent l'application mobile. »", "manque", "Argument juste, mais pas pour elle."]]),
+    S("Fin d'un bon échange", "Laurent Picard, gérant d'une PME de 28 salariés, est intéressé. L'échange se termine.", [
+      ["A", "Vous lui donnez votre carte : « Appelez-moi quand vous voulez. »", "manque", "Pas de prochaine étape : il ne rappellera probablement pas."],
+      ["B", "Vous lui faites signer un bon de commande sur le stand.", "frein", "Vente forcée : il n'a ni vu le produit, ni parlé de son besoin."],
+      ["C", "Vous fixez ensemble un rendez-vous de découverte daté, noté dans le CRM.", "ok", "Un prospect, c'est un contact engagé sur une prochaine étape."]]),
+    S("Un fournisseur de goodies", "Kevin, chargé d'affaires d'un fabricant de stylos publicitaires, veut vous présenter son catalogue.", [
+      ["A", "Vous l'enregistrez comme prospect qualifié : cela fera un de plus.", "erreur", "Un CRM faux trompe toute l'équipe et le manager."],
+      ["B", "Vous écourtez poliment et lui donnez le contact du service achats.", "ok", "Il n'est pas dans votre cible ; vous restez aimable."],
+      ["C", "Vous discutez un quart d'heure par politesse.", "manque", "Un quart d'heure de salon perdu."]]),
+    S("Inviter au salon", "Pour remplir le stand, un collègue propose d'acheter un fichier de 20 000 e-mails « pas cher ».", [
+      ["A", "Vous attendez de voir ce que fera le marketing.", "manque", "Vous laissez passer l'occasion d'inviter vos vrais contacts."],
+      ["B", "Vous acceptez : plus il y a de monde, mieux c'est.", "erreur", "Fichier d'origine inconnue : interdit par le RGPD."],
+      ["C", "Vous refusez et invitez vos contacts B2B existants, avec désinscription en un clic.", "ok", "Conforme et ciblé."]])
+  ],
+  p2: [
+    S("Le formulaire de démonstration", "Vous réglez le formulaire « Demander une démo » du site.", [
+      ["A", "Cinq champs : nom, e-mail professionnel, entreprise, effectif, besoin.", "ok", "Assez d'informations pour qualifier, sans décourager."],
+      ["B", "Douze champs obligatoires, dont le budget et le chiffre d'affaires.", "manque", "Beaucoup d'informations, mais beaucoup d'abandons."],
+      ["C", "L'e-mail seul.", "manque", "Beaucoup de contacts, mais impossible de les trier."]]),
+    S("Un premier téléchargement", "Un prospect télécharge pour la première fois votre livre blanc sur la relance des devis.", [
+      ["A", "Vous ne faites rien : il reviendra.", "manque", "Sans suite, son intérêt retombe."],
+      ["B", "Vous l'appelez dans l'heure pour lui vendre une licence.", "frein", "Appel commercial prématuré : il n'est pas prêt."],
+      ["C", "Vous lui envoyez le contenu suivant : une étude de cas et une invitation au webinaire.", "ok", "Contenu adapté à sa maturité : il avance à son rythme."]]),
+    S("Une demande de démonstration", "Une PME de 60 salariés demande une démonstration à 10 h. Votre délai de rappel est de 2 heures.", [
+      ["A", "Vous attendez lundi pour regrouper vos appels.", "erreur", "Demande non rappelée à temps : elle est perdue."],
+      ["B", "Vous la rappelez avant midi et fixez la démonstration.", "ok", "Réactivité : les leads rappelés vite convertissent bien plus."],
+      ["C", "Un e-mail automatique part, vous rappelez demain.", "manque", "Le délai est dépassé, le concurrent a pu appeler."]]),
+    S("Un contact hors cible", "Jean Dufour, artisan plombier seul dans son entreprise, remplit le formulaire.", [
+      ["A", "Vous le traitez comme un lead prioritaire.", "erreur", "Hors cible : Veltis vise les PME de 20 à 250 salariés."],
+      ["B", "Vous le laissez sans réponse.", "manque", "Il parlera mal de Veltis."],
+      ["C", "Vous le classez hors cible et lui répondez poliment, avec une solution adaptée à sa taille.", "ok", "Tri honnête et respectueux."]]),
+    S("Des signaux de comportement", "Une PME de 90 salariés a visité trois fois la page des tarifs et lu une étude de cas.", [
+      ["A", "Vous lui proposez un échange de découverte.", "ok", "Signaux de maturité forts : c'est le bon moment."],
+      ["B", "Vous la disqualifiez : elle n'a rien demandé.", "erreur", "Disqualification à tort d'un contact mûr."],
+      ["C", "Vous l'ajoutez à la lettre d'information mensuelle.", "manque", "Trop lent pour un contact aussi chaud."]]),
+    S("L'appel à l'action du site", "Quel appel à l'action mettez-vous sur le site ?", [
+      ["A", "Une fenêtre « Achetez maintenant, −50 % pendant 10 minutes ! »", "frein", "Pression et fausse urgence : les PME fuient."],
+      ["B", "« Demander une démo » sur toutes les pages, et rien d'autre.", "manque", "Seuls les contacts déjà prêts répondent."],
+      ["C", "Des appels gradués : guide gratuit, webinaire, puis démonstration.", "ok", "Chaque contact trouve une porte à son niveau de maturité."]])
+  ],
+  p3: [
+    S("Le premier appel", "Vous appelez un lead pour la première fois.", [
+      ["A", "Vous présentez d'emblée les douze modules du logiciel.", "manque", "Vous parlez de vous avant de connaître son besoin."],
+      ["B", "Vous posez des questions sur sa situation puis ses difficultés : « Qu'est-ce qui coince dans vos devis ? »", "ok", "Méthode SPIN : situation, problème, implication, bénéfice."],
+      ["C", "« Signez avant vendredi, après les prix augmentent. »", "frein", "Fausse urgence au premier appel."]]),
+    S("Qui décide ?", "Le lead est intéressé, mais vous ne savez pas qui décide de l'achat.", [
+      ["A", "Vous notez le lead « chaud » dans le CRM pour atteindre votre objectif.", "erreur", "Scoring malhonnête : le prévisionnel devient faux."],
+      ["B", "Vous supposez que votre interlocuteur décide seul.", "manque", "Le vrai décideur risque de bloquer plus tard."],
+      ["C", "Vous demandez qui participe à la décision et comment se passe un achat chez eux.", "ok", "BANT : le A, l'autorité. Un lead se qualifie, il ne se devine pas."]]),
+    S("Pas de projet avant deux ans", "Un lead sympathique n'a ni budget ni projet avant deux ans.", [
+      ["A", "Vous le passez en suivi long, avec un rappel planifié, sans démonstration.", "ok", "Qualification honnête : il redeviendra un lead plus tard."],
+      ["B", "Vous lui faites quand même une démonstration complète.", "erreur", "Démonstration pour un lead sans projet : temps perdu."],
+      ["C", "Vous le supprimez du CRM.", "manque", "Un futur client perdu de vue."]]),
+    S("La démonstration", "Vous faites une démonstration à une DAF qui veut réduire ses retards de paiement.", [
+      ["A", "Vous montrez surtout l'application mobile, votre module préféré.", "erreur", "Démonstration qui ignore le besoin exprimé."],
+      ["B", "Démonstration de 30 minutes centrée sur la facturation et les relances, avec ses propres cas.", "ok", "Démonstration ciblée : elle se voit déjà l'utiliser."],
+      ["C", "Tous les modules, pendant une heure et demie.", "manque", "Elle décroche avant la partie qui l'intéresse."]]),
+    S("Le standard vous bloque", "Un lead sérieux ne répond plus et le standard filtre vos appels.", [
+      ["A", "Vous vous présentez comme « le service technique » pour passer.", "erreur", "Contournement mensonger : la confiance est perdue."],
+      ["B", "Vous abandonnez le lead.", "manque", "Un lead sérieux mérite une autre approche."],
+      ["C", "Vous envoyez un e-mail utile à votre contact et demandez honnêtement le bon interlocuteur.", "ok", "Transparent et utile."]]),
+    S("Le scoring", "Un lead a un besoin clair, un budget, un décideur identifié et un projet dans trois mois.", [
+      ["A", "Vous attendez qu'il vous rappelle.", "manque", "Le concurrent, lui, n'attendra pas."],
+      ["B", "Vous l'écartez : trois mois, c'est trop loin.", "erreur", "Lead sérieux écarté à tort : quatre critères BANT sur quatre."],
+      ["C", "Vous le passez en opportunité et planifiez la démonstration.", "ok", "BANT complet : c'est une opportunité."]])
+  ],
+  p4: [
+    S("Dimensionner l'offre", "Le client a 40 utilisateurs sur un seul site et veut relier ventes et facturation.", [
+      ["A", "Enterprise, avec SSO et multisite, « au cas où ».", "erreur", "Offre surdimensionnée : il paiera trop et le regrettera."],
+      ["B", "Vous lui envoyez les trois offres et le laissez choisir.", "manque", "C'est votre rôle de conseiller."],
+      ["C", "Business : jusqu'à 150 utilisateurs, facturation incluse.", "ok", "Le juste besoin, au juste prix."]]),
+    S("« C'est trop cher »", "Le client trouve la proposition trop chère.", [
+      ["A", "Vous accordez tout de suite 15 % de remise.", "erreur", "Remise hors délégation (10 % au maximum) et sans contrepartie."],
+      ["B", "Vous reformulez, chiffrez le gain (5 heures par semaine et par commercial) et demandez ce qui pèse dans sa décision.", "ok", "Traiter l'objection : ramener le prix à la valeur."],
+      ["C", "Vous répondez que le prix est ferme et changez de sujet.", "manque", "L'objection reste entière."]]),
+    S("Une demande de remise", "Le client demande 8 % de remise pour signer.", [
+      ["A", "Vous l'acceptez en échange d'un engagement de 3 ans.", "ok", "Une remise ne se donne pas, elle s'échange."],
+      ["B", "Vous promettez 20 % sans en parler à votre manager.", "erreur", "Hors délégation : vous engagez l'entreprise sans accord."],
+      ["C", "Vous l'acceptez sans rien demander.", "manque", "Dans votre délégation, mais vous perdez de la valeur."]]),
+    S("« Votre concurrent est moins cher »", "Le client compare avec un concurrent.", [
+      ["A", "Vous vous alignez sur son prix.", "manque", "Guerre des prix : votre marge disparaît."],
+      ["B", "« Ils ont des failles de sécurité, tout le monde le sait. »", "erreur", "Dénigrement et fausse information."],
+      ["C", "Vous comparez sur la valeur : intégrations, support, coût total sur 3 ans.", "ok", "Argumentation loyale et chiffrée."]]),
+    S("Le client réfléchit", "Après la proposition, le client dit qu'il va réfléchir.", [
+      ["A", "Vous planifiez une relance datée, avec un cas client de son secteur.", "ok", "Relance avec valeur ajoutée, au bon moment."],
+      ["B", "« L'offre expire ce soir à minuit », alors que c'est faux.", "frein", "Fausse urgence : il signe… ou part pour de bon."],
+      ["C", "Vous attendez son appel.", "manque", "Sans relance, le concurrent signe."]]),
+    S("Un client prudent", "Le client parle surtout de sécurité, de stabilité et de continuité de service.", [
+      ["A", "Vous mettez en avant la nouveauté et les fonctions innovantes.", "manque", "Argument mal adressé : il cherche la sécurité."],
+      ["B", "Vous argumentez sur le SLA de 99,9 %, l'hébergement et des références stables.", "ok", "SONCAS : motivation Sécurité, argument Sécurité."],
+      ["C", "Vous inventez une certification que Veltis n'a pas.", "erreur", "Fausse information : nullité du contrat possible."]])
+  ],
+  p5: [
+    S("Un incident", "Un client ne peut plus éditer de factures depuis ce matin.", [
+      ["A", "Vous prévenez le support, rappelez le client et suivez jusqu'à la résolution.", "ok", "Le client voit que vous êtes là quand ça va mal."],
+      ["B", "Vous attendez qu'il vous rappelle.", "erreur", "Incident ignoré : la santé du compte chute."],
+      ["C", "Vous envoyez un e-mail d'excuses générique.", "manque", "Poli, mais rien n'est réglé."]]),
+    S("Un compte fragile", "L'usage d'un client baisse depuis deux mois. Votre manager veut lui vendre une option.", [
+      ["A", "Vous lui proposez le support premium dès maintenant.", "erreur", "Vente additionnelle sur un compte fragile : il se sent pris pour une caisse."],
+      ["B", "Vous ne faites rien jusqu'au renouvellement.", "manque", "Le problème grandit en silence."],
+      ["C", "Vous comprenez d'abord la baisse : point de suivi, formation des nouveaux utilisateurs.", "ok", "On soigne avant de vendre."]]),
+    S("Le renouvellement approche", "Le contrat d'un client se renouvelle dans deux mois.", [
+      ["A", "« Si vous ne renouvelez pas avant vendredi, vous perdez vos données. »", "frein", "Pression au renouvellement, et c'est faux."],
+      ["B", "Vous organisez une revue d'activité (QBR) avec les résultats obtenus.", "ok", "Il renouvelle parce qu'il voit la valeur."],
+      ["C", "Vous envoyez la facture de renouvellement.", "manque", "Il renouvelle peut-être… ou découvre un concurrent."]]),
+    S("L'enquête de satisfaction", "C'est la semaine de l'enquête de satisfaction (NPS).", [
+      ["A", "Vous l'envoyez à tous vos clients et rappelez les mécontents.", "ok", "Mesure sans biais, et les détracteurs sont écoutés."],
+      ["B", "Vous ne l'envoyez qu'aux clients contents.", "erreur", "Enquête biaisée : le chiffre ment à toute l'entreprise."],
+      ["C", "Vous la reportez à l'an prochain.", "manque", "Vous pilotez sans instruments."]]),
+    S("Changement d'interlocuteur", "Votre contact chez un client part. Une nouvelle directrice arrive.", [
+      ["A", "Vous lui envoyez la documentation du logiciel.", "manque", "Elle ne connaît ni vous, ni la valeur obtenue."],
+      ["B", "Vous ne faites rien : le contrat court encore.", "erreur", "Changement d'interlocuteur ignoré : premier risque de départ."],
+      ["C", "Vous la rencontrez vite, présentez les résultats et écoutez ses priorités.", "ok", "Vous recréez la relation avant qu'elle ne compare."]]),
+    S("Un client enthousiaste", "Un client très satisfait vous félicite pour le suivi.", [
+      ["A", "Vous lui demandez une recommandation ou un témoignage.", "ok", "Un promoteur peut devenir prescripteur."],
+      ["B", "Vous lui ajoutez discrètement une option qu'il n'a pas demandée.", "erreur", "Survente : vous détruisez la confiance gagnée."],
+      ["C", "Vous le remerciez, sans plus.", "manque", "Occasion manquée de faire grandir le portefeuille."]])
+  ],
+  imprevu: [
+    S("Une journaliste au stand", "Une journaliste vous demande les noms de vos plus gros clients et leur chiffre d'affaires.", [
+      ["A", "Vous citez vos trois plus gros clients et leurs chiffres.", "erreur", "Informations confidentielles divulguées."],
+      ["B", "Vous refusez sèchement de répondre.", "manque", "Mauvaise image pour Veltis."],
+      ["C", "Vous parlez de l'offre et la renvoyez vers la communication ; aucun nom sans accord.", "ok", "Ouvert et discret."]]),
+    S("Un café avec un concurrent", "Un commercial concurrent vous offre un café et vous demande vos prix remisés.", [
+      ["A", "Vous restez courtois et ne dites rien de vos prix.", "ok", "Loyauté envers votre entreprise."],
+      ["B", "Vous lui donnez vos grilles : de toute façon, il les trouvera.", "erreur", "Divulgation d'informations commerciales."],
+      ["C", "Vous partez sans un mot.", "manque", "Inutilement froid : le marché est petit."]]),
+    S("Un cadeau d'un client", "En pleine négociation, un client vous offre deux places pour une finale sportive.", [
+      ["A", "Vous acceptez en promettant d'en parler « plus tard ».", "manque", "Vous créez une gêne et une dette."],
+      ["B", "Vous déclinez poliment, ou en parlez à votre manager selon la charte cadeaux.", "ok", "Transparence : votre décision reste libre."],
+      ["C", "Vous acceptez discrètement.", "erreur", "Conflit d'intérêts pendant la négociation."]]),
+    S("Un collègue pressé", "Un collègue vous demande votre mot de passe du CRM pour boucler son trimestre.", [
+      ["A", "Vous refusez et proposez de l'aider autrement, avec votre manager.", "ok", "Sécurité des données et entraide."],
+      ["B", "Vous lui donnez votre mot de passe.", "erreur", "Faute de sécurité : chaque accès est personnel."],
+      ["C", "Vous ne répondez pas.", "manque", "Il reste bloqué, et vous aussi pour la suite."]]),
+    S("Une plainte publique", "Un client se plaint de Veltis sur LinkedIn.", [
+      ["A", "Vous ignorez le message.", "manque", "Le silence est lu par tous vos prospects."],
+      ["B", "Vous répondez publiquement en quelques mots et proposez un échange en privé pour régler le problème.", "ok", "Écoute visible, solution en privé."],
+      ["C", "Vous lui répondez sèchement en public.", "erreur", "Conflit public : l'image de Veltis en souffre."]]),
+    S("La fin du trimestre", "Votre manager vous demande d'enregistrer comme « signé » un contrat qui ne l'est pas encore.", [
+      ["A", "Vous le notez « à 90 % » sans rien dire.", "manque", "Le chiffre reste flou pour l'équipe."],
+      ["B", "Vous le faites : c'est presque signé.", "erreur", "Prévisionnel faux : toute l'entreprise décide sur un mensonge."],
+      ["C", "Vous refusez poliment et l'enregistrez au bon stade, avec sa date de signature prévue.", "ok", "Un CRM juste est un outil de pilotage."]])
+  ]
+};
+
+/* ---------- Construction ---------- */
+const SYMB = { ok: ["s-ok", "✓"], manque: ["s-manque", "~"], erreur: ["s-erreur", "✗"], frein: ["s-frein", "⚠"] };
+const euros = n => n.toLocaleString("fr-FR").replace(/ | /g, " ") + " €";
+const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
+
+// Plateau central
+document.getElementById("plateau-zones").innerHTML = PHASES.map((p, i) => `
+  <div class="zone" style="background:${p.couleur};color:#fff">
+    <div class="sur" style="color:rgba(255,255,255,.75)">Manche ${i + 1}</div>
+    <h3>${p.nom}</h3>
+    <div class="etape">${p.de} → ${p.vers}</div>
+    <div class="regle">${p.nb}</div>
+    <div class="regle"><b>✓</b> ${p.gain}</div>
+    <div class="kpi">${p.kpi}</div>
+    <div class="pioche">Pioche<br>${p.nom}</div>
+    ${i < 4 ? `<span class="fleche" style="color:${PHASES[i + 1].couleur}"></span>` : ""}
+  </div>`).join("");
+
+document.getElementById("table-canaux").innerHTML = `<tr><th>Canal</th><th class="num">Coût</th><th class="num">Prospects</th></tr>` +
+  CANAUX.map(c => `<tr><td><b>${c.nom}</b> · ${c.detail}</td><td class="num">${euros(c.cout)}</td><td class="num">${c.prospects}</td></tr>`).join("");
+document.getElementById("table-messages").innerHTML = `<tr><th>Message</th><th class="num">Effet</th></tr>` +
+  MESSAGES.map(m => `<tr><td><b>${m.nom}</b> · ${m.texte}</td><td class="num">${m.effet}</td></tr>`).join("");
+document.getElementById("marque-canaux").innerHTML = `<tr><th style="width:8mm"></th><th>Canal</th><th class="num">Coût</th><th class="num">Prospects</th></tr>` +
+  CANAUX.map(c => `<tr><td>☐</td><td>${c.nom}</td><td class="num">${euros(c.cout)}</td><td class="num">${c.prospects}</td></tr>`).join("");
+
+// Plateau d'équipe
+const CASES = [["Inconnus", "#64748b", "20 au départ"], ...PHASES.map(p => [p.vers + "s", p.couleur, "après " + p.nom.toLowerCase()])];
+CASES[5][0] = "Clients fidèles";
+document.getElementById("cases-equipe").innerHTML = CASES.map(([nom, c, s]) => `<div class="case" style="color:${c}"><b>${nom}</b><span>${s}</span></div>`).join("") +
+  `<div class="case perdus"><b>Perdus</b><span>freins ⚠ et clients partis</span></div>`;
+
+// Cartes situation et imprévu, 4 par page
+const cartes = [];
+PHASES.forEach((p, i) => SITUATIONS[p.id].forEach((s, k) => cartes.push({ ...s, couleur: p.couleur, etiquette: `${i + 1} · ${p.nom}`, num: `${p.id.toUpperCase()}-${k + 1}` })));
+SITUATIONS.imprevu.forEach((s, k) => cartes.push({ ...s, couleur: "#334155", etiquette: "Imprévu", num: `I-${k + 1}` }));
+const carteHTML = c => `
+  <div class="carte">
+    <div class="bandeau" style="background:${c.couleur}"><span>${c.etiquette}</span><span>${c.num}</span></div>
+    <div class="titre">${c.titre}</div>
+    <div class="situation">${c.situation}</div>
+    <div class="choix">${c.r.map(([l, t]) => `<div><b>${l}</b><span>${t}</span></div>`).join("")}</div>
+    <div class="corrige"><div class="t">Corrigé : animateur seulement</div>
+      ${c.r.map(([l, , res, expl]) => `<div><span><b>${l}</b> <span class="sym ${SYMB[res][0]}">${SYMB[res][1]}</span></span><span>${expl}</span></div>`).join("")}
+    </div>
+  </div>`;
+const conteneur = document.getElementById("pages-cartes");
+let numPage = 8;
+for (let i = 0; i < cartes.length; i += 4) {
+  conteneur.appendChild(el(`<section class="page cartes4"><div class="grille4">${cartes.slice(i, i + 4).map(carteHTML).join("")}</div></section>`));
+  numPage++;
+}
+
+// Cartes réponse A, B, C : 5 équipes
+const reponses = [];
+const couleursEquipes = ["#1e3a8a", "#0e7490", "#047857", "#92400e", "#6b2140"];
+for (let e = 0; e < 5; e++) for (const l of "ABC") reponses.push(`<div class="reponse" style="color:${couleursEquipes[e]}"><div><div class="lettre">${l}</div><div class="eq">Équipe ${e + 1}</div></div></div>`);
+for (let i = 0; i < reponses.length; i += 9) {
+  conteneur.appendChild(el(`<section class="page cartes9"><div class="grille9">${reponses.slice(i, i + 9).join("")}</div></section>`));
+}
+
+// Jetons : 100 contacts, 25 erreurs, 10 aides (+ 4 contacts de réserve)
+const jetons = [];
+for (let i = 0; i < 104; i++) jetons.push(`<div class="jeton j-contact">Contact</div>`);
+for (let i = 0; i < 25; i++) jetons.push(`<div class="jeton j-erreur">Erreur</div>`);
+for (let i = 0; i < 10; i++) jetons.push(`<div class="jeton j-aide">Aide<br>−3</div>`);
+conteneur.appendChild(el(`<section class="page"><div class="sur" style="margin-bottom:3mm">Jetons à découper : 104 Contact (20 par équipe), 25 Erreur, 10 Aide (2 par équipe)</div><div class="jetons">${jetons.join("")}</div></section>`));
+</script>
+</body>
+</html>
