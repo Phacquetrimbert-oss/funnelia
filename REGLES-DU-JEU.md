@@ -1,5 +1,7 @@
 # Règles du jeu — Funnelia
 
+*Version courte pour les joueurs. Toutes les règles en détail : [docs/gameplay-et-regles.md](docs/gameplay-et-regles.md).*
+
 ## Le principe
 
 Vous êtes commercial chez **Veltis**, un éditeur de logiciel (fictif) installé à La Défense. Votre métier : faire avancer des contacts dans le **tunnel de conversion** :

@@ -29,7 +29,7 @@ Chaque mission existe en profil **terrain** ou **sédentaire** et en exigence **
 
 **Parcours enchaîné** (option de l'accueil) : chaque mission hérite du résultat de la précédente. Une étape ratée laisse moins de matière à la suivante (moins de prospects entrants, un lead sérieux ou une opportunité de moins, des clients en moins bonne santé) ; une étape réussie avec au moins 2 étoiles donne un petit avantage. Ce qu'on rate en amont se paie en aval.
 
-Règles complètes : [REGLES-DU-JEU.md](REGLES-DU-JEU.md).
+Règles pour les joueurs : [REGLES-DU-JEU.md](REGLES-DU-JEU.md). Document de référence complet (gameplay, règles des deux versions, missions, KPI, exemple de partie, glossaire) : [docs/gameplay-et-regles.md](docs/gameplay-et-regles.md).
 
 ## Version physique : le jeu de plateau
 
@@ -71,7 +71,7 @@ Tout se joue aussi à la souris, et au tactile sur tablette.
 
 Le jeu doit toujours s'ouvrir par double-clic : pas de module ES, pas de chargement de fichier par `fetch`, et Three.js reste en r128. Les raisons sont expliquées dans [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Documentation : [game design](docs/game-design.md) · [performances](docs/performances.md) · [interface](docs/ux.md) · [ouverture du code](docs/open-source.md) · [ajouter une mission](docs/ajouter-une-mission.md) · [guide du formateur](docs/guide-formateur.md).
+Documentation : [gameplay et règles](docs/gameplay-et-regles.md) · [game design](docs/game-design.md) · [performances](docs/performances.md) · [interface](docs/ux.md) · [ouverture du code](docs/open-source.md) · [ajouter une mission](docs/ajouter-une-mission.md) · [guide du formateur](docs/guide-formateur.md).
 
 ## Contribuer
 
