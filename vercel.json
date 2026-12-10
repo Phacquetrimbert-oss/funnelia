@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "sh outils/construire-site.sh",
+  "outputDirectory": "_site",
+  "cleanUrls": false,
+  "headers": [
+    { "source": "/(vendor|fonts|assets)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
+}

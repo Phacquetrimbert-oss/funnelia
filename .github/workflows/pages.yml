@@ -32,16 +32,8 @@ jobs:
         run: python3 outils/verifier-donnees.py
 
       - name: Rassembler les fichiers du jeu
-        # Seuls les fichiers chargés par index.html sont publiés : les modèles
-        # .glb (sources et versions allégées) restent dans le dépôt.
-        run: |
-          mkdir -p _site/assets/personnages
-          cp index.html style.css script.js LICENSE LICENSE-CONTENUS CREDITS.md _site/
-          cp -R textes vendor fonts _site/
-          cp assets/personnages/*.js _site/assets/personnages/
-          for f in $(grep -oE '(src|href)="[^":]+"' index.html | cut -d'"' -f2); do
-            test -f "_site/$f" || { echo "Fichier manquant dans _site : $f"; exit 1; }
-          done
+        # Même script que Vercel (vercel.json) : outils/construire-site.sh.
+        run: sh outils/construire-site.sh
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
