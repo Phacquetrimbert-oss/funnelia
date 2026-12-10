@@ -6865,6 +6865,7 @@ function afficherHistorique() {
 }
 
 function afficherAccueil() {
+  annulerSuiteAuto();
   enregistrerAbandon();
   viderNiveau();
   jeu.mode = "menu";
@@ -6973,6 +6974,7 @@ function libelleHeritage(her) {
 }
 
 function lancerNiveau(i) {
+  annulerSuiteAuto();
   enregistrerAbandon();
   viderNiveau();
   const def = NIVEAUX[i];
@@ -7202,12 +7204,14 @@ function terminerNiveau(succes, etoiles, texte, options = {}) {
 
   const zone = $("bilan-boutons");
   zone.innerHTML = "";
+  annulerSuiteAuto();
   const bouton = (label, classe, action) => {
     const b = document.createElement("button");
     b.className = classe;
     b.textContent = label;
-    b.addEventListener("click", () => { son("clic"); action(); });
+    b.addEventListener("click", () => { annulerSuiteAuto(); son("clic"); action(); });
     zone.appendChild(b);
+    return b;
   };
   const nouveauxBadges = verifierBadges();
   $("bilan-badges").classList.toggle("cache", !nouveauxBadges.length);
@@ -7215,9 +7219,38 @@ function terminerNiveau(succes, etoiles, texte, options = {}) {
   nouveauxBadges.forEach((d, k) => setTimeout(() => message(`${T("Badge débloqué : ", "Badge unlocked: ")}${d.nom}`, "badge", 3600), 600 + k * 700));
   bouton((EN ? "Print the report" : "Imprimer le bilan"), "btn-secondaire", () => window.print());
   bouton((EN ? "Change stage" : "Changer d'étape"), "btn-secondaire", afficherAccueil);
-  bouton(succes ? (EN ? "Replay the mission" : "Rejouer la mission") : (EN ? "Restart the mission" : "Recommencer la mission"), "btn-principal", () => lancerNiveau(i));
+  const suivante = succes && !demo.actif && i + 1 < NIVEAUX.length ? i + 1 : -1;
+  bouton(succes ? (EN ? "Replay the mission" : "Rejouer la mission") : (EN ? "Restart the mission" : "Recommencer la mission"), suivante >= 0 ? "btn-secondaire" : "btn-principal", () => lancerNiveau(i));
+  if (suivante >= 0) {
+    // Mission réussie : passage automatique à l'étape suivante après un compte à rebours,
+    // que le joueur peut arrêter pour prendre le temps de lire son bilan.
+    const nomSuivante = NIVEAUX[suivante].phase;
+    const rester = bouton((EN ? "Stay on the report" : "Rester sur le bilan"), "btn-secondaire", () => {
+      rester.remove();
+      principal.textContent = (EN ? `Next stage: ${nomSuivante}` : `Étape suivante : ${nomSuivante}`);
+    });
+    const principal = bouton("", "btn-principal", () => lancerNiveau(suivante));
+    let reste = DELAI_SUITE_AUTO;
+    const majLibelle = () => { principal.textContent = (EN ? `Next stage: ${nomSuivante} (${reste} s)` : `Étape suivante : ${nomSuivante} (${reste} s)`); };
+    majLibelle();
+    suiteAuto = setInterval(() => {
+      if (jeu.mode !== "bilan" || jeu.niveauIndex !== i) { annulerSuiteAuto(); return; }
+      reste -= 1;
+      if (reste > 0) { majLibelle(); return; }
+      annulerSuiteAuto();
+      lancerNiveau(suivante);
+    }, 1000);
+  }
   $("ecran-bilan").querySelector(".carte-ecran").scrollTop = 0;
   afficherEcran("ecran-bilan");
+}
+
+/* Passage automatique à l'étape suivante après une mission réussie (bilan). */
+const DELAI_SUITE_AUTO = 15;   // secondes
+let suiteAuto = null;
+function annulerSuiteAuto() {
+  if (suiteAuto) clearInterval(suiteAuto);
+  suiteAuto = null;
 }
 
 function mettreEnPause() {
