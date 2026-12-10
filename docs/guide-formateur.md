@@ -15,6 +15,23 @@ Public visé : étudiants en commerce, négociation et relation client (BTS NDRC
    - **exigence standard ou confirmé** : objectifs plus élevés et moins de temps en confirmé.
 4. **Vérifier la fluidité** : la qualité « Moyen » convient à la plupart des ordinateurs ; le jeu baisse lui-même la qualité si l'image ralentit (Paramètres).
 
+## Parcours enchaîné
+
+Pour faire sentir que les étapes du tunnel dépendent les unes des autres, cochez **« Parcours enchaîné »** dans le profil (lien « Modifier »). Chaque mission hérite alors du dernier résultat de l'étape précédente, pour le même profil et la même exigence :
+
+| Mission | Si l'étape précédente a échoué | Si elle est réussie avec 2 ou 3 étoiles |
+|---|---|---|
+| 2. Captation | 2 prospects entrants de moins | 2 de plus, dont une demande de démonstration |
+| 3. Qualification | un lead sérieux de moins | un lead sérieux de plus |
+| 4. Closing | une opportunité de moins | +10 de confiance pour chaque client |
+| Bonus. Fidélisation | santé des comptes −8 | santé des comptes +6 |
+
+Le briefing explique l'effet au joueur, et la colonne « Parcours enchaîné » de l'export CSV indique s'il a joué la mission affaiblie, renforcée ou normale. Question de débriefing : *qu'est-ce que votre étape ratée a coûté à la suivante ?*
+
+## Format court : le jeu de plateau
+
+Pour sensibiliser un groupe en une seule séance (45 à 60 minutes, puis 15 minutes de débriefing), utilisez la version physique : [plateau/funnelia-plateau.pdf](../plateau/funnelia-plateau.pdf). Elle couvre les cinq étapes, et sa fiche de l'animateur donne le déroulé minuté et les questions de débriefing. Le jeu vidéo prend ensuite le relais pour approfondir chaque étape.
+
 ## Déroulé conseillé
 
 Durées indicatives, à ajuster après vos premières séances.

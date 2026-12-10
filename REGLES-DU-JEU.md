@@ -1,0 +1,121 @@
+# Règles du jeu — Funnelia
+
+## Le principe
+
+Vous êtes commercial chez **Veltis**, un éditeur de logiciel (fictif) installé à La Défense. Votre métier : faire avancer des contacts dans le **tunnel de conversion** :
+
+**Inconnu → Prospect → Lead → Opportunité → Client → Client fidèle**
+
+Chaque mission correspond à une étape du tunnel. Vous y avez un **objectif chiffré** à atteindre dans un **temps limité** (le temps du jeu est simulé et peut être accéléré).
+
+## Avant de jouer
+
+Sur l'écran d'accueil, choisissez :
+
+- **la langue** : FR ou EN ;
+- **votre profil** :
+  - **terrain** : vous rencontrez les clients en face à face (vous voyez leurs réactions, mais les rendez-vous prennent du temps) ;
+  - **sédentaire** : vous travaillez depuis votre poste, en visio et au téléphone (plus rapide, mais une démonstration en visio se limite à 3 modules) ;
+- **votre niveau d'exigence** : **standard**, ou **confirmé** (objectifs plus élevés, moins de temps).
+
+Chaque mission commence par un **briefing** : la situation, l'objectif et les critères de réussite (bouton « Détails »).
+
+## Les missions
+
+| Mission | Étape | Votre objectif (niveau standard) |
+|---|---|---|
+| **1. Prospection** | Inconnu → Prospect | Répartir un budget de 5 000 € entre des canaux de visibilité, puis tenir un stand de salon. Atteindre au moins 1 800 visiteurs sur le mois et 5 prospects qualifiés au salon. |
+| **2. Captation** | Prospect → Lead | Régler le formulaire et l'appel à l'action du site, puis qualifier au moins 8 leads entrants d'ici jeudi soir, en rappelant chaque demande de démonstration dans les 2 heures ouvrées. |
+| **3. Qualification** | Lead → Opportunité | Interroger vos leads (méthodes SPIN et BANT), écarter ceux qui n'ont pas de projet, et réussir au moins 2 démonstrations avec des leads sérieux d'ici mercredi soir. |
+| **4. Closing** | Opportunité → Client | Signer au moins 2 contrats sur 3 opportunités en huit jours ouvrés, sans dépasser votre délégation de remise. |
+| **Bonus. Fidélisation** | Client → Client fidèle | Pendant 12 semaines, garder votre portefeuille (1 client perdu au maximum), le développer et mesurer la satisfaction de vos clients. |
+
+### Conseils par mission
+
+- **Prospection** : choisissez des canaux où se trouve votre cible. Attention aux pièges (fichier d'adresses acheté = non conforme au RGPD, radio grand public = hors cible). Au salon, **lisez le badge** du visiteur (fonction, taille de l'entreprise) avant de lui parler, posez une question ouverte et adaptez votre argument à sa fonction. Obtenez toujours une **prochaine étape datée**.
+- **Captation** : un formulaire court rapporte plus de contacts, un formulaire long donne plus d'informations. Proposez le bon contenu selon la maturité du contact. **Rappelez vite** les demandes de démonstration : passé le délai, elles sont perdues.
+- **Qualification** : posez les bonnes questions avant de montrer le produit. Une démonstration doit répondre au besoin du client, pas tout montrer. N'écartez pas un lead sérieux, et ne faites pas de démo à un lead sans projet.
+- **Closing** : dimensionnez l'offre au juste besoin. Une remise de plus de **10 %** demande l'accord du manager. **Ne concédez une remise qu'en échange d'une contrepartie.** Relancez les clients en réflexion avant l'échéance, sinon le concurrent signe.
+- **Fidélisation** : traitez les incidents et les changements d'interlocuteur avant leur échéance. Organisez une revue d'activité (QBR) avant chaque renouvellement. Ne proposez une vente additionnelle qu'à un client satisfait. En semaine 6, lancez l'enquête de satisfaction et rappelez les clients mécontents.
+
+## Le parcours enchaîné (option)
+
+Dans votre profil (lien « Modifier » sur l'accueil), cochez **« Parcours enchaîné »**. Chaque mission hérite alors de votre dernier résultat à l'étape précédente :
+
+- **Étape précédente ratée** : la mission démarre avec moins de matière (2 prospects entrants de moins en Captation, un lead sérieux de moins en Qualification, une opportunité de moins en Closing, des clients en moins bonne santé en Fidélisation).
+- **Étape précédente réussie avec 2 ou 3 étoiles** : un petit avantage (contacts en plus, clients plus confiants ou en meilleure santé).
+- Sinon, la mission démarre normalement.
+
+Le briefing vous indique ce dont vous héritez. Ce qu'on rate en amont se paie en aval.
+
+## Comment on joue
+
+- **Observer** : badge du visiteur, fiche CRM, réactions du client.
+- **Agir** : se déplacer, parler, choisir une réponse parmi 3 ou 4, régler un budget ou une offre.
+- **Recevoir un retour immédiat** :
+  - **✓** : bonne pratique ;
+  - **« à revoir »** : un manque, pas une faute (par exemple, échanger une carte de visite sans fixer de prochaine étape) ;
+  - **Erreur** : une faute professionnelle (remise hors délégation, information confidentielle divulguée, mensonge, non-respect du RGPD…).
+
+Les réponses sont **mélangées à chaque dialogue** : la bonne réponse n'est jamais au même endroit, il faut lire.
+
+## Ce qui vous fait perdre
+
+- **5 erreurs = fin de la mission.** L'éthique et la conformité ne se négocient pas.
+- **Objectif non atteint** à la fin du temps imparti = mission échouée.
+
+## Les imprévus
+
+Pendant une mission, des situations hors script peuvent arriver : une journaliste au stand, un appel ou une visite inattendue d'un client ou d'un collègue. Ce sont souvent des questions d'éthique, de confidentialité ou de loyauté : réfléchissez avant de répondre.
+
+## L'aide
+
+- **Le guide du commercial** (touche G) : gratuit.
+- **Les collègues** : leur parler est gratuit et fait monter votre réseau interne.
+- **Un coup de pouce ciblé** (Léa au marketing, Yanis en avant-vente, Inès au service client) : **coûte 3 points** sur votre score.
+
+## Le score
+
+À la fin de chaque mission, un **bilan** affiche votre score sur 100, vos indicateurs (KPI), les compétences travaillées et vos erreurs expliquées.
+
+**Mission réussie :**
+45 points
+\+ 10 points par étoile
+\+ jusqu'à 25 points selon la part de bonnes décisions
+− 4 points par erreur
+− 3 points par aide payante
+→ score compris entre 40 et 100.
+
+**Mission échouée :** 39 points au maximum.
+
+**Niveaux** : Non acquis, Acquis, Maîtrise, Excellence. Les critères de Maîtrise et d'Excellence sont propres à chaque mission (par exemple, en Closing : toutes les opportunités signées, remise moyenne de 10 % au plus et une erreur au maximum pour l'Excellence).
+
+## Votre progression
+
+- **Votre tunnel personnel (de 0 à 100)** : une bonne pratique vous fait monter (+1 à +2), une erreur descendre (−2), et un **frein à la conversion** (pression, fausse urgence, remise forcée) encore plus (−6).
+- **La valeur de vos clients sur la durée (CLV)** dépend de votre façon de vendre : forcer une vente aujourd'hui fait perdre de la valeur demain.
+- **Le tableau de bord d'équipe** (touche K) vous compare à sept autres commerciaux : chiffre d'affaires, prévisionnel, marge, rentabilité.
+- Badges, classement sur le poste et certificat récompensent votre parcours.
+
+## Les commandes
+
+| Action | Clavier |
+|---|---|
+| Se déplacer | Z Q S D, W A S D ou flèches |
+| Regarder | Souris (cliquer dans la scène) |
+| Parler, agir | E, Espace ou Entrée |
+| Choisir une réponse | Touches 1 à 9 |
+| Ouvrir le CRM | Tab |
+| Tableau de bord · équipe · guide · plan · aide | K · O · G · P · H |
+| Accélérer le temps · couper le son | F · M |
+| Pause et menu | Échap |
+
+Le jeu se joue aussi entièrement à la souris, ou au doigt sur tablette.
+
+---
+
+## Version physique
+
+Le jeu existe aussi en **jeu de plateau** (2 à 5 équipes, 45 à 60 minutes) : kit à imprimer dans [plateau/funnelia-plateau.pdf](plateau/funnelia-plateau.pdf).
+
+*Toutes les entreprises, personnes et données du jeu sont fictives.*

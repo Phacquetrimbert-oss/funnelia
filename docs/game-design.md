@@ -46,6 +46,7 @@ flowchart LR
 | **Santé des comptes** (mission bonus) | Incidents, changement d'interlocuteur, renouvellements : la santé de chaque compte évolue. | Fidélisation, churn, NPS, CLV. |
 | **Cinq erreurs au maximum** | À la cinquième, la mission s'arrête. | L'éthique et la conformité ne se négocient pas. |
 | **Tunnel du joueur et CLV projetée** | Chaque bonne pratique fait monter le joueur dans son propre tunnel (de +1 à +2), une erreur le fait descendre (−2), un « frein à la conversion » (pression, fausse urgence, remise forcée) encore plus (−6). La CLV de ses clients en dépend. | Le court terme (forcer la vente) détruit la valeur à long terme. |
+| **Parcours enchaîné** (option) | Chaque mission hérite du résultat de la précédente : un échec retire de la matière à l'étape suivante (prospects entrants, lead sérieux, opportunité, santé des comptes), une réussite à 2 étoiles ou plus en ajoute un peu. | Interdépendance des étapes du tunnel : ce qu'on rate en amont se paie en aval. |
 | **Profil terrain ou sédentaire** | Le face à face donne accès au non-verbal mais coûte du temps ; la visio limite la démonstration à 3 modules. | Coût et efficacité des canaux de vente. |
 | **Temps simulé, accélérable** | La journée avance ; certaines actions coûtent des minutes. | Organisation et priorisation. |
 | **Imprévus** | Une journaliste au stand, un appel ou une visite inattendus d'un client ou d'un collègue : des situations hors script, souvent éthiques. | Confidentialité, loyauté, relation client. |
@@ -92,7 +93,22 @@ Mesures sur la machine du développeur avec le banc automatique (Maj + F3), qual
 
 Cibles du cahier des charges, par étage : moins de 300 appels de dessin ✔, moins de 300 000 triangles ✔, 60 FPS en Moyen ✔ et au moins 45 FPS en Élevé ✔ (57,6 à 59,9). Moins de 60 matériaux : non atteint (103 à 121), ce sont ceux du décor (écrans, affiches, sols).
 
-## 6. Pour la soutenance et les tests
+## 6. Version physique
+
+Le jeu de plateau ([plateau/funnelia-plateau.pdf](../plateau/funnelia-plateau.pdf)) transpose les mêmes règles du métier pour 2 à 5 équipes et un animateur, en 45 à 60 minutes :
+
+| Jeu vidéo | Jeu de plateau |
+|---|---|
+| Tunnel du joueur, contacts qui changent d'étape | 20 jetons Contact qui avancent case par case sur le plateau d'équipe ; une bonne réponse ne fait avancer que les contacts présents dans l'étape de départ. |
+| Plan de visibilité sous budget (mission 1) | Mêmes 8 canaux et 5 messages, budget de 5 000 €, mêmes pièges (fichier acheté : RGPD ; affichage et radio : hors cible). |
+| Dialogues à réponses mélangées, retours ✓ / à revoir / erreur | 30 cartes Situation (6 par étape) à trois réponses, corrigé au bas de la carte, réponses simultanées des équipes. |
+| Frein à la conversion (−6 au tunnel) | Symbole ⚠ : une Erreur et un contact perdu. |
+| 5 erreurs au maximum | À la 5e Erreur, les contacts de l'équipe ne bougent plus. |
+| Aides payantes (−3 points) | Jetons Aide (−3 points) : l'animateur montre une mauvaise réponse. |
+| Imprévus | 6 cartes Imprévu (confidentialité, loyauté, sécurité). |
+| KPI du bilan, CLV | Feuille de marque : coût par prospect, taux de chaque étape, rétention, CLV ; score fondé sur la valeur client. |
+
+## 7. Pour la soutenance et les tests
 
 - **Mode démo** : bouton « Démo (5 min) » de l'accueil, ou `index.html?demo`. Le jeu se joue seul pendant 5 minutes, en 7 chapitres légendés (le défi, le briefing, la prospection au salon, le closing, le tableau de bord, le bilan, la fin). → chapitre suivant, ← reprendre, Espace pause, Échap quitter. Tout est réel (vrai moteur, vrais dialogues, vrais calculs) ; seul le chapitre « bilan » part d'une mission préparée : plan validé (avec un fichier acheté, pour montrer une erreur RGPD expliquée), cinq prospects qualifiés, tous les visiteurs de la journée passés au stand. Le bilan est ensuite calculé par le jeu. La démo ne touche jamais à la progression du joueur.
 - **Tests joueurs** : l'export CSV (onglet Historique) donne, pour chaque mission terminée ou abandonnée, la durée réelle, le temps en pause, le temps passé en accéléré, le nombre d'accélérations et la durée simulée. Les abandons (retour à l'accueil, autre mission, onglet fermé) sont listés sans fausser l'historique ni le classement.
