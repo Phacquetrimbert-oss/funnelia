@@ -11128,6 +11128,7 @@ function afficherSaisieAvant() {
     return `<label class="aa-champ"><span>${echapper(k.nom)}</span><span class="aa-saisie"><input type="text" inputmode="decimal" maxlength="12" data-kpi-avant="${k.id}" value="${Number.isFinite(v) ? decimal(v) : ""}" autocomplete="off" spellcheck="false"><small>${unite(k)}</small></span></label>`;
   };
   $("avant-periode").value = av.periode || "";
+  $("avant-import-etat").className = "aa-import-etat cache";
   $("avant-formulaire").innerHTML = GROUPES_PERF.map(g => `<fieldset class="aa-bloc" style="--c:${g.couleur}"><legend>${echapper(g.nom)}</legend>${KPI_PERF.filter(k => k.g === g.cle).map(champ).join("")}</fieldset>`).join("");
   ["hud", "manette", "indice", "minimap", "rappel-touches"].forEach(id => $(id).classList.add("cache"));
   afficherEcran("ecran-avant");
@@ -11142,6 +11143,271 @@ function enregistrerSaisieAvant() {
 }
 $("btn-avant-valider").addEventListener("click", () => { son("clic"); enregistrerSaisieAvant(); });
 $("btn-avant-plus-tard").addEventListener("click", () => { son("clic"); afficherAccueil(); });
+
+// Import d'un fichier pour remplir les KPI « avant » (Excel .xlsx, CSV, JSON), sans serveur : tout est lu dans le navigateur
+const normaliserLibelle = t => " " + String(t ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+// Noms et synonymes reconnus, en français et en anglais, quelle que soit la langue du jeu
+const ALIAS_KPI = {
+  prospects: ["prospects qualifiés", "prospects qualifiés rdv fixé", "qualified prospects", "prospects"],
+  txContactProspect: ["taux échange prospect", "taux échange → prospect", "taux contact prospect", "conversation prospect rate", "conversation → prospect rate", "contact to prospect rate"],
+  partCible: ["part des échanges dans la cible", "part dans la cible", "échanges dans la cible", "part cible", "share of conversations on target", "on target", "taux de ciblage"],
+  tiedes: ["contacts tièdes", "tièdes", "lukewarm contacts", "lukewarm", "sans prochaine étape datée", "no dated next step"],
+  leads: ["leads qualifiés", "qualified leads", "mql", "leads"],
+  txVisiteurLead: ["taux de conversion visiteur lead", "visiteur lead", "visitor lead conversion rate", "visitor lead", "taux de conversion du site", "website conversion rate"],
+  cpl: ["coût par lead", "cost per lead", "cpl"],
+  delaiRappel: ["délai moyen de rappel", "délai de rappel", "temps de rappel", "average call back time", "call back time", "callback time", "speed to lead", "temps de réponse"],
+  rdvCaptation: ["rendez-vous obtenus", "rdv obtenus", "meetings booked", "rendez-vous", "rdv", "meetings"],
+  txQualification: ["taux de qualification", "qualification rate", "taux sql", "lead to sql", "sql"],
+  fiabiliteScoring: ["fiabilité du scoring", "fiabilité scoring", "scoring reliability", "lead scoring", "scoring"],
+  bant: ["critères bant connus par lead", "critères bant", "bant criteria", "bant"],
+  demos: ["démonstrations réussies", "successful demos", "démonstrations", "démos", "demos", "démo", "demo"],
+  txLeadOpportunite: ["taux lead opportunité", "lead opportunité", "lead to opportunity rate", "lead to opportunity", "lead opportunity", "taux de création d'opportunités"],
+  txClosing: ["taux de closing", "closing rate", "win rate", "taux de signature", "taux de transformation", "taux de gain", "opportunité client", "opportunity customer"],
+  caSigne: ["chiffre d'affaires signé", "ca signé", "revenue signed", "chiffre d'affaires", "revenue", "bookings", "arr", "ca"],
+  panier: ["panier moyen", "average deal size", "deal size", "average deal", "ticket moyen", "panier", "acv"],
+  remise: ["remise moyenne", "average discount", "remise", "discount", "rabais"],
+  cycle: ["cycle de vente moyen", "cycle de vente", "average sales cycle", "sales cycle", "durée du cycle", "cycle"],
+  cpa: ["coût d'acquisition client", "coût d'acquisition", "customer acquisition cost", "acquisition cost", "cpa", "cac"],
+  retention: ["taux de rétention client", "taux de rétention", "customer retention rate", "retention rate", "rétention", "retention", "taux de renouvellement", "renewal rate"],
+  churn: ["taux d'attrition", "attrition", "churn rate", "churn"],
+  nrr: ["rétention nette du revenu", "net revenue retention", "net dollar retention", "nrr", "ndr"],
+  clv: ["valeur vie client moyenne", "valeur vie client", "customer lifetime value", "lifetime value", "clv", "ltv"],
+  nps: ["net promoter score", "nps"],
+  recos: ["recommandations obtenues", "referrals obtained", "recommandations", "referrals", "parrainages"],
+  txGlobal: ["conversion globale", "taux de conversion global", "overall conversion", "conversion prospect client", "prospect client", "prospect customer", "taux de conversion"],
+  atteinte: ["atteinte des objectifs", "target achievement", "quota attainment", "taux d'atteinte", "atteinte"]
+};
+const ALIAS_NORMALISES = Object.entries(ALIAS_KPI).flatMap(([id, l]) => [id, ...l].map(a => ({ id, a: normaliserLibelle(a) })));
+// KPI désigné par un libellé : le synonyme le plus long contenu dans le libellé (mots entiers)
+function kpiDuLibelle(texte) {
+  const t = normaliserLibelle(texte);
+  if (t.trim().length < 2) return null;
+  let meilleur = null;
+  ALIAS_NORMALISES.forEach(({ id, a }) => { if (t.includes(a) && (!meilleur || a.length > meilleur.long)) meilleur = { id, long: a.length }; });
+  return meilleur;
+}
+// Valeur numérique d'une cellule (« 25 % », « 1 200 € », « 4,5 », « 12 k€ », « −10 »), sinon null
+function nombreCellule(brut) {
+  if (typeof brut === "number") return Number.isFinite(brut) ? brut : null;
+  let t = String(brut ?? "").trim().replace(/[−–]/g, "-");
+  const m = t.match(/^([+-]?)\s*[$£€]?\s*(\d[\d\s  .,']*)\s*(k€|k|%|€|eur|euros?|h|heures?|hours?|j|jours?|days?|pts?|points?)?$/i);
+  if (!m) return null;
+  let n = m[2].replace(/[\s  ']/g, "");
+  if (n.includes(",") && n.includes(".")) n = n.lastIndexOf(",") > n.lastIndexOf(".") ? n.replace(/\./g, "").replace(",", ".") : n.replace(/,/g, "");
+  else if ((n.match(/,/g) || []).length === 1) n = n.replace(",", ".");
+  else n = n.replace(/,/g, "");
+  let v = parseFloat(n);
+  if (!Number.isFinite(v)) return null;
+  if (m[1] === "-") v = -v;
+  if (m[3] && /^k/i.test(m[3])) v *= 1000;
+  return v;
+}
+
+// Lecture d'un tableau à partir des lignes (tableau de tableaux de cellules)
+function lireKpiDepuisLignes(lignes) {
+  const valeurs = {}, ignores = [];
+  let periode = "", colValeur = -1, entetes = null;
+  const COLS_VALEUR = [" avant ", " before ", " valeur ", " value ", " valeur avant ", " realise ", " actual ", " actuel ", " current ", " resultat ", " result "];
+  lignes.forEach((ligne, li) => {
+    const cellules = ligne.map(c => (c === null || c === undefined ? "" : c));
+    if (!cellules.some(c => String(c).trim() !== "")) return;
+    const norm = cellules.map(normaliserLibelle);
+    // Période de référence
+    const iPer = norm.findIndex(c => /^ (periode|period|periode de reference|reference period)\b/.test(c));
+    if (iPer >= 0) { const v = cellules.slice(iPer + 1).find(c => String(c).trim() !== ""); if (v !== undefined && !periode) periode = String(v).trim().slice(0, 40); return; }
+    // Ligne d'en-tête qui désigne la colonne des valeurs « avant »
+    const iVal = norm.findIndex(c => COLS_VALEUR.includes(c));
+    const kpisCellules = cellules.map(c => (typeof c === "string" && nombreCellule(c) === null ? kpiDuLibelle(c) : null));
+    const nbKpi = new Set(kpisCellules.filter(Boolean).map(k => k.id)).size;
+    const nbNombres = cellules.filter(c => nombreCellule(c) !== null).length;
+    if (iVal >= 0 && nbKpi === 0) { colValeur = iVal; return; }
+    // Disposition en colonnes : une ligne de noms de KPI, puis une ligne de valeurs
+    if (nbKpi >= 3 && nbNombres === 0) { entetes = kpisCellules; return; }
+    if (entetes && nbKpi === 0 && nbNombres > 0) {
+      entetes.forEach((k, ci) => { const v = nombreCellule(cellules[ci]); if (k && v !== null && valeurs[k.id] === undefined) valeurs[k.id] = v; });
+      entetes = null;
+      return;
+    }
+    // Disposition en lignes : libellé du KPI, puis sa valeur
+    let iLib = -1, meilleur = null;
+    kpisCellules.forEach((k, ci) => { if (k && (!meilleur || k.long > meilleur.long)) { meilleur = k; iLib = ci; } });
+    const valeurLigne = () => {
+      if (colValeur >= 0 && colValeur !== iLib) return nombreCellule(cellules[colValeur]);
+      for (let ci = iLib + 1; ci < cellules.length; ci++) { const v = nombreCellule(cellules[ci]); if (v !== null) return v; }
+      return null;
+    };
+    if (meilleur) {
+      const v = valeurLigne();
+      if (v !== null && valeurs[meilleur.id] === undefined) valeurs[meilleur.id] = v;
+    } else if (nbNombres > 0) {
+      const lib = cellules.find(c => typeof c === "string" && c.trim() && nombreCellule(c) === null);
+      if (lib) ignores.push(String(lib).trim().slice(0, 40));
+    }
+  });
+  return { valeurs, periode, ignores };
+}
+
+// CSV : séparateur deviné (; , tabulation), guillemets gérés
+function lireCsv(texte) {
+  texte = texte.replace(/^﻿/, "");
+  const debut = texte.split(/\r?\n/).slice(0, 10).join("\n");
+  const sep = [";", "\t", ","].map(s => [s, debut.split(s).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const lignes = []; let ligne = [], cell = "", guill = false;
+  for (let i = 0; i < texte.length; i++) {
+    const c = texte[i];
+    if (guill) {
+      if (c === '"') { if (texte[i + 1] === '"') { cell += '"'; i++; } else guill = false; } else cell += c;
+    } else if (c === '"') guill = true;
+    else if (c === sep) { ligne.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && texte[i + 1] === "\n") i++; ligne.push(cell); lignes.push(ligne); ligne = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell !== "" || ligne.length) { ligne.push(cell); lignes.push(ligne); }
+  return lignes;
+}
+
+// Excel .xlsx : archive zip lue à la main, décompressée par le navigateur (DecompressionStream)
+async function lireXlsx(tampon) {
+  const d = new DataView(tampon), octets = new Uint8Array(tampon);
+  let fin = -1;
+  for (let i = tampon.byteLength - 22; i >= Math.max(0, tampon.byteLength - 66000); i--) if (d.getUint32(i, true) === 0x06054b50) { fin = i; break; }
+  if (fin < 0) throw new Error("zip");
+  const nb = d.getUint16(fin + 10, true);
+  let p = d.getUint32(fin + 16, true);
+  const fichiers = {};
+  for (let k = 0; k < nb; k++) {
+    if (d.getUint32(p, true) !== 0x02014b50) break;
+    const methode = d.getUint16(p + 10, true), taille = d.getUint32(p + 20, true);
+    const lnom = d.getUint16(p + 28, true), lext = d.getUint16(p + 30, true), lcom = d.getUint16(p + 32, true), local = d.getUint32(p + 42, true);
+    const nom = new TextDecoder().decode(octets.subarray(p + 46, p + 46 + lnom));
+    fichiers[nom] = { methode, taille, local };
+    p += 46 + lnom + lext + lcom;
+  }
+  const lire = async nom => {
+    const f = fichiers[nom];
+    if (!f) return null;
+    const debut = f.local + 30 + d.getUint16(f.local + 26, true) + d.getUint16(f.local + 28, true);
+    const brut = octets.subarray(debut, debut + f.taille);
+    if (f.methode === 0) return new TextDecoder().decode(brut);
+    const flux = new Blob([brut]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new TextDecoder().decode(await new Response(flux).arrayBuffer());
+  };
+  const xml = t => new DOMParser().parseFromString(t, "application/xml");
+  const tous = (doc, tag) => [...doc.getElementsByTagNameNS("*", tag)];
+  // Première feuille du classeur
+  let chemin = "xl/worksheets/sheet1.xml";
+  const wb = await lire("xl/workbook.xml"), rels = await lire("xl/_rels/workbook.xml.rels");
+  if (wb && rels) {
+    const feuille = tous(xml(wb), "sheet")[0];
+    const rid = feuille && (feuille.getAttribute("r:id") || [...feuille.attributes].find(a => a.localName === "id")?.value);
+    const rel = tous(xml(rels), "Relationship").find(r => r.getAttribute("Id") === rid);
+    if (rel) { const t = rel.getAttribute("Target"); chemin = t.startsWith("/") ? t.slice(1) : "xl/" + t.replace(/^\.\//, ""); }
+  }
+  const sst = await lire("xl/sharedStrings.xml");
+  const chaines = sst ? tous(xml(sst), "si").map(si => tous(si, "t").map(t => t.textContent).join("")) : [];
+  // Cellules au format pourcentage : Excel stocke 25 % sous la forme 0,25
+  const styles = await lire("xl/styles.xml");
+  let stylesPourcent = new Set();
+  if (styles) {
+    const doc = xml(styles);
+    const fmtPct = new Set([9, 10]);
+    tous(doc, "numFmt").forEach(f => { if ((f.getAttribute("formatCode") || "").includes("%")) fmtPct.add(+f.getAttribute("numFmtId")); });
+    const xfs = tous(doc, "cellXfs")[0];
+    if (xfs) [...xfs.children].forEach((xf, i) => { if (fmtPct.has(+xf.getAttribute("numFmtId"))) stylesPourcent.add(i); });
+  }
+  const feuilleXml = await lire(chemin);
+  if (!feuilleXml) throw new Error("feuille");
+  const colonne = ref => { let n = 0; for (const ch of ref.replace(/\d+/g, "")) n = n * 26 + (ch.charCodeAt(0) - 64); return n - 1; };
+  return tous(xml(feuilleXml), "row").map(r => {
+    const ligne = [];
+    tous(r, "c").forEach(c => {
+      const type = c.getAttribute("t"), v = tous(c, "v")[0]?.textContent;
+      let val;
+      if (type === "s") val = chaines[+v] ?? "";
+      else if (type === "inlineStr") val = tous(c, "t").map(t => t.textContent).join("");
+      else if (type === "str" || type === "b" || type === "e") val = v ?? "";
+      else if (v !== undefined) { val = parseFloat(v); if (stylesPourcent.has(+(c.getAttribute("s") || 0))) val = Math.round(val * 10000) / 100; }
+      else val = "";
+      ligne[c.getAttribute("r") ? colonne(c.getAttribute("r")) : ligne.length] = val;
+    });
+    return Array.from(ligne, x => x ?? "");
+  });
+}
+
+// JSON : { id: valeur }, { valeurs: {…}, periode }, ou [{ indicateur, valeur }]
+function lireJson(texte) {
+  const o = JSON.parse(texte.replace(/^﻿/, ""));
+  const lignes = [];
+  const depuisObjet = obj => Object.entries(obj).forEach(([k, v]) => { if (v !== null && typeof v !== "object") lignes.push([KPI_PAR_ID[k] ? KPI_PAR_ID[k].nom : k, v]); });
+  if (Array.isArray(o)) o.forEach(x => { if (x && typeof x === "object") { const vals = Object.values(x); lignes.push(vals.map(v => (typeof v === "object" ? "" : v))); } });
+  else if (o && typeof o === "object") {
+    if (o.periode || o.period) lignes.push([(EN ? "Period" : "Période"), o.periode || o.period]);
+    depuisObjet(o.valeurs && typeof o.valeurs === "object" ? o.valeurs : o);
+  }
+  return lignes;
+}
+
+async function importerFichierAvant(fichier) {
+  const etat = $("avant-import-etat");
+  const afficherEtat = (html, ton) => { etat.innerHTML = html; etat.className = `aa-import-etat ${ton}`; };
+  if (!fichier) return;
+  if (fichier.size > 5 * 1024 * 1024) { afficherEtat((EN ? "File too large (5 MB maximum)." : "Fichier trop lourd (5 Mo au maximum)."), "ko"); return; }
+  const ext = (fichier.name.split(".").pop() || "").toLowerCase();
+  let lignes;
+  try {
+    const tampon = await fichier.arrayBuffer();
+    if (ext === "xlsx" || ext === "xlsm") lignes = await lireXlsx(tampon);
+    else if (ext === "xls" || ext === "ods" || ext === "numbers") { afficherEtat((EN ? `This format (.${ext}) can't be read: save the file as .xlsx or .csv, or use the template.` : `Ce format (.${ext}) n'est pas lisible : enregistrez le fichier en .xlsx ou en .csv, ou utilisez le modèle.`), "ko"); return; }
+    else {
+      let texte = new TextDecoder("utf-8").decode(tampon);
+      if (texte.includes("�")) texte = new TextDecoder("windows-1252").decode(tampon);
+      lignes = ext === "json" || /^\s*[[{]/.test(texte) ? lireJson(texte) : lireCsv(texte);
+    }
+  } catch (e) {
+    afficherEtat((EN ? "This file could not be read. Check that it is an Excel (.xlsx), CSV or JSON file, or start from the template." : "Impossible de lire ce fichier. Vérifiez qu'il s'agit d'un fichier Excel (.xlsx), CSV ou JSON, ou partez du modèle."), "ko");
+    son("erreur");
+    return;
+  }
+  const { valeurs, periode, ignores } = lireKpiDepuisLignes(lignes);
+  const ids = Object.keys(valeurs);
+  document.querySelectorAll(".aa-champ.aa-importe").forEach(el => el.classList.remove("aa-importe"));
+  if (!ids.length) {
+    afficherEtat((EN ? `No KPI recognised in “${echapper(fichier.name)}”. Put one indicator per row (name, then value), or download the template.` : `Aucun KPI reconnu dans « ${echapper(fichier.name)} ». Mettez un indicateur par ligne (nom, puis valeur), ou téléchargez le modèle.`), "ko");
+    son("erreur");
+    return;
+  }
+  ids.forEach(id => {
+    const inp = document.querySelector(`[data-kpi-avant="${id}"]`);
+    if (!inp) return;
+    inp.value = decimal(Math.round(valeurs[id] * 100) / 100);
+    inp.closest(".aa-champ").classList.add("aa-importe");
+  });
+  if (periode && !$("avant-periode").value.trim()) $("avant-periode").value = periode;
+  const nonReconnus = ignores.length ? `<br><span class="aa-ignores">${EN ? "Not recognised" : "Non reconnus"} (${ignores.length})${EN ? ":" : " :"} ${ignores.slice(0, 6).map(echapper).join(", ")}${ignores.length > 6 ? "…" : ""}</span>` : "";
+  afficherEtat((EN ? `<b>${ids.length} / ${KPI_PERF.length} KPIs imported</b> from “${echapper(fichier.name)}” (highlighted in green). Check them, complete if needed, then save.` : `<b>${ids.length} / ${KPI_PERF.length} KPI importés</b> depuis « ${echapper(fichier.name)} » (surlignés en vert). Vérifiez, complétez si besoin, puis enregistrez.`) + nonReconnus, "ok");
+  son("badge");
+  const premier = document.querySelector(".aa-champ.aa-importe");
+  if (premier) premier.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+// Modèle à remplir : une ligne par KPI (nom, unité, valeur), ouvrable dans Excel
+function telechargerModeleAvant() {
+  const lignes = [[(EN ? "Reference period" : "Période de référence"), "", ""], [(EN ? "Indicator" : "Indicateur"), (EN ? "Unit" : "Unité"), (EN ? "Value" : "Valeur")],
+    ...KPI_PERF.map(k => [k.nom, k.unite, ""])];
+  const csv = lignes.map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\r\n");
+  const lien = document.createElement("a");
+  lien.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+  lien.download = `novateur-${EN ? "before-kpis-template" : "modele-kpi-avant"}.csv`;
+  document.body.appendChild(lien); lien.click(); lien.remove();
+  setTimeout(() => URL.revokeObjectURL(lien.href), 1000);
+}
+$("btn-avant-importer").addEventListener("click", () => { son("clic"); $("avant-fichier").click(); });
+$("btn-avant-modele").addEventListener("click", () => { son("clic"); telechargerModeleAvant(); });
+$("avant-fichier").addEventListener("change", e => { importerFichierAvant(e.target.files[0]); e.target.value = ""; });
+// Glisser-déposer un fichier sur l'écran de saisie
+["dragover", "dragenter"].forEach(t => $("ecran-avant").addEventListener(t, e => { e.preventDefault(); $("ecran-avant").classList.add("aa-depot"); }));
+["dragleave", "drop"].forEach(t => $("ecran-avant").addEventListener(t, e => { e.preventDefault(); if (t === "drop" || e.target === $("ecran-avant")) $("ecran-avant").classList.remove("aa-depot"); }));
+$("ecran-avant").addEventListener("drop", e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) importerFichierAvant(f); });
 // Échange avec un commercial : comparer ses chiffres
 function choixComparaison(cle) {
   const c = COMMERCIAUX.find(x => x.cle === cle);

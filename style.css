@@ -1383,6 +1383,14 @@ body.demo-active #rappel-touches, body.demo-active #manette, body.demo-active #c
 .aa-groupe th { background: var(--surface); color: var(--c); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; border-left: 4px solid var(--c); }
 .aa-apres { font-weight: 700; }
 .aa-apres.aa-ok { color: var(--succes); } .aa-apres.aa-ko { color: var(--erreur); }
+.aa-import { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -4px 0 10px; }
+.aa-import-aide { font-size: 12px; color: #64748b; }
+.aa-import-etat { font-size: 12.5px; padding: 8px 12px; border-radius: 8px; margin: 0 0 10px; }
+.aa-import-etat.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.aa-import-etat.ko { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.aa-ignores { color: #64748b; }
+.aa-champ.aa-importe .aa-saisie input { background: #ecfdf5; border-color: #34d399; }
+#ecran-avant.aa-depot .saisie-avant { outline: 3px dashed #0e7490; outline-offset: 6px; }
 .aa-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 .suivi-actions { display: flex; gap: 8px; }
 .saisie-avant .badge { background: #eef2ff; color: #3730a3; }
