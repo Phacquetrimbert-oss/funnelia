@@ -6552,7 +6552,7 @@ const IMPREVUS = {
   ],
   fidelisation: [
     {
-      interlocuteur: { nom: (EN ? "Online reputation alert" : "Alerte e-réputation"), fonction: (EN ? "Monitoring" : "Veille"), entreprise: "Novaborne", couleur: "#ea580c" }, canal: "Notification",
+      interlocuteur: { nom: (EN ? "Online reputation alert" : "Alerte e-réputation"), fonction: (EN ? "Monitoring" : "Veille"), entreprise: "Novaborne", couleur: "#16a34a" }, canal: "Notification",
       texte: (EN ? "One of your customers posts a negative review on a professional review site: “Slow support, we regret our choice.”" : "Un de vos clients publie un avis négatif sur un site d'avis professionnels : « Support lent, on regrette notre choix. »"),
       choix: [
         { label: (EN ? "Contact them quickly, understand and fix the problem, then reply publicly and factually." : "Le contacter rapidement, comprendre et régler le problème, puis répondre publiquement de façon factuelle."), type: "ok", tag: "relation", journal: (EN ? "Negative review handled: direct contact, resolution, public reply." : "Avis négatif traité : contact direct, résolution, réponse publique.") },
@@ -6562,7 +6562,7 @@ const IMPREVUS = {
       ]
     },
     {
-      interlocuteur: { nom: (EN ? "Finance department" : "Direction financière"), fonction: (EN ? "CFO" : "DAF"), entreprise: (EN ? "Portfolio customer" : "Client du portefeuille"), couleur: "#ea580c" }, canal: (EN ? "Video call" : "Visio"),
+      interlocuteur: { nom: (EN ? "Finance department" : "Direction financière"), fonction: (EN ? "CFO" : "DAF"), entreprise: (EN ? "Portfolio customer" : "Client du portefeuille"), couleur: "#16a34a" }, canal: (EN ? "Video call" : "Visio"),
       texte: (EN ? "A customer's finance director wants to cut 30% of licences mid-contract to reduce costs." : "La directrice financière d'un client veut supprimer 30 % des licences en cours de contrat pour réduire ses coûts."),
       choix: [
         { label: (EN ? "Analyse actual licence usage with her and propose an adoption plan or an adjustment at renewal." : "Analyser avec elle l'utilisation réelle des licences et proposer un plan d'adoption ou un ajustement au renouvellement."), type: "ok", tag: "relation", journal: (EN ? "Usage analysed, adjustment planned at renewal." : "Utilisation analysée, ajustement prévu au renouvellement.") },
@@ -9933,7 +9933,7 @@ function construireRDC(g) {
     [16.4, -4.6, "MOBILE", T("En rendez-vous", "In meetings")]].forEach(([x, z, t, s]) => borne(g, x, z, t, s));
   creerTableReunion(g, 12.6, -4.4, 2.4, 1.1, []);
   [[11.9, -4.45], [13.3, -4.45]].forEach(([x, z]) => { g.add(pos(boite(0.36, 0.02, 0.26, 0x374151), x, 0.8, z)); const e = boite(0.36, 0.24, 0.02, 0x111827); e.rotation.x = -0.25; g.add(pos(e, x, 0.92, z - 0.13)); });
-  enseigne(g, 6.38, 1.75, -6.0, O / 2, 3.4, 1.6, [{ texte: "NOVABORNE ONE", taille: 92, gras: 800, couleur: "#ffffff" }, { texte: T("La gestion commerciale des PME et ETI", "Sales management for SMEs and mid-caps"), taille: 30, gras: 500, couleur: "#93c5fd" }, { texte: T("Pipeline · Devis · Facturation · Reporting", "Pipeline · Quotes · Invoicing · Reporting"), taille: 24, gras: 600, couleur: "#fdba74" }], "#0b1f3a");
+  enseigne(g, 6.38, 1.75, -6.0, O / 2, 3.4, 1.6, [{ texte: "NOVABORNE ONE", taille: 92, gras: 800, couleur: "#ffffff" }, { texte: T("La gestion commerciale des PME et ETI", "Sales management for SMEs and mid-caps"), taille: 30, gras: 500, couleur: "#93c5fd" }, { texte: T("Pipeline · Devis · Facturation · Reporting", "Pipeline · Quotes · Invoicing · Reporting"), taille: 24, gras: 600, couleur: "#86efac" }], "#0b1f3a");
   enseigne(g, 12.6 + 1.8, 2.3, 0.86, 0, 1.6, 0.34, [{ texte: "SHOWROOM", taille: 32, gras: 800, couleur: "#ffffff" }, { texte: "Novaborne One", taille: 18, gras: 500, couleur: "#cbd5e1" }]);
   planteEn(g, 18.4, -12.2, true);
   planteEn(g, 7.0, -12.2, true);
@@ -9955,7 +9955,7 @@ function construireRDC(g) {
   murVitre(g, -18.6, -1.4, -6.6, -1.4);
   g.add(pos(boite(11.6, 0.25, 2.2, 0x2a2724), -12.6, 0.125, -11.6));
   obstacleBoite(-12.6, -11.6, 5.8, 1.1);
-  enseigne(g, -12.6, 1.9, -12.6, 0, 4.4, 1.6, [{ texte: "KEYNOTE NOVABORNE", taille: 84, gras: 800, couleur: "#ffffff" }, { texte: T("Du prospect au client : la valeur vie client", "From prospect to customer: customer lifetime value"), taille: 30, gras: 500, couleur: "#fdba74" }], "#0b1f3a");
+  enseigne(g, -12.6, 1.9, -12.6, 0, 4.4, 1.6, [{ texte: "KEYNOTE NOVABORNE", taille: 84, gras: 800, couleur: "#ffffff" }, { texte: T("Du prospect au client : la valeur vie client", "From prospect to customer: customer lifetime value"), taille: 30, gras: 500, couleur: "#86efac" }], "#0b1f3a");
   g.add(pos(boite(0.6, 1.1, 0.5, 0x374151), -9.6, 0.8, -10.9));
   RANGEES_AUDITORIUM.forEach(z => rangeeChaises(g, -16.4, -8.8, z, O));
   enseigne(g, -6.54, 2.25, -6.0, O / 2, 1.7, 0.36, [{ texte: "AUDITORIUM", taille: 32, gras: 800, couleur: "#ffffff" }, { texte: "Grande Arche · 120 places", taille: 18, gras: 500, couleur: "#cbd5e1" }]);
@@ -9970,7 +9970,7 @@ function construireRDC(g) {
   planteEn(g, 1.3, -12.2, true);
   g.add(pos(boite(0.5, 2.0, 0.16, 0x1f2937), 1.2, 1.0, 4.2));
   obstacleBoite(1.2, 4.2, 0.28, 0.12);
-  enseigne(g, 1.2, 1.25, 4.29, 0, 0.44, 1.5, [{ texte: "NOVABORNE", taille: 26, gras: 800, couleur: "#ffffff" }, { texte: ETAGES[2].code, taille: 22, gras: 700, couleur: "#fdba74" }, { texte: "Academy", taille: 15, gras: 500, couleur: "#cbd5e1" }, { texte: ETAGES[1].code, taille: 22, gras: 700, couleur: "#fdba74" }, { texte: T("Commercial", "Sales"), taille: 15, gras: 500, couleur: "#cbd5e1" }, { texte: ETAGES[0].code, taille: 22, gras: 700, couleur: "#fdba74" }, { texte: T("Hall", "Lobby"), taille: 15, gras: 500, couleur: "#cbd5e1" }]);
+  enseigne(g, 1.2, 1.25, 4.29, 0, 0.44, 1.5, [{ texte: "NOVABORNE", taille: 26, gras: 800, couleur: "#ffffff" }, { texte: ETAGES[2].code, taille: 22, gras: 700, couleur: "#86efac" }, { texte: "Academy", taille: 15, gras: 500, couleur: "#cbd5e1" }, { texte: ETAGES[1].code, taille: 22, gras: 700, couleur: "#86efac" }, { texte: T("Commercial", "Sales"), taille: 15, gras: 500, couleur: "#cbd5e1" }, { texte: ETAGES[0].code, taille: 22, gras: 700, couleur: "#86efac" }, { texte: T("Hall", "Lobby"), taille: 15, gras: 500, couleur: "#cbd5e1" }]);
 }
 const TABLES_CAFE_RDC = [[-14.2, 3.4], [-11.6, 3.4], [-9.0, 3.4], [-14.2, 6.4], [-11.6, 6.4], [-9.0, 6.4], [-14.2, 9.4], [-11.6, 9.4], [-9.0, 9.4]];
 const RANGEES_AUDITORIUM = [-8.8, -7.4, -6.0, -4.6, -3.2];
@@ -9998,7 +9998,7 @@ function construireR2(g) {
   g.add(pos(boite(3.2, 1.8, 0.08, 0x111827), -12.6, 1.55, -12.25));
   g.add(pos(boite(0.1, 0.6, 0.1, 0x6b7280), -12.6, 0.3, -12.25));
   obstacleBoite(-12.6, -12.25, 1.65, 0.12);
-  enseigne(g, -12.6, 1.6, -12.2, 0, 3.0, 1.6, [{ texte: "NOVABORNE ACADEMY", taille: 70, gras: 800, couleur: "#ffffff" }, { texte: T("Formation flash : du prospect au client", "Quick course: from prospect to customer"), taille: 28, gras: 500, couleur: "#93c5fd" }, { texte: T("Tunnel · BANT · SPIN · CLV", "Funnel · BANT · SPIN · CLV"), taille: 26, gras: 600, couleur: "#fdba74" }], "#0b1f3a");
+  enseigne(g, -12.6, 1.6, -12.2, 0, 3.0, 1.6, [{ texte: "NOVABORNE ACADEMY", taille: 70, gras: 800, couleur: "#ffffff" }, { texte: T("Formation flash : du prospect au client", "Quick course: from prospect to customer"), taille: 28, gras: 500, couleur: "#93c5fd" }, { texte: T("Tunnel · BANT · SPIN · CLV", "Funnel · BANT · SPIN · CLV"), taille: 26, gras: 600, couleur: "#86efac" }], "#0b1f3a");
   TABLES_ACADEMY.forEach(([x, z]) => creerTableReunion(g, x, z, 2.4, 0.7, [[x - 0.6, z + 0.6, O], [x + 0.6, z + 0.6, O]]));
   creerEtagere(g, -18.3, -8.0, O / 2, 2.4);
   enseigne(g, -6.54, 2.25, -9.0, O / 2, 1.7, 0.36, [{ texte: "NOVABORNE ACADEMY", taille: 30, gras: 800, couleur: "#ffffff" }, { texte: T("Formation des équipes", "Team training"), taille: 18, gras: 500, couleur: "#cbd5e1" }]);
@@ -11590,8 +11590,8 @@ function bilanConversion(def, tunnel, succes) {
    ===================================================================== */
 
 /* ---------- L1. Identité visuelle Novaborne ---------- */
-const MARQUE = { marine: "#0b1f3a", orange: "#f97316", peche: "#fdba74", ardoise: "#334155", clair: "#e2e8f0" };
-// Logo : monogramme (carré marine, chevron orange) et nom
+const MARQUE = { marine: "#0b1f3a", orange: "#16a34a", peche: "#86efac", ardoise: "#334155", clair: "#e2e8f0" };
+// Logo : monogramme (carré vert, lettre N) et nom
 function dessinerLogo(x, cx, cy, taille, clair = true, largeurTexte = taille * 3.6) {
   const r = taille * 0.18;
   x.save();
@@ -11615,7 +11615,8 @@ function dessinerLogo(x, cx, cy, taille, clair = true, largeurTexte = taille * 3
   x.font = `800 ${Math.round(taille * 0.78)}px Inter, "Segoe UI", Arial, sans-serif`;
   x.textBaseline = "middle";
   x.textAlign = "left";
-  x.fillText("NOVABORNE", cx + taille * 1.28, cy + taille * 0.54, largeurTexte);
+  const debutTexte = cx + taille * 1.28;
+  x.fillText("NOVABORNE", debutTexte, cy + taille * 0.54, Math.max(taille, Math.min(largeurTexte, x.canvas.width - debutTexte - x.canvas.width * 0.05)));
   x.restore();
 }
 const cacheTexturesL = {};
@@ -11656,7 +11657,7 @@ function tableauArt(g, x, y, z, a, w, h, graine) {
     let s = graine * 9301 + 49297;
     const alea = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
     c.fillStyle = ["#efe9df", "#e6e2da", "#1f2a37"][graine % 3]; c.fillRect(0, 0, L, H);
-    const teintes = ["#0b1f3a", "#f97316", "#fdba74", "#64748b", "#c2410c", "#e2e8f0", "#0f766e", "#a8a29e"];
+    const teintes = ["#0b1f3a", "#16a34a", "#86efac", "#64748b", "#15803d", "#e2e8f0", "#0f766e", "#a8a29e"];
     for (let i = 0; i < 9; i++) {
       c.globalAlpha = 0.55 + alea() * 0.45;
       c.fillStyle = teintes[Math.floor(alea() * teintes.length)];
@@ -11706,7 +11707,7 @@ function textureAppli(type) {
     c.fillStyle = "#e2e8f0"; c.fillRect(0, 18, 46, H - 18);
     for (let i = 0; i < 6; i++) { c.fillStyle = i === 1 ? "#93c5fd" : "#cbd5e1"; c.fillRect(8, 28 + i * 18, 30, 7); }
     if (type === "crm") {
-      ["#93c5fd", "#a5b4fc", "#fdba74", "#86efac"].forEach((col, k) => {
+      ["#93c5fd", "#a5b4fc", "#86efac", "#86efac"].forEach((col, k) => {
         const x0 = 54 + k * 66;
         c.fillStyle = "#e2e8f0"; c.fillRect(x0, 26, 60, H - 34);
         for (let j = 0; j < 4 - (k > 1 ? 1 : 0); j++) { c.fillStyle = "#ffffff"; c.fillRect(x0 + 4, 34 + j * 30, 52, 24); c.fillStyle = col; c.fillRect(x0 + 4, 34 + j * 30, 4, 24); c.fillStyle = "#94a3b8"; c.fillRect(x0 + 12, 40 + j * 30, 34, 4); c.fillRect(x0 + 12, 48 + j * 30, 22, 4); }
