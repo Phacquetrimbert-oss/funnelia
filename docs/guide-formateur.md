@@ -1,6 +1,6 @@
 # Guide du formateur
 
-NovaTeur fait vivre les quatre étapes du tunnel de conversion B2B, plus une mission bonus de fidélisation. Le joueur incarne un commercial de Veltis, éditeur fictif d'un logiciel de gestion commerciale, dans un immeuble de bureaux en 3D. Chaque mission est une situation complète : préparer, agir, mesurer.
+NovaTeur fait vivre les quatre étapes du tunnel de conversion B2B, plus une mission bonus de fidélisation. Le joueur incarne un commercial de Novaborne, éditeur fictif d'un logiciel de gestion commerciale, dans un immeuble de bureaux en 3D. Chaque mission est une situation complète : préparer, agir, mesurer.
 
 Public visé : étudiants en commerce, négociation et relation client (BTS NDRC, bachelor, master), et commerciaux débutants en entreprise.
 

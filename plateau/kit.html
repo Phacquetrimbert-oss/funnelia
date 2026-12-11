@@ -145,7 +145,7 @@
     <tr><th>Durée</th><td>45 à 60 minutes, puis 15 minutes de débriefing. Tout le tunnel en une séance.</td></tr>
     <tr><th>Public</th><td>Étudiants en commerce, commerciaux débutants, toute équipe à sensibiliser à la performance commerciale.</td></tr>
     <tr><th>Objectif</th><td>Comprendre que chaque phase du tunnel compte, et qu'une vente forcée détruit de la valeur client (CLV).</td></tr>
-    <tr><th>Lien avec le jeu vidéo</th><td>Mêmes étapes, mêmes couleurs, même entreprise (Veltis), mêmes règles du métier : canaux et budget de la prospection, retours « bonne pratique / manque / erreur », 5 erreurs au maximum, aides payantes, imprévus, CLV. Le jeu de plateau sert de format court et collectif ; le jeu vidéo approfondit chaque étape.</td></tr>
+    <tr><th>Lien avec le jeu vidéo</th><td>Mêmes étapes, mêmes couleurs, même entreprise (Novaborne), mêmes règles du métier : canaux et budget de la prospection, retours « bonne pratique / manque / erreur », 5 erreurs au maximum, aides payantes, imprévus, CLV. Le jeu de plateau sert de format court et collectif ; le jeu vidéo approfondit chaque étape.</td></tr>
   </table>
 
   <h2>Matériel à imprimer</h2>
@@ -169,7 +169,7 @@
 <section class="page">
   <div class="sur">Règles du jeu</div>
   <h2>Le principe</h2>
-  <p>Chaque équipe est un commercial de <b>Veltis</b>, éditeur (fictif) d'un logiciel de gestion commerciale pour les PME. Elle commence avec <b>20 contacts inconnus</b> et doit en faire des <b>clients fidèles</b>. La partie suit les <b>5 étapes du tunnel</b>, une manche par étape.</p>
+  <p>Chaque équipe est un commercial de <b>Novaborne</b>, éditeur (fictif) d'un logiciel de gestion commerciale pour les PME. Elle commence avec <b>20 contacts inconnus</b> et doit en faire des <b>clients fidèles</b>. La partie suit les <b>5 étapes du tunnel</b>, une manche par étape.</p>
   <p>À chaque manche, l'animateur lit des <b>situations</b>. Toutes les équipes répondent en même temps. Une bonne réponse fait avancer des contacts à l'étape suivante, mais <b>seulement si l'équipe a encore des contacts à faire avancer</b>. Une équipe qui a peu de prospects aura peu de leads, donc peu de clients : le tunnel se vide par le haut.</p>
 
   <h2>Mise en place</h2>
@@ -283,7 +283,7 @@
   <div style="display:flex;justify-content:space-between;align-items:center">
     <div style="display:flex;gap:4mm;align-items:center">
       <svg style="width:16mm;height:16mm" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1f3d"/><path d="M12 16h40l-3 7H15z" fill="#cbd5e1"/><path d="M17 27h30l-3 7H20z" fill="#3b82f6"/><path d="M22 38h20l-3 7H25z" fill="#8b5cf6"/><path d="M28 49h8l-1.5 5h-5z" fill="#22c55e"/></svg>
-      <div><div style="font-size:24pt;font-weight:800;letter-spacing:-.02em">NovaTeur · le tunnel de conversion de Veltis</div><div style="color:var(--doux);font-size:11pt">Ce que vous ratez en amont, vous le payez en aval.</div></div>
+      <div><div style="font-size:24pt;font-weight:800;letter-spacing:-.02em">NovaTeur · le tunnel de conversion de Novaborne</div><div style="color:var(--doux);font-size:11pt">Ce que vous ratez en amont, vous le payez en aval.</div></div>
     </div>
     <div style="text-align:right;font-size:10pt"><b>Légende</b><br><span class="sym s-ok">✓</span> bonne pratique &nbsp; <span class="sym s-manque">~</span> à revoir &nbsp; <span class="sym s-erreur">✗</span> erreur &nbsp; <span class="sym s-frein">⚠</span> frein : erreur + 1 contact perdu</div>
   </div>
@@ -384,7 +384,7 @@ const CANAUX = [
 ];
 const MESSAGES = [
   { nom: "Bénéfice client", texte: "« Devis, relances et factures au même endroit : vos commerciaux gagnent cinq heures par semaine. »", effet: "+1" },
-  { nom: "Preuve", texte: "« Plus de 1 200 PME pilotent déjà leurs ventes avec Veltis One. »", effet: "+1" },
+  { nom: "Preuve", texte: "« Plus de 1 200 PME pilotent déjà leurs ventes avec Novaborne One. »", effet: "+1" },
   { nom: "Superlatif", texte: "« Tout simplement la meilleure solution. »", effet: "0" },
   { nom: "Jargon", texte: "« CRM SaaS multi-tenant, API REST et webhooks. »", effet: "0" },
   { nom: "Prix le plus bas", texte: "« Le logiciel le moins cher du marché. »", effet: "−1" }
@@ -409,9 +409,9 @@ const SITUATIONS = {
       ["C", "Vous faites semblant de ne pas le voir.", "manque", "Votre image en pâtit : un « non » se dit poliment."]]),
     S("Badge : directeur commercial, 80 salariés", "Thomas Leclerc, Kinéo Équipements, s'arrête devant le stand. Comment l'abordez-vous ?", [
       ["A", "« Notre remise salon de 30 % n'est valable qu'aujourd'hui, je vous inscris ? »", "frein", "Fausse urgence avant même de connaître son besoin."],
-      ["B", "« Bonjour, vous connaissez Veltis ? »", "manque", "Question fermée : la conversation s'arrête sur un « non »."],
+      ["B", "« Bonjour, vous connaissez Novaborne ? »", "manque", "Question fermée : la conversation s'arrête sur un « non »."],
       ["C", "« Comment vos commerciaux suivent-ils leurs devis aujourd'hui ? »", "ok", "Question ouverte sur son quotidien : il parle, vous apprenez."]]),
-    S("Badge : directrice financière, 120 salariés", "Nathalie Brun, d'Agrifrais, vous demande ce que Veltis apporterait à son service.", [
+    S("Badge : directrice financière, 120 salariés", "Nathalie Brun, d'Agrifrais, vous demande ce que Novaborne apporterait à son service.", [
       ["A", "« Un client de votre secteur m'a montré ses chiffres : il a gagné 15 % de marge. »", "erreur", "Divulgation d'informations confidentielles d'un client."],
       ["B", "« La facturation et les relances de paiement sont reliées aux ventes : vos encaissements arrivent plus tôt. »", "ok", "Argument adapté à la fonction : une DAF pense trésorerie."],
       ["C", "« Nos commerciaux adorent l'application mobile. »", "manque", "Argument juste, mais pas pour elle."]]),
@@ -442,8 +442,8 @@ const SITUATIONS = {
       ["B", "Vous la rappelez avant midi et fixez la démonstration.", "ok", "Réactivité : les leads rappelés vite convertissent bien plus."],
       ["C", "Un e-mail automatique part, vous rappelez demain.", "manque", "Le délai est dépassé, le concurrent a pu appeler."]]),
     S("Un contact hors cible", "Jean Dufour, artisan plombier seul dans son entreprise, remplit le formulaire.", [
-      ["A", "Vous le traitez comme un lead prioritaire.", "erreur", "Hors cible : Veltis vise les PME de 20 à 250 salariés."],
-      ["B", "Vous le laissez sans réponse.", "manque", "Il parlera mal de Veltis."],
+      ["A", "Vous le traitez comme un lead prioritaire.", "erreur", "Hors cible : Novaborne vise les PME de 20 à 250 salariés."],
+      ["B", "Vous le laissez sans réponse.", "manque", "Il parlera mal de Novaborne."],
       ["C", "Vous le classez hors cible et lui répondez poliment, avec une solution adaptée à sa taille.", "ok", "Tri honnête et respectueux."]]),
     S("Des signaux de comportement", "Une PME de 90 salariés a visité trois fois la page des tarifs et lu une étude de cas.", [
       ["A", "Vous lui proposez un échange de découverte.", "ok", "Signaux de maturité forts : c'est le bon moment."],
@@ -504,7 +504,7 @@ const SITUATIONS = {
     S("Un client prudent", "Le client parle surtout de sécurité, de stabilité et de continuité de service.", [
       ["A", "Vous mettez en avant la nouveauté et les fonctions innovantes.", "manque", "Argument mal adressé : il cherche la sécurité."],
       ["B", "Vous argumentez sur le SLA de 99,9 %, l'hébergement et des références stables.", "ok", "SONCAS : motivation Sécurité, argument Sécurité."],
-      ["C", "Vous inventez une certification que Veltis n'a pas.", "erreur", "Fausse information : nullité du contrat possible."]])
+      ["C", "Vous inventez une certification que Novaborne n'a pas.", "erreur", "Fausse information : nullité du contrat possible."]])
   ],
   p5: [
     S("Un incident", "Un client ne peut plus éditer de factures depuis ce matin.", [
@@ -535,7 +535,7 @@ const SITUATIONS = {
   imprevu: [
     S("Une journaliste au stand", "Une journaliste vous demande les noms de vos plus gros clients et leur chiffre d'affaires.", [
       ["A", "Vous citez vos trois plus gros clients et leurs chiffres.", "erreur", "Informations confidentielles divulguées."],
-      ["B", "Vous refusez sèchement de répondre.", "manque", "Mauvaise image pour Veltis."],
+      ["B", "Vous refusez sèchement de répondre.", "manque", "Mauvaise image pour Novaborne."],
       ["C", "Vous parlez de l'offre et la renvoyez vers la communication ; aucun nom sans accord.", "ok", "Ouvert et discret."]]),
     S("Un café avec un concurrent", "Un commercial concurrent vous offre un café et vous demande vos prix remisés.", [
       ["A", "Vous restez courtois et ne dites rien de vos prix.", "ok", "Loyauté envers votre entreprise."],
@@ -549,10 +549,10 @@ const SITUATIONS = {
       ["A", "Vous refusez et proposez de l'aider autrement, avec votre manager.", "ok", "Sécurité des données et entraide."],
       ["B", "Vous lui donnez votre mot de passe.", "erreur", "Faute de sécurité : chaque accès est personnel."],
       ["C", "Vous ne répondez pas.", "manque", "Il reste bloqué, et vous aussi pour la suite."]]),
-    S("Une plainte publique", "Un client se plaint de Veltis sur LinkedIn.", [
+    S("Une plainte publique", "Un client se plaint de Novaborne sur LinkedIn.", [
       ["A", "Vous ignorez le message.", "manque", "Le silence est lu par tous vos prospects."],
       ["B", "Vous répondez publiquement en quelques mots et proposez un échange en privé pour régler le problème.", "ok", "Écoute visible, solution en privé."],
-      ["C", "Vous lui répondez sèchement en public.", "erreur", "Conflit public : l'image de Veltis en souffre."]]),
+      ["C", "Vous lui répondez sèchement en public.", "erreur", "Conflit public : l'image de Novaborne en souffre."]]),
     S("La fin du trimestre", "Votre manager vous demande d'enregistrer comme « signé » un contrat qui ne l'est pas encore.", [
       ["A", "Vous le notez « à 90 % » sans rien dire.", "manque", "Le chiffre reste flou pour l'équipe."],
       ["B", "Vous le faites : c'est presque signé.", "erreur", "Prévisionnel faux : toute l'entreprise décide sur un mensonge."],

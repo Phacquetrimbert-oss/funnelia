@@ -26,7 +26,7 @@ window.FUNNELIA_TEXTES.demo = {
       id: "accueil", duree: 35,
       titre: { fr: "Le défi", en: "The challenge" },
       legendes: [
-        { a: 0, texte: { fr: "NovaTeur est un simulateur 3D de conversion commerciale B2B. Le joueur est commercial chez Veltis, un éditeur de logiciel fictif.", en: "NovaTeur is a 3D B2B sales conversion simulator. The player is a sales rep at Veltis, a fictional software company." } },
+        { a: 0, texte: { fr: "NovaTeur est un simulateur 3D de conversion commerciale B2B. Le joueur est commercial chez Novaborne, un éditeur de logiciel fictif.", en: "NovaTeur is a 3D B2B sales conversion simulator. The player is a sales rep at Novaborne, a fictional software company." } },
         { a: 9, texte: { fr: "Quatre étapes du tunnel, de l'inconnu au client, puis une mission bonus de fidélisation.", en: "Four funnel stages, from stranger to customer, then a retention bonus mission." } },
         { a: 27, texte: { fr: "Un seul bouton pour commencer : la mission recommandée.", en: "A single button to start: the recommended mission." } }
       ]

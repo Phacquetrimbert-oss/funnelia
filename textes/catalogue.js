@@ -73,7 +73,7 @@ window.FUNNELIA_TEXTES.catalogue = {
       presentiel: { fr: "{Il} évoque volontiers la réussite de son entreprise et sa position face aux concurrents.", en: "{Il} readily talks about the company's success and its position against competitors." },
       distance: { fr: "{Il} parle beaucoup de l'image de son entreprise et de ses concurrents directs.", en: "{Il} talks a lot about the company's image and its direct competitors." },
       note: { fr: "Fier de la croissance de l'entreprise, sensible à l'image et au positionnement.", en: "Proud of the company's growth, sensitive to image and positioning." },
-      argument: { fr: "Les entreprises les plus performantes de votre secteur pilotent déjà leur croissance avec Veltis One : vous gardez une longueur d'avance.", en: "The best-performing companies in your sector already run their growth with Veltis One: you stay one step ahead." }
+      argument: { fr: "Les entreprises les plus performantes de votre secteur pilotent déjà leur croissance avec Novaborne One : vous gardez une longueur d'avance.", en: "The best-performing companies in your sector already run their growth with Novaborne One: you stay one step ahead." }
     },
     nouveaute: {
       nom: { fr: "Nouveauté", en: "Novelty" },

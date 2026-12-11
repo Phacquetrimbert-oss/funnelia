@@ -343,6 +343,21 @@ body.avec-panneau.panneau-reduit .hud { right: calc(var(--largeur-panneau) + 28p
 .sante-barre span { display: block; height: 100%; }
 
 /* ===== Entretien ===== */
+.pop-confiance { position: fixed; left: 50%; top: 16%; z-index: 60; display: flex; align-items: center; gap: 14px; min-width: 260px; max-width: 420px; padding: 14px 18px; border-radius: 14px; background: #ffffff; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.35); border-left: 8px solid #64748b; pointer-events: none; opacity: 0; transform: translate(-50%, -12px) scale(0.92); transition: opacity 0.25s, transform 0.25s; }
+.pop-confiance.pc-visible { opacity: 1; transform: translate(-50%, 0) scale(1); animation: pc-rebond 0.45s ease-out; }
+@keyframes pc-rebond { 0% { transform: translate(-50%, -12px) scale(0.8); } 60% { transform: translate(-50%, 0) scale(1.06); } 100% { transform: translate(-50%, 0) scale(1); } }
+.pop-confiance.pc-plus { border-left-color: #15803d; }
+.pop-confiance.pc-moins { border-left-color: #b91c1c; }
+.pc-gros { font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; color: #64748b; }
+.pc-plus .pc-gros { color: #15803d; } .pc-moins .pc-gros { color: #b91c1c; }
+.pc-corps { min-width: 0; }
+.pc-titre { font-weight: 800; font-size: 15px; color: #0f172a; }
+.pc-nom { font-size: 12px; color: #64748b; }
+.pc-jauge { height: 7px; border-radius: 4px; background: #e2e8f0; margin: 6px 0 2px; overflow: hidden; }
+.pc-jauge span { display: block; height: 100%; border-radius: 4px; transition: width 0.6s; }
+.pc-valeur { font-size: 11.5px; color: #475569; font-variant-numeric: tabular-nums; }
+.pc-raison { font-size: 12px; color: #334155; margin-top: 4px; line-height: 1.35; }
+@media (prefers-reduced-motion: reduce) { .pop-confiance, .pop-confiance.pc-visible { animation: none; transition: opacity 0.2s; } }
 .dialogue {
   position: fixed;
   left: 50%;
@@ -361,6 +376,7 @@ body.avec-panneau.panneau-reduit .hud { right: calc(var(--largeur-panneau) + 28p
   z-index: 6;
 }
 body.avec-panneau .dialogue { width: min(800px, calc(100vw - var(--largeur-panneau) - 60px)); }
+body.avec-panneau .pop-confiance { left: calc((100vw - var(--largeur-panneau) - 14px) / 2); }
 .ent-entete { display: flex; align-items: center; gap: 10px; }
 .ent-avatar {
   width: 38px;
@@ -738,7 +754,7 @@ kbd { background: var(--surface); border: 1px solid var(--bord); border-radius: 
   .pst-echelle { grid-template-columns: repeat(2, 1fr); }
   .panneau-mission { top: auto; height: 42vh; left: 14px; right: 14px; width: auto; }
   body.avec-panneau .hud { right: 14px; }
-  body.avec-panneau .indice, body.avec-panneau .message, body.avec-panneau .dialogue { left: 50%; }
+  body.avec-panneau .indice, body.avec-panneau .message, body.avec-panneau .dialogue, body.avec-panneau .pop-confiance { left: 50%; }
   body.avec-panneau .dialogue { width: calc(100vw - 32px); bottom: calc(42vh + 24px); max-height: 46vh; }
   .hud-bloc { max-width: 58vw; }
 }
@@ -1100,7 +1116,7 @@ body.mode-dialogue .dialogue { z-index: 12; }
 @media (max-width: 900px) { .boussole { width: 60vw; top: 64px; } }
 
 /* =====================================================================
-   Immeuble Veltis : indicateur d'étage, nom des lieux, ascenseur, plan
+   Immeuble Novaborne : indicateur d'étage, nom des lieux, ascenseur, plan
    ===================================================================== */
 .repere-destination i { background: #16a34a; border-radius: 50%; transform: none; }
 .repere.ailleurs i { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25); }

@@ -4,7 +4,7 @@
 
 ## Le principe
 
-Vous êtes commercial chez **Veltis**, un éditeur de logiciel (fictif) installé à La Défense. Votre métier : faire avancer des contacts dans le **tunnel de conversion** :
+Vous êtes commercial chez **Novaborne**, un éditeur de logiciel (fictif) installé à La Défense. Votre métier : faire avancer des contacts dans le **tunnel de conversion** :
 
 **Inconnu → Prospect → Lead → Opportunité → Client → Client fidèle**
 
@@ -20,13 +20,13 @@ Sur l'écran d'accueil, choisissez :
   - **sédentaire** : vous travaillez depuis votre poste, en visio et au téléphone (plus rapide, mais une démonstration en visio se limite à 3 modules) ;
 - **votre niveau d'exigence** : **standard**, ou **confirmé** (objectifs plus élevés, moins de temps).
 
-Pas d'écran à lire avant de jouer : la mission **démarre directement** dans les bureaux de Veltis. Votre directrice commerciale, Sandrine Morel, vous la confie de vive voix, et le **journal de quêtes** (en haut à gauche) vous guide étape par étape. La touche **B** rappelle à tout moment les objectifs, les consignes et les critères de réussite.
+Pas d'écran à lire avant de jouer : la mission **démarre directement** dans les bureaux de Novaborne. Votre directrice commerciale, Sandrine Morel, vous la confie de vive voix, et le **journal de quêtes** (en haut à gauche) vous guide étape par étape. La touche **B** rappelle à tout moment les objectifs, les consignes et les critères de réussite.
 
 ## Les missions
 
 | Mission | Étape | Votre objectif (niveau standard) |
 |---|---|---|
-| **1. Prospection** | Inconnu → Prospect | Tenir le stand Veltis d'un salon (la campagne du marketing amène les visiteurs) et obtenir au moins 5 prospects qualifiés, avec un rendez-vous fixé. |
+| **1. Prospection** | Inconnu → Prospect | Tenir le stand Novaborne d'un salon (la campagne du marketing amène les visiteurs) et obtenir au moins 5 prospects qualifiés, avec un rendez-vous fixé. |
 | **2. Captation** | Prospect → Lead | Régler le formulaire et l'appel à l'action du site, puis qualifier au moins 8 leads entrants d'ici jeudi soir, en rappelant chaque demande de démonstration dans les 2 heures ouvrées. |
 | **3. Qualification** | Lead → Opportunité | Interroger vos leads (méthodes SPIN et BANT), écarter ceux qui n'ont pas de projet, et réussir au moins 2 démonstrations avec des leads sérieux d'ici mercredi soir. |
 | **4. Closing** | Opportunité → Client | Signer au moins 2 contrats sur 3 opportunités en huit jours ouvrés, sans dépasser votre délégation de remise. |
@@ -78,6 +78,8 @@ L'étape suivante ne se dévoile qu'une fois la précédente accomplie, avec un 
   - **Erreur** : une faute professionnelle (remise hors délégation, information confidentielle divulguée, mensonge, non-respect du RGPD…).
 
 Les réponses sont **mélangées à chaque dialogue** : la bonne réponse n'est jamais au même endroit, il faut lire.
+
+Après **chaque réponse**, une pop-up indique l'**évolution de la confiance** de votre interlocuteur : ▲ en vert quand elle monte, ▼ en rouge quand elle baisse, avec l'écart chiffré (par exemple « ▲ +25 », « ▼ −15 »), la nouvelle valeur sur 100 et la raison. Quand l'échange se termine sur cette réponse, la pop-up indique seulement le sens de l'évolution : en hausse, en baisse, en forte baisse (erreur) ou stable.
 
 ## Ce qui vous fait perdre
 

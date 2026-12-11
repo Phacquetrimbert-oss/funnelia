@@ -31,7 +31,7 @@ Sommaire :
 | **Public** | Étudiants en commerce (BTS NDRC, bachelor, master), commerciaux débutants, toute équipe à sensibiliser à la performance commerciale | |
 | **Où jouer** | https://funnelia-tau.vercel.app (Vercel) · https://phacquetrimbert-oss.github.io/funnelia/ (GitHub Pages) · ou `index.html` en double-clic | [plateau/novateur-plateau.pdf](../plateau/novateur-plateau.pdf) |
 
-**Le pitch.** Vous êtes commercial chez Veltis, éditeur d'un logiciel de gestion commerciale pour les PME. Votre métier : faire passer des contacts d'une étape à l'autre du tunnel de conversion, sans jamais forcer la vente.
+**Le pitch.** Vous êtes commercial chez Novaborne, éditeur d'un logiciel de gestion commerciale pour les PME. Votre métier : faire passer des contacts d'une étape à l'autre du tunnel de conversion, sans jamais forcer la vente.
 
 **Inconnu → Prospect → Lead → Opportunité → Client → Client fidèle**
 
@@ -66,7 +66,7 @@ Sommaire :
 
 ### L'entreprise
 
-**Veltis** (fictive) édite **Veltis One**, un logiciel de gestion commerciale pour les PME de 20 à 250 salariés : CRM, devis, relances, facturation. Elle occupe un immeuble de trois niveaux sur l'esplanade de La Défense (accueil et forum au rez-de-chaussée, plateau commercial et salons clients au R+1, direction au R+2).
+**Novaborne** (fictive) édite **Novaborne One**, un logiciel de gestion commerciale pour les PME de 20 à 250 salariés : CRM, devis, relances, facturation. Elle occupe un immeuble de trois niveaux sur l'esplanade de La Défense (accueil et forum au rez-de-chaussée, plateau commercial et salons clients au R+1, direction au R+2).
 
 ### L'offre (catalogue du jeu)
 
@@ -161,6 +161,8 @@ Chaque échange propose 3 ou 4 réponses, **mélangées à chaque fois** : la bo
 | **Frein à la conversion** | Pression, fausse urgence, remise forcée, sur-vente, vente prématurée | Compteur d'erreurs +1 et le contact se ferme | −6 |
 
 Chaque retour porte une icône ou un mot, jamais la couleur seule.
+
+**Pop-up de confiance.** Après chaque réponse, une pop-up affiche l'évolution de la confiance de l'interlocuteur pendant 2,6 secondes, sans bloquer le jeu. Si le dialogue continue avec la même personne, l'écart est chiffré (▲ +10 pour une accroche ouverte, ▲ +25 pour un argument adapté à sa fonction, ▼ −15 pour un argument décalé…), avec la jauge et la nouvelle valeur sur 100. Si la réponse clôt l'échange, la pop-up donne le sens de l'évolution d'après le retour obtenu : en hausse (bonne pratique), en baisse (à revoir ou concession), en forte baisse (erreur). Le dernier retour du journal en donne la raison. Une réponse sans effet (« Continuer ») n'affiche rien.
 
 ### 5.5 Cinq erreurs au maximum
 
@@ -283,7 +285,7 @@ Inspiré des jeux d'aventure à quêtes, chaque mission est une **quête princip
 
 ### Mission 1 · Prospection (Inconnu → Prospect)
 
-**Contexte.** Léa, au marketing, a mené la campagne du mois. Sandrine Morel vous confie la tenue du stand Veltis à la matinale « Solutions PME », au Forum Veltis. La mission démarre directement au stand : pas de formulaire à remplir avant de jouer.
+**Contexte.** Léa, au marketing, a mené la campagne du mois. Sandrine Morel vous confie la tenue du stand Novaborne à la matinale « Solutions PME », au Forum Novaborne. La mission démarre directement au stand : pas de formulaire à remplir avant de jouer.
 
 **Objectif.**
 
@@ -476,7 +478,7 @@ Les **taux et ratios** se comparent directement ; les **volumes** (prospects, le
 
 ### 8.1 But du jeu
 
-Chaque équipe est un commercial de Veltis. Elle commence avec **20 contacts inconnus** et doit en faire des **clients fidèles**, en traversant les cinq étapes du tunnel, une manche par étape. L'équipe qui termine avec le **meilleur score** (proche de la valeur de ses clients, corrigée de sa façon de travailler) gagne.
+Chaque équipe est un commercial de Novaborne. Elle commence avec **20 contacts inconnus** et doit en faire des **clients fidèles**, en traversant les cinq étapes du tunnel, une manche par étape. L'équipe qui termine avec le **meilleur score** (proche de la valeur de ses clients, corrigée de sa façon de travailler) gagne.
 
 ### 8.2 Matériel
 

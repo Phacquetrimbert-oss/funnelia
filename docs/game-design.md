@@ -1,6 +1,6 @@
 # Game design de NovaTeur
 
-NovaTeur fait jouer le **tunnel de conversion B2B** (Inconnu → Prospect → Lead → Opportunité → Client, puis Client fidèle) à un commercial débutant, dans les bureaux en 3D d'un éditeur de logiciel fictif, Veltis. Chaque règle du jeu traduit une règle du métier : ce document montre lesquelles et pourquoi.
+NovaTeur fait jouer le **tunnel de conversion B2B** (Inconnu → Prospect → Lead → Opportunité → Client, puis Client fidèle) à un commercial débutant, dans les bureaux en 3D d'un éditeur de logiciel fictif, Novaborne. Chaque règle du jeu traduit une règle du métier : ce document montre lesquelles et pourquoi.
 
 Public : étudiants en commerce et commerciaux débutants. Durée d'une mission : une séance de cours. Le jeu s'ouvre dans un navigateur, sans installation, en français ou en anglais.
 

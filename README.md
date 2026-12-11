@@ -1,7 +1,7 @@
 # NovaTeur
 
 **Simulateur 3D de conversion commerciale B2B, en français et en anglais.**
-Vous êtes commercial chez Veltis, éditeur de logiciel fictif installé à La Défense. Mission après mission, vous faites avancer vos contacts dans le tunnel de conversion : **Prospect → Lead → Opportunité → Client**, puis vous les fidélisez.
+Vous êtes commercial chez Novaborne, éditeur de logiciel fictif installé à La Défense. Mission après mission, vous faites avancer vos contacts dans le tunnel de conversion : **Prospect → Lead → Opportunité → Client**, puis vous les fidélisez.
 
 **[▶ Jouer en ligne](https://phacquetrimbert-oss.github.io/funnelia/)** · **[▶ Voir la démo de 5 minutes](https://phacquetrimbert-oss.github.io/funnelia/?demo)** (le jeu se joue seul, avec des légendes)
 
@@ -85,7 +85,7 @@ Les contributions sont bienvenues : corrections, traductions, nouvelles situatio
 
 ## Données fictives
 
-Veltis, ses produits, ses clients, ses concurrents et toutes les personnes du jeu sont **inventés**. Toute ressemblance avec une entreprise ou une personne réelle serait fortuite. Le jeu ne collecte aucune donnée : la progression reste dans le navigateur du joueur (`localStorage`) et ne quitte l'ordinateur que si le joueur exporte lui-même le CSV.
+Novaborne, ses produits, ses clients, ses concurrents et toutes les personnes du jeu sont **inventés**. Toute ressemblance avec une entreprise ou une personne réelle serait fortuite. Le jeu ne collecte aucune donnée : la progression reste dans le navigateur du joueur (`localStorage`) et ne quitte l'ordinateur que si le joueur exporte lui-même le CSV.
 
 ## Contact
 
@@ -96,6 +96,6 @@ Veltis, ses produits, ses clients, ses concurrents et toutes les personnes du je
 
 ## In English
 
-**NovaTeur** is a 3D B2B sales conversion simulator (French and English). As a sales rep at Veltis, a fictional software company, you move contacts through the funnel: Prospect → Lead → Opportunity → Customer, then retain them. Play online (link above, or [watch the 5-minute demo](https://phacquetrimbert-oss.github.io/funnelia/?demo)) or download the repository and double-click `index.html`: it runs offline, with no server. Switch to English with the **EN** button on the home screen.
+**NovaTeur** is a 3D B2B sales conversion simulator (French and English). As a sales rep at Novaborne, a fictional software company, you move contacts through the funnel: Prospect → Lead → Opportunity → Customer, then retain them. Play online (link above, or [watch the 5-minute demo](https://phacquetrimbert-oss.github.io/funnelia/?demo)) or download the repository and double-click `index.html`: it runs offline, with no server. Switch to English with the **EN** button on the home screen.
 
 Code under the MIT licence, content (`textes/`, `docs/`, README) under CC BY-SA 4.0, third-party assets listed in CREDITS.md. All companies and people in the game are fictional.

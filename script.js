@@ -60,7 +60,7 @@ traduireHTML();
    NOVATEUR · Du prospect au client (FR / EN)
    Simulateur 3D de conversion commerciale B2B
    ---------------------------------------------------------------------
-   Univers : Veltis, éditeur du logiciel SaaS « Veltis One » (gestion
+   Univers : Novaborne, éditeur du logiciel SaaS « Novaborne One » (gestion
    commerciale des PME et ETI). Le participant incarne un commercial
    TERRAIN (rendez-vous en face à face dans les salons clients) ou SÉDENTAIRE
    (poste de travail, téléphone, visio) et fait avancer ses prospects
@@ -245,8 +245,8 @@ function sauverResultats() {
 const resultats = chargerResultats();
 const estTerrain = () => jeu.profil === "terrain";
 
-/* ---------- A3. Plan du R+1 (plateau commercial) de l'immeuble Veltis, 3 niveaux sur l'esplanade de La Défense ----------
-   Tout le jeu se déroule dans les bureaux de Veltis : open space commercial,
+/* ---------- A3. Plan du R+1 (plateau commercial) de l'immeuble Novaborne, 3 niveaux sur l'esplanade de La Défense ----------
+   Tout le jeu se déroule dans les bureaux de Novaborne : open space commercial,
    bureaux de direction, salons clients (les rendez-vous en face à face y sont
    reçus), forum événementiel, cafétéria, espace détente, accueil et
    ascenseurs. 1 unité 3D ≈ 2 m. Les clients sont des entreprises fictives. */
@@ -296,7 +296,7 @@ const BATIMENTS = Object.fromEntries(Object.entries(SALON_DU_COMPTE).map(([cle, 
   return [cle, { salle: s, nom: s.nom, x: s.x, z: s.z, w: s.w, d: s.d, porte: s.entree, contact, accent: ACCENTS[cle] }];
 }));
 
-/* Collaborateurs de Veltis (personnes fictives). Les quatre premiers sont
+/* Collaborateurs de Novaborne (personnes fictives). Les quatre premiers sont
    les collègues ressources des missions. */
 const COLLEGUES_DEF = {
   manager: { nom: "Sandrine Morel", fonction: (EN ? "Sales Director" : "Directrice commerciale"), f: true, apparence: 1, couleur: "#1e293b", poste: { x: -16.6, z: -11.4 }, assiduite: 0.75 },
@@ -501,17 +501,17 @@ let obstaclesConstruction = obstacles;
 function obstacleCercle(x, z, r, liste = obstaclesConstruction) { liste.push({ x, z, r }); }
 function obstacleBoite(x, z, dx, dz, liste = obstaclesConstruction) { liste.push({ minX: x - dx, maxX: x + dx, minZ: z - dz, maxZ: z + dz }); }
 
-/* Niveaux de l'immeuble Veltis : RDC, R+1 (plateau commercial), R+2.
+/* Niveaux de l'immeuble Novaborne : RDC, R+1 (plateau commercial), R+2.
    Chaque niveau a son groupe 3D, ses obstacles et sa grille de navigation ;
    seul le niveau où se trouve le participant est affiché. */
 const HAUTEUR_NIVEAU = 4;
 const ETAGES = [
   { niveau: 0, code: EN ? "G" : "RDC", bouton: EN ? "G" : "0", nom: EN ? "Lobby & Showroom" : "Hall & Showroom", y: -HAUTEUR_NIVEAU, obstacles: [],
-    resume: EN ? "Reception, access control, Café du Parvis, Veltis One showroom, auditorium, visitors' lounge" : "Accueil, contrôle d'accès, Café du Parvis, showroom Veltis One, auditorium, salon des visiteurs" },
+    resume: EN ? "Reception, access control, Café du Parvis, Novaborne One showroom, auditorium, visitors' lounge" : "Accueil, contrôle d'accès, Café du Parvis, showroom Novaborne One, auditorium, salon des visiteurs" },
   { niveau: 1, code: EN ? "L1" : "R+1", bouton: "1", nom: EN ? "Sales floor" : "Plateau commercial", y: 0, obstacles,
     resume: EN ? "Sales open space, client rooms, Forum, cafeteria, Agora Room, management offices" : "Open space commercial, salons clients, Forum, cafétéria, salle Agora, direction" },
   { niveau: 2, code: EN ? "L2" : "R+2", bouton: "2", nom: EN ? "Academy & Leadership" : "Academy & Direction", y: HAUTEUR_NIVEAU, obstacles: [],
-    resume: EN ? "Veltis Academy, Board Room, Customer Care, Veltis Lab, library, Belvédère lounge" : "Veltis Academy, salle du Conseil, Service clients, Veltis Lab, bibliothèque, lounge Le Belvédère" }
+    resume: EN ? "Novaborne Academy, Board Room, Customer Care, Novaborne Lab, library, Belvédère lounge" : "Novaborne Academy, salle du Conseil, Service clients, Novaborne Lab, bibliothèque, lounge Le Belvédère" }
 ];
 ETAGES.forEach(e => {
   e.groupe = new THREE.Group();
@@ -780,13 +780,13 @@ function creerChaise(g, x, z, a = 0, couleur = 0x1f2937) {
   c.rotation.y = a;
   g.add(pos(c, x, 0, z));
 }
-function creerBureau(g, x, z, ecranTexte = "Veltis One", chaise = true) {
+function creerBureau(g, x, z, ecranTexte = "Novaborne One", chaise = true) {
   g.add(pos(boite(1.7, 0.06, 0.8, 0xe7e2da), x, 0.76, z));
   g.add(pos(boite(1.7, 0.5, 0.04, 0xd6d3d1), x, 0.5, z - 0.38));
   [[-0.8, 0], [0.8, 0]].forEach(([dx]) => g.add(pos(boite(0.05, 0.74, 0.76, 0x9ca3af), x + dx, 0.37, z)));
   g.add(pos(boite(0.7, 0.42, 0.04, 0x111827), x, 1.08, z - 0.2));
   // Postes ordinaires : une application de travail ; postes particuliers : leur intitulé
-  const ecran = ecranTexte === "Veltis One"
+  const ecran = ecranTexte === "Novaborne One"
     ? new THREE.Mesh(geoPlan(0.62, 0.34), materiauAppli(APPLIS[Math.floor(hasard(x, z, 4) * APPLIS.length)]))
     : panneauTexte(0.62, 0.34, {
       largeur: 248, hauteur: 136, fond: "#f1f5f9", bandeau: "#1e3a8a",
@@ -891,7 +891,7 @@ function creerCabine(g, x1, x2, z1, z2) {
 function creerBanqueAccueil(g, x, z) {
   g.add(pos(boite(3.0, 1.1, 0.5, 0xe7e2da), x, 0.55, z));
   g.add(pos(boite(3.1, 0.06, 0.62, 0x57534e), x, 1.12, z));
-  const logo = panneauTexte(1.6, 0.3, { largeur: 320, hauteur: 60, fond: "#0f172a", lignes: [{ texte: "VELTIS · ACCUEIL", taille: 30, gras: 800, couleur: "#ffffff" }] });
+  const logo = panneauTexte(1.6, 0.3, { largeur: 320, hauteur: 60, fond: "#0f172a", lignes: [{ texte: "NOVABORNE · ACCUEIL", taille: 30, gras: 800, couleur: "#ffffff" }] });
   logo.position.set(x, 0.6, z - 0.26);
   logo.rotation.y = O;
   g.add(logo);
@@ -911,7 +911,7 @@ function creerTableau(g, x, z, a, lignes) {
   obstacleBoite(x, z, Math.abs(Math.cos(a)) * 1.35 + 0.1, Math.abs(Math.sin(a)) * 1.35 + 0.1);
 }
 
-/* ---------- A8. Cloisons, salles et étage Veltis ---------- */
+/* ---------- A8. Cloisons, salles et étage Novaborne ---------- */
 const collegues = {};
 // Cloison vitrée de x1,z1 à x2,z2 (segments horizontaux ou verticaux)
 function murVitre(g, x1, z1, x2, z2, h = HAUTEUR_MUR, cadre = 0x1c1c1c) {
@@ -968,8 +968,8 @@ function construireSalle(g, s) {
       ? [[tx - 0.9, tz - 0.6, O / 2], [tx - 0.9, tz + 0.6, O / 2], [tx + 0.9, tz - 0.6, -O / 2], [tx + 0.9, tz + 0.6, -O / 2]]
       : [[tx - 0.6, tz - 0.9, 0], [tx + 0.6, tz - 0.9, 0], [tx - 0.6, tz + 0.9, O], [tx + 0.6, tz + 0.9, O]];
     creerTableReunion(g, tx, tz, w, d, chaises);
-    if (vertical) creerEcranMural(g, s.maxX - 0.08, s.z, -O / 2, [{ texte: "VELTIS ONE", taille: 40, gras: 800, couleur: "#ffffff" }, { texte: (EN ? "Client presentation" : "Présentation client"), taille: 22, gras: 500, couleur: "#94a3b8" }]);
-    else creerEcranMural(g, s.x, s.minZ + 0.08, 0, [{ texte: "VELTIS ONE", taille: 40, gras: 800, couleur: "#ffffff" }, { texte: (EN ? "Client presentation" : "Présentation client"), taille: 22, gras: 500, couleur: "#94a3b8" }]);
+    if (vertical) creerEcranMural(g, s.maxX - 0.08, s.z, -O / 2, [{ texte: "NOVABORNE ONE", taille: 40, gras: 800, couleur: "#ffffff" }, { texte: (EN ? "Client presentation" : "Présentation client"), taille: 22, gras: 500, couleur: "#94a3b8" }]);
+    else creerEcranMural(g, s.x, s.minZ + 0.08, 0, [{ texte: "NOVABORNE ONE", taille: 40, gras: 800, couleur: "#ffffff" }, { texte: (EN ? "Client presentation" : "Présentation client"), taille: 22, gras: 500, couleur: "#94a3b8" }]);
     planteEn(g, vertical ? s.maxX - 0.4 : s.minX + 0.45, vertical ? s.minZ + 0.45 : s.minZ + 0.45);
     plaqueSalle(g, s, (EN ? "Client room" : "Salon client"));
   } else if (s.type === "reunion") {
@@ -1059,7 +1059,7 @@ function construireEtage() {
   // Open space commercial
   [-15.6, -13.0, -10.4, -7.8].forEach(x => [-3.9, -1.0, 1.9].forEach(z => {
     const estPoste = x === POSTE.x && z === POSTE.z;
-    creerBureau(g, x, z, estPoste ? (EN ? "Your CRM" : "Votre CRM") : "Veltis One");
+    creerBureau(g, x, z, estPoste ? (EN ? "Your CRM" : "Votre CRM") : "Novaborne One");
   }));
   creerTableau(g, -11.7, -5.85, 0, [
     { texte: (EN ? "QUARTERLY TARGETS" : "OBJECTIFS DU TRIMESTRE"), taille: 32, gras: 800 },
@@ -1071,7 +1071,7 @@ function construireEtage() {
   planteEn(g, -18.1, -5.7, true);
   planteEn(g, -5.1, 3.0, true);
   planteEn(g, -18.1, 3.0, true);
-  const enseigne = panneauTexte(3.2, 0.42, { largeur: 640, hauteur: 84, fond: "#0f172a", lignes: [{ texte: (EN ? "VELTIS · Sales open space" : "VELTIS · Open space commercial"), taille: 32, gras: 700, couleur: "#ffffff" }] });
+  const enseigne = panneauTexte(3.2, 0.42, { largeur: 640, hauteur: 84, fond: "#0f172a", lignes: [{ texte: (EN ? "NOVABORNE · Sales open space" : "NOVABORNE · Open space commercial"), taille: 32, gras: 700, couleur: "#ffffff" }] });
   enseigne.position.set(-11.7, 2.7, 3.45);
   g.add(enseigne);
 
@@ -1106,7 +1106,7 @@ function construireEtage() {
   murVitre(g, Z.maxX, Z.minZ, Z.maxX, Z.maxZ);
   murVitre(g, Z.minX, Z.maxZ, ENTREE_FORUM.minX, Z.maxZ);
   murVitre(g, ENTREE_FORUM.maxX, Z.maxZ, Z.maxX, Z.maxZ);
-  const forum = panneauTexte(2.6, 0.42, { largeur: 520, hauteur: 84, fond: "#0f172a", lignes: [{ texte: (EN ? "VELTIS FORUM" : "FORUM VELTIS"), taille: 34, gras: 800, couleur: "#ffffff" }, { texte: (EN ? "Event space" : "Espace événementiel"), taille: 18, gras: 500, couleur: "#cbd5e1" }] });
+  const forum = panneauTexte(2.6, 0.42, { largeur: 520, hauteur: 84, fond: "#0f172a", lignes: [{ texte: (EN ? "NOVABORNE FORUM" : "FORUM NOVABORNE"), taille: 34, gras: 800, couleur: "#ffffff" }, { texte: (EN ? "Event space" : "Espace événementiel"), taille: 18, gras: 500, couleur: "#cbd5e1" }] });
   forum.position.set(5.2, 2.35, Z.maxZ + 0.06);
   g.add(forum);
 
@@ -1174,7 +1174,7 @@ function creerTour(x, z, h, couleur, forme) {
   }
   return pos(g, x, 0, z);
 }
-/* Vue depuis l'immeuble Veltis : tours de La Défense et Grande Arche */
+/* Vue depuis l'immeuble Novaborne : tours de La Défense et Grande Arche */
 
 function construireDecor() {
   construireEtage();
@@ -2536,7 +2536,7 @@ function conclureEchange(e, delta, journal, reponse, { posture = 0, conseil = fa
   if (delta > 0) message((EN ? `Relationship with ${e.prenom}: ${relation(e.cle)}/100` : `Relation avec ${e.prenom} : ${relation(e.cle)}/100`), "ok", 2000);
   else if (delta < 0) message((EN ? `Relationship with ${e.prenom}: ${relation(e.cle)}/100` : `Relation avec ${e.prenom} : ${relation(e.cle)}/100`), "alerte", 2400);
 }
-const interlocuteurEmploye = e => ({ nom: e.def.nom, fonction: e.def.fonction, entreprise: "Veltis", couleur: e.def.couleur });
+const interlocuteurEmploye = e => ({ nom: e.def.nom, fonction: e.def.fonction, entreprise: "Novaborne", couleur: e.def.couleur });
 // Transforme une liste de choix déclaratifs en boutons d'entretien
 const choixEchange = (e, liste) => liste.map(c => ({ label: c.label, action: () => { if (c.avant) c.avant(); conclureEchange(e, c.delta, c.journal, c.reponse, c); } }));
 
@@ -2873,7 +2873,7 @@ const FICHES = [
 let indexFiche = 0;
 function ouvrirFiche() {
   const f = FICHES[indexFiche++ % FICHES.length];
-  ouvrirFenetre({ titre: (EN ? `Library · ${f.titre}` : `Bibliothèque · ${f.titre}`), sousTitre: (EN ? "Veltis sales team method sheet" : "Fiche méthode de l'équipe commerciale Veltis"), corps: `<div class="fiche-methode">${f.texte}</div>`, navigation: "document", boutons: [{ label: (EN ? "Next sheet" : "Fiche suivante"), action: () => { fermerFenetre(); ouvrirFiche(); } }, { label: (EN ? "Close" : "Fermer"), classe: "btn-principal", action: fermerFenetre }] });
+  ouvrirFenetre({ titre: (EN ? `Library · ${f.titre}` : `Bibliothèque · ${f.titre}`), sousTitre: (EN ? "Novaborne sales team method sheet" : "Fiche méthode de l'équipe commerciale Novaborne"), corps: `<div class="fiche-methode">${f.texte}</div>`, navigation: "document", boutons: [{ label: (EN ? "Next sheet" : "Fiche suivante"), action: () => { fermerFenetre(); ouvrirFiche(); } }, { label: (EN ? "Close" : "Fermer"), classe: "btn-principal", action: fermerFenetre }] });
 }
 const OBJETS_ETAGE = [
   { x: -11.7, z: -5.1, rayon: 1.5, label: (EN ? "check the sales team board" : "consulter le tableau de l'équipe commerciale"), action: ouvrirTableauEquipe },
@@ -2920,7 +2920,7 @@ function ouvrirOrganigramme() {
       <td><div class="relation"><span class="relation-barre"><span style="width:${r}%;background:${couleurConfiance(r)}"></span></span><span>${r}</span></div></td><td>${e.conseils[idMission] ? (EN ? "Tip received" : "Conseil reçu") : "—"}</td></tr>`;
   }).join("");
   ouvrirFenetre({
-    titre: (EN ? "Veltis team · Veltis building" : "Équipe Veltis · immeuble Veltis"), sousTitre: (EN ? `Internal network: ${reseauInterne()}/100 · ${vie.echanges} conversation(s) since you arrived` : `Réseau interne : ${reseauInterne()}/100 · ${vie.echanges} échange(s) depuis l'arrivée`),
+    titre: (EN ? "Novaborne team · Novaborne building" : "Équipe Novaborne · immeuble Novaborne"), sousTitre: (EN ? `Internal network: ${reseauInterne()}/100 · ${vie.echanges} conversation(s) since you arrived` : `Réseau interne : ${reseauInterne()}/100 · ${vie.echanges} échange(s) depuis l'arrivée`),
     corps: (EN ? `<table class="guide-table"><thead><tr><th>Colleague</th><th>Activity</th><th>Where</th><th>Relationship</th><th>Current mission</th></tr></thead><tbody>${lignes}</tbody></table>
       ${filHTML()}<p class="cc-detail">A relationship above 58 unlocks a useful tip for the current mission. Respecting meetings and calls, helping, taking an interest in other people's jobs: a strong internal network speeds up every conversion.</p>` : `<table class="guide-table"><thead><tr><th>Collaborateur</th><th>Activité</th><th>Où</th><th>Relation</th><th>Mission en cours</th></tr></thead><tbody>${lignes}</tbody></table>
       ${filHTML()}<p class="cc-detail">Une relation supérieure à 58 permet d'obtenir un conseil utile pour la mission en cours. Respecter les réunions et les appels, aider, s'intéresser au métier des autres : un réseau interne solide accélère chaque conversion.</p>`),
@@ -3374,8 +3374,49 @@ function lierCartesChoix(racine) {
 /* ---------- A15. Entretiens ---------- */
 function couleurConfiance(v) { return v < 35 ? "#b91c1c" : v < 60 ? "#d97706" : "#15803d"; }
 
+// Pop-up d'évolution de la confiance après chaque réponse
+let entretienCourant = { numero: 0, nom: "", confiance: null };
+function suivreConfiance(action, nom, confiance) {
+  return () => {
+    const avant = { numero: entretienCourant.numero, journal: jeu.journal ? jeu.journal.length : 0 };
+    action();
+    const apres = entretienCourant;
+    let delta = null, valeur = null;
+    if (apres.numero !== avant.numero && apres.nom === nom && Number.isFinite(apres.confiance) && Number.isFinite(confiance)) { delta = Math.round(apres.confiance - confiance); valeur = apres.confiance; }
+    const notes = jeu.journal ? jeu.journal.slice(avant.journal).filter(e => ["ok", "ko", "neutre"].includes(e.type)) : [];
+    afficherPopConfiance(nom, delta, valeur, notes);
+  };
+}
+let minuteurPopConfiance = null;
+function afficherPopConfiance(nom, delta, valeur, notes) {
+  let ton, gros, libelle;
+  if (delta) {
+    ton = delta > 0 ? "plus" : "moins";
+    gros = `${delta > 0 ? "▲ +" : "▼ −"}${Math.abs(delta)}`;
+    libelle = delta > 0 ? (EN ? "Trust rising" : "Confiance en hausse") : (EN ? "Trust falling" : "Confiance en baisse");
+  } else {
+    if (!notes.length) return;
+    const score = notes.reduce((t, e) => t + (e.type === "ok" ? 1 : e.type === "ko" ? -2 : -1), 0);
+    if (score > 0) { ton = "plus"; gros = "▲"; libelle = (EN ? "Trust rising" : "Confiance en hausse"); }
+    else if (score <= -2) { ton = "moins"; gros = "▼▼"; libelle = (EN ? "Trust falling sharply" : "Confiance en forte baisse"); }
+    else if (score < 0) { ton = "moins"; gros = "▼"; libelle = (EN ? "Trust falling" : "Confiance en baisse"); }
+    else { ton = "stable"; gros = "="; libelle = (EN ? "Trust unchanged" : "Confiance stable"); }
+  }
+  const pop = $("pop-confiance");
+  const v = Number.isFinite(valeur) ? clamp(Math.round(valeur), 0, 100) : null;
+  const raison = notes.length ? notes[notes.length - 1].texte : "";
+  pop.innerHTML = `<div class="pc-gros">${gros}</div><div class="pc-corps"><div class="pc-titre">${libelle}</div>${nom ? `<div class="pc-nom">${echapper(nom)}</div>` : ""}${v !== null ? `<div class="pc-jauge"><span style="width:${v}%;background:${couleurConfiance(v)}"></span></div><div class="pc-valeur">${EN ? "Trust" : "Confiance"} ${v} / 100</div>` : ""}${raison ? `<div class="pc-raison">${echapper(raison.length > 110 ? raison.slice(0, 107) + "…" : raison)}</div>` : ""}</div>`;
+  pop.className = `pop-confiance pc-${ton}`;
+  void pop.offsetWidth;
+  pop.classList.add("pc-visible");
+  clearTimeout(minuteurPopConfiance);
+  minuteurPopConfiance = setTimeout(() => pop.classList.remove("pc-visible"), 2600);
+}
 function ouvrirEntretien({ interlocuteur = null, titre = "", canal = "", texte = "", choix = [], confiance = null, signal = null, focus = null }) {
   if (jeu.mode === "bilan") return;
+  const nomEntretien = interlocuteur ? interlocuteur.nom : titre;
+  entretienCourant = { numero: entretienCourant.numero + 1, nom: nomEntretien, confiance: Number.isFinite(confiance) ? confiance : null };
+  choix = choix.map(ch => Object.assign({}, ch, { action: suivreConfiance(ch.action, nomEntretien, Number.isFinite(confiance) ? confiance : null) }));
   liberer();
   jeu.mode = "dialogue";
   touches.clear();
@@ -3729,7 +3770,7 @@ function dessinerPlanR1(ctxCarte, W, H, avecJoueur) {
    PARTIE B — DONNÉES MÉTIER (fictives)
    ===================================================================== */
 
-const ENTREPRISE = { nom: "Veltis", produit: "Veltis One" };
+const ENTREPRISE = { nom: "Novaborne", produit: "Novaborne One" };
 
 /* ---------- B1. Offre et tarifs ---------- */
 const OFFRES = traduire(TEXTES.catalogue.offres);
@@ -3823,7 +3864,7 @@ function construireGuide() {
     <p><strong>Your funnel progress</strong> — ${POSTURES.map(x => (EN ? `level ${x.icone} <strong>${x.nom}</strong> (from ${x.min}/100): ${x.devise}` : `niveau ${x.icone} <strong>${x.nom}</strong> (dès ${x.min}/100) : ${x.devise}`)).join(" · ")}. The further you progress in the funnel, the longer your customers' projected lifetime (from ${String(dureeViePosture(0)).replace(".", ",")} to ${ansTexte(dureeViePosture(100))}).</p>
   </section>
   <section class="guide-section" data-section="offre">
-    <p><strong>Veltis One</strong> is the SaaS sales management platform for SMEs and mid-sized companies: CRM, quotes, invoicing and reporting in one place.</p>
+    <p><strong>Novaborne One</strong> is the SaaS sales management platform for SMEs and mid-sized companies: CRM, quotes, invoicing and reporting in one place.</p>
     <table class="guide-table"><thead><tr><th>Plan</th><th>Subscription (annual commitment)</th><th>Set-up</th><th>Content</th></tr></thead><tbody>${lignesOffres}</tbody></table>
     <table class="guide-table"><thead><tr><th>Module</th><th>What it brings</th></tr></thead><tbody>${lignesModules}</tbody></table>
     <p><strong>Options:</strong> historical data migration (${euros(OPTIONS.migration.prix)}), on-site training (${euros(OPTIONS.formation.prix)}), 24/7 premium support (+15% of the subscription).</p>
@@ -3888,7 +3929,7 @@ function construireGuide() {
     <p><strong>Votre progression dans le tunnel</strong> — ${POSTURES.map(x => (EN ? `level ${x.icone} <strong>${x.nom}</strong> (from ${x.min}/100): ${x.devise}` : `niveau ${x.icone} <strong>${x.nom}</strong> (dès ${x.min}/100) : ${x.devise}`)).join(" · ")}. Plus vous progressez dans le tunnel, plus la durée de vie projetée de vos clients augmente (de ${String(dureeViePosture(0)).replace(".", ",")} à ${ansTexte(dureeViePosture(100))}).</p>
   </section>
   <section class="guide-section" data-section="offre">
-    <p><strong>Veltis One</strong> est la plateforme SaaS de gestion commerciale des PME et ETI : CRM, devis, facturation et pilotage au même endroit.</p>
+    <p><strong>Novaborne One</strong> est la plateforme SaaS de gestion commerciale des PME et ETI : CRM, devis, facturation et pilotage au même endroit.</p>
     <table class="guide-table"><thead><tr><th>Offre</th><th>Abonnement (engagement annuel)</th><th>Mise en service</th><th>Contenu</th></tr></thead><tbody>${lignesOffres}</tbody></table>
     <table class="guide-table"><thead><tr><th>Module</th><th>Ce qu'il apporte</th></tr></thead><tbody>${lignesModules}</tbody></table>
     <p><strong>Options :</strong> reprise des données historiques (${euros(OPTIONS.migration.prix)}), formation sur site (${euros(OPTIONS.formation.prix)}), support premium 7j/7 (+15 % de l'abonnement).</p>
@@ -3937,7 +3978,7 @@ function ouvrirGuide() {
   if (jeu.mode === "fenetre") return;
   ouvrirFenetre({
     titre: (EN ? "Sales guide" : "Guide du commercial"),
-    sousTitre: (EN ? "Conversion funnel and CLV, Veltis One offer, sales rules, methods and competition" : "Tunnel de conversion et CLV, offre Veltis One, règles commerciales, méthodes et concurrence"),
+    sousTitre: (EN ? "Conversion funnel and CLV, Novaborne One offer, sales rules, methods and competition" : "Tunnel de conversion et CLV, offre Novaborne One, règles commerciales, méthodes et concurrence"),
     corps: construireGuide(),
     large: true,
     navigation: "document",
@@ -3980,7 +4021,7 @@ function activerCollegue(cle, label, action, { balise = true } = {}) {
 
 function interlocuteurCollegue(cle) {
   const d = COLLEGUES_DEF[cle];
-  return { nom: d.nom, fonction: d.fonction, entreprise: "Veltis", couleur: d.couleur };
+  return { nom: d.nom, fonction: d.fonction, entreprise: "Novaborne", couleur: d.couleur };
 }
 
 function canalContact() { return estTerrain() ? (EN ? "In person" : "Présentiel") : (EN ? "Video call" : "Visio"); }
@@ -4028,7 +4069,7 @@ function controleSurSite(c) {
 const CANAUX = {
   linkedin: { nom: (EN ? "Targeted LinkedIn Ads" : "LinkedIn Ads ciblées"), detail: (EN ? "Managing directors and sales managers of SMEs with 20 to 250 employees, in the region." : "Dirigeants et managers commerciaux de PME de 20 à 250 salariés, dans la région."), cout: 2400, impressions: 55000, visites: 390, icp: 0.8 },
   google: { nom: (EN ? "Google Ads (search network)" : "Google Ads (réseau de recherche)"), detail: (EN ? "Keywords “SME CRM software”, “quote and invoice software”." : "Mots-clés « logiciel CRM PME », « logiciel devis facture »."), cout: 1800, impressions: 22000, visites: 880, icp: 0.6 },
-  seo: { nom: (EN ? "SEO" : "Référencement naturel"), detail: (EN ? "Four optimised expert articles, published on the Veltis blog." : "Quatre articles d'expertise optimisés, publiés sur le blog Veltis."), cout: 1400, impressions: 28000, visites: 560, icp: 0.65 },
+  seo: { nom: (EN ? "SEO" : "Référencement naturel"), detail: (EN ? "Four optimised expert articles, published on the Novaborne blog." : "Quatre articles d'expertise optimisés, publiés sur le blog Novaborne."), cout: 1400, impressions: 28000, visites: 560, icp: 0.65 },
   social: { nom: "Social selling", detail: (EN ? "Regular LinkedIn posts by the sales team." : "Publications régulières de l'équipe commerciale sur LinkedIn."), cout: 300, impressions: 16000, visites: 210, icp: 0.75 },
   emailing: { nom: (EN ? "Emailing to business contacts" : "E-mailing aux contacts professionnels"), detail: (EN ? "Existing B2B contacts, message related to their role, one-click unsubscribe." : "Contacts B2B existants, message lié à leur fonction, désinscription en un clic."), cout: 400, impressions: 6000, visites: 300, icp: 0.7 },
   fichier: { nom: (EN ? "Buying a list of 20,000 emails" : "Achat d'un fichier de 20 000 e-mails"), detail: (EN ? "Unknown origin, people not informed about the data collection." : "Origine inconnue, aucune information des personnes sur la collecte."), cout: 900, impressions: 20000, visites: 150, icp: 0.15, erreur: "conformite" },
@@ -4037,10 +4078,10 @@ const CANAUX = {
 };
 const MESSAGES_CAMPAGNE = {
   benefice: { texte: (EN ? "“Quotes, follow-ups and invoices in one place: your sales reps save five hours a week.”" : "« Devis, relances et factures au même endroit : vos commerciaux gagnent cinq heures par semaine. »"), coef: 1.15, verdict: "ok" },
-  preuve: { texte: (EN ? "“More than 1,200 SMEs already run their sales with Veltis One. Find out how in 3 minutes.”" : "« Plus de 1 200 PME pilotent déjà leurs ventes avec Veltis One. Découvrez comment en 3 minutes. »"), coef: 1.08, verdict: "ok" },
-  prix: { texte: (EN ? "“Veltis One from €29 per user: the cheapest sales management software on the market.”" : "« Veltis One dès 29 € par utilisateur : le logiciel de gestion commerciale le moins cher du marché. »"), coef: 0.75, verdict: "faux" },
-  jargon: { texte: (EN ? "“Veltis One: multi-tenant SaaS CRM, REST API and real-time webhooks.”" : "« Veltis One : CRM SaaS multi-tenant, API REST et webhooks temps réel. »"), coef: 0.6, verdict: "flou" },
-  superlatif: { texte: (EN ? "“Veltis One, simply the best sales management solution.”" : "« Veltis One, tout simplement la meilleure solution de gestion commerciale. »"), coef: 0.8, verdict: "flou" }
+  preuve: { texte: (EN ? "“More than 1,200 SMEs already run their sales with Novaborne One. Find out how in 3 minutes.”" : "« Plus de 1 200 PME pilotent déjà leurs ventes avec Novaborne One. Découvrez comment en 3 minutes. »"), coef: 1.08, verdict: "ok" },
+  prix: { texte: (EN ? "“Novaborne One from €29 per user: the cheapest sales management software on the market.”" : "« Novaborne One dès 29 € par utilisateur : le logiciel de gestion commerciale le moins cher du marché. »"), coef: 0.75, verdict: "faux" },
+  jargon: { texte: (EN ? "“Novaborne One: multi-tenant SaaS CRM, REST API and real-time webhooks.”" : "« Novaborne One : CRM SaaS multi-tenant, API REST et webhooks temps réel. »"), coef: 0.6, verdict: "flou" },
+  superlatif: { texte: (EN ? "“Novaborne One, simply the best sales management solution.”" : "« Novaborne One, tout simplement la meilleure solution de gestion commerciale. »"), coef: 0.8, verdict: "flou" }
 };
 const COUT_STAND = 3000;
 const IMPRESSIONS_SALON = 8000;
@@ -4079,7 +4120,7 @@ const INTRO_VISITEUR = {
   etudiant: (EN ? "“I'm a business student, preparing a report on sales management software. I'm collecting documentation.”" : "« Je suis étudiant en BTS, je prépare un dossier sur les logiciels de gestion commerciale. Je collecte de la documentation. »"),
   tpe: (EN ? "“I'm a tradesman, I work alone. I'm looking for a small tool to do my quotes from time to time.”" : "« Je suis artisan, je travaille seul. Je cherche un petit outil pour faire mes devis de temps en temps. »"),
   fournisseur: (EN ? "“Actually, I make custom promotional items. Would you need goodies for your next trade shows?”" : "« En fait, je fabrique des objets publicitaires personnalisés. Vous auriez besoin de goodies pour vos prochains salons ? »"),
-  candidat: (EN ? "“I'm a saleswoman looking for a job. Is Veltis hiring at the moment?”" : "« Je suis commerciale, en recherche d'emploi. Est-ce que Veltis recrute en ce moment ? »"),
+  candidat: (EN ? "“I'm a saleswoman looking for a job. Is Novaborne hiring at the moment?”" : "« Je suis commerciale, en recherche d'emploi. Est-ce que Novaborne recrute en ce moment ? »"),
   concurrent: (EN ? "“I'm doing a market study. Could you give me your detailed price list and discount levels?”" : "« Je réalise une étude de marché. Vous pourriez me donner votre grille tarifaire détaillée et vos niveaux de remise ? »")
 };
 /* ok : bonne réponse · niveau "manque" : réponse discutable · sinon : erreur */
@@ -4141,7 +4182,7 @@ function placerStand(x, z, nom, couleur, sousTitre) {
 }
 
 function construireSalon() {
-  placerStand(8.15, -4.0, "VELTIS", 0x1e3a8a, (EN ? "Veltis One · sales management" : "Veltis One · gestion commerciale"));
+  placerStand(8.15, -4.0, "NOVABORNE", 0x1e3a8a, (EN ? "Novaborne One · sales management" : "Novaborne One · gestion commerciale"));
   placerStand(4.8, -4.0, "KORDIS CRM", 0x7c2d12, (EN ? "The simple, affordable CRM" : "Le CRM simple et abordable"));
   placerStand(11.5, -4.0, (EN ? "ATLAS BUSINESS BANK" : "ATLAS BANQUE PRO"), 0x134e4a, (EN ? "Financing SME growth" : "Financer la croissance des PME"));
   // Arche d'entrée
@@ -4149,7 +4190,7 @@ function construireSalon() {
     groupeNiveau.add(pos(boite(0.24, 2.8, 0.24, 0x1c1c1c), x, 1.4, 4.3));
     obstacleCercle(x, 4.3, 0.25, obstaclesNiveau);
   });
-  const banniere = panneauTexte(3.8, 0.7, { largeur: 760, hauteur: 140, fond: "#1e293b", lignes: [{ texte: (EN ? "SME SOLUTIONS BREAKFAST" : "MATINALE SOLUTIONS PME"), taille: 50, gras: 800, couleur: "#ffffff" }, { texte: (EN ? "Veltis Forum · Level 1" : "Forum Veltis · R+1"), taille: 24, gras: 500, couleur: "#cbd5e1" }] });
+  const banniere = panneauTexte(3.8, 0.7, { largeur: 760, hauteur: 140, fond: "#1e293b", lignes: [{ texte: (EN ? "SME SOLUTIONS BREAKFAST" : "MATINALE SOLUTIONS PME"), taille: 50, gras: 800, couleur: "#ffffff" }, { texte: (EN ? "Novaborne Forum · Level 1" : "Forum Novaborne · R+1"), taille: 24, gras: 500, couleur: "#cbd5e1" }] });
   banniere.position.set(8.15, 2.45, 4.32);
   groupeNiveau.add(banniere);
   groupeNiveau.add(pos(boite(3.9, 0.1, 0.3, 0x1c1c1c), 8.15, 2.85, 4.3));
@@ -4171,7 +4212,7 @@ const M1 = {
   reflexeRequin: (EN ? "Approaching everyone with a “trade-show special offer” and trying to sell at first contact: nobody becomes a prospect. To convert, read the badge, listen, and only invest time in contacts with a real need." : "Aborder tout le monde avec une « offre spéciale salon » et vouloir vendre dès le premier contact : personne ne devient prospect. Pour convertir, lisez le badge, écoutez et n'investissez votre temps que sur les contacts qui ont un vrai besoin."),
   mode: { terrain: (EN ? "Trade show" : "Salon"), sedentaire: (EN ? "Trade show" : "Salon") },
   titre: (EN ? "Turn strangers into qualified prospects" : "Transformer des inconnus en prospects qualifiés"),
-  contexte: (EN ? "Veltis occupies a three-level building on the Esplanade de La Défense (ground floor, levels 1 and 2). Léa, in marketing, has run this month's campaign; Sandrine Morel, your Sales Director, puts you in charge of the Veltis stand at the “SME Solutions” breakfast event on Thursday, at the Veltis Forum: SME managers come up to the floor to discover the solutions on show. First stage of the funnel: fill the top of the funnel with the right prospects." : "Veltis occupe un immeuble de trois niveaux sur l'esplanade de La Défense (RDC, R+1, R+2). Léa, au marketing, a mené la campagne du mois ; Sandrine Morel, votre directrice commerciale, vous confie la tenue du stand Veltis à la matinale « Solutions PME », jeudi, au Forum Veltis : des dirigeants de PME montent à l'étage pour découvrir les solutions exposées. Premier étage du tunnel : remplir le haut de l'entonnoir avec les bons prospects."),
+  contexte: (EN ? "Novaborne occupies a three-level building on the Esplanade de La Défense (ground floor, levels 1 and 2). Léa, in marketing, has run this month's campaign; Sandrine Morel, your Sales Director, puts you in charge of the Novaborne stand at the “SME Solutions” breakfast event on Thursday, at the Novaborne Forum: SME managers come up to the floor to discover the solutions on show. First stage of the funnel: fill the top of the funnel with the right prospects." : "Novaborne occupe un immeuble de trois niveaux sur l'esplanade de La Défense (RDC, R+1, R+2). Léa, au marketing, a mené la campagne du mois ; Sandrine Morel, votre directrice commerciale, vous confie la tenue du stand Novaborne à la matinale « Solutions PME », jeudi, au Forum Novaborne : des dirigeants de PME montent à l'étage pour découvrir les solutions exposées. Premier étage du tunnel : remplir le haut de l'entonnoir avec les bons prospects."),
   objectifBusiness: (EN ? "Bring target prospects into the funnel, identified and committed to a next step. Key activities: badge reading, opening line, argument suited to the role, booking meetings. KPIs: qualified prospects, conversation → prospect conversion rate, share of conversations on target." : "Faire entrer dans le tunnel des prospects de la cible, identifiés et engagés sur une prochaine étape. Activités clés : lecture du badge, accroche, argument adapté à la fonction, prise de rendez-vous. Indicateurs : prospects qualifiés, taux de transformation échange → prospect, part des échanges dans la cible."),
   params: {
     standard: { objectifContacts: 5, nbVisiteurs: 14 },
@@ -4179,7 +4220,7 @@ const M1 = {
   },
   periode: () => ({ debut: 3 * JOURNEE, fin: 3 * JOURNEE + 480, rythme: 2.2, affichage: "jour" }),
   depart: () => ({ x: 8.15, z: 1.9, angle: Math.PI }),
-  mission: p => (EN ? `Run the Veltis trade-show stand and win at least ${p.objectifContacts} qualified prospects (meeting booked).` : `Tenez le stand Veltis du salon et obtenez au moins ${p.objectifContacts} prospects qualifiés (rendez-vous fixé).`),
+  mission: p => (EN ? `Run the Novaborne trade-show stand and win at least ${p.objectifContacts} qualified prospects (meeting booked).` : `Tenez le stand Novaborne du salon et obtenez au moins ${p.objectifContacts} prospects qualifiés (rendez-vous fixé).`),
   consignes: p => [
     (EN ? "The show is open: marketing's campaign brings visitors to the stand all day long." : "Le salon est ouvert : la campagne du marketing amène des visiteurs au stand toute la journée."),
     (EN ? "Trade show (9 am to 5 pm): visitors come and go throughout the day. Read their badge as you approach, then talk to them (E key)." : "Salon (de 9 h à 17 h) : les visiteurs arrivent et repartent au fil de la journée. Lisez leur badge en vous approchant, puis abordez-les (touche E)."),
@@ -4218,7 +4259,7 @@ const M1 = {
     });
   },
   auDemarrage(n) {
-    ouvrirPanneau((EN ? "SME Solutions breakfast · Veltis Forum" : "Matinale Solutions PME · Forum Veltis"), (EN ? "Veltis stand · Thursday 9 am to 5 pm" : "Stand Veltis · jeudi de 9 h à 17 h"));
+    ouvrirPanneau((EN ? "SME Solutions breakfast · Novaborne Forum" : "Matinale Solutions PME · Forum Novaborne"), (EN ? "Novaborne stand · Thursday 9 am to 5 pm" : "Stand Novaborne · jeudi de 9 h à 17 h"));
     message((EN ? "The show opens its doors. The first visitors are arriving." : "Le salon ouvre ses portes. Les premiers visiteurs arrivent."), "info");
   },
 
@@ -4271,7 +4312,7 @@ const M1 = {
   },
   panneau(n) {
     const p = n.p;
-    let h = (EN ? `<div class="pm-section">SME Solutions breakfast · Veltis Forum · Thursday</div>` : `<div class="pm-section">Matinale Solutions PME · Forum Veltis · jeudi</div>`);
+    let h = (EN ? `<div class="pm-section">SME Solutions breakfast · Novaborne Forum · Thursday</div>` : `<div class="pm-section">Matinale Solutions PME · Forum Novaborne · jeudi</div>`);
     h += (EN ? `<div class="pm-note">Get closer to read the badge. Target: <strong>companies with 20 to 250 employees</strong>, decision-makers (managing director, CFO, sales director, CIO) and influencers (sales admin, office manager).</div>` : `<div class="pm-note">Approchez-vous pour lire le badge. Cible : <strong>entreprises de 20 à 250 salariés</strong>, décideurs (dirigeant, DAF, direction commerciale, DSI) et influenceurs (ADV, office manager).</div>`);
     h += (EN ? `<div class="fiche"><div class="fiche-entete"><span class="fiche-titre">Stand results</span></div>
       <div class="chips">${chip((EN ? `Qualified prospects ${n.contacts}/${p.objectifContacts}` : `Prospects qualifiés ${n.contacts}/${p.objectifContacts}`), n.contacts >= p.objectifContacts ? "ok" : "info")}${chip((EN ? `Lukewarm contacts ${n.tiedes}` : `Contacts tièdes ${n.tiedes}`), "neutre")}${chip((EN ? `Conversations ${n.rencontres}` : `Échanges ${n.rencontres}`), "neutre")}</div></div>` : `<div class="fiche"><div class="fiche-entete"><span class="fiche-titre">Résultats du stand</span></div>
@@ -4415,9 +4456,9 @@ function aborderVisiteur(n, p) {
     interlocuteur: inter, canal: (EN ? "Trade show" : "Salon"), confiance: v.type === "icp" ? confiance : null, focus: p.mesh,
     texte: (EN ? "This visitor stops in front of your stand. How do you approach them?" : "Ce visiteur s'arrête devant votre stand. Comment l'abordez-vous ?"),
     choix: melangerChoix([
-      { label: (EN ? "“Hello! Do you already know Veltis One?”" : "« Bonjour ! Vous connaissez déjà Veltis One ? »"), action: () => { manque((EN ? "Opening with a closed question: the conversation fizzles out." : "Accroche par une question fermée : l'échange tourne court."), "ecoute"); suite(false); } },
+      { label: (EN ? "“Hello! Do you already know Novaborne One?”" : "« Bonjour ! Vous connaissez déjà Novaborne One ? »"), action: () => { manque((EN ? "Opening with a closed question: the conversation fizzles out." : "Accroche par une question fermée : l'échange tourne court."), "ecoute"); suite(false); } },
       { label: (EN ? "“Hello! What brings you to the show today?”" : "« Bonjour ! Qu'est-ce qui vous amène sur le salon aujourd'hui ? »"), action: () => { reussite((EN ? "Open opening question." : "Accroche ouverte."), "ecoute", { silencieux: true, muet: true }); suite(true); } },
-      { label: (EN ? "“Hello, let me introduce Veltis One, the sales management software for SMEs!”" : "« Bonjour, je vous présente Veltis One, le logiciel de gestion commerciale des PME ! »"), action: () => { manque((EN ? "Product pitch without discovery." : "Accroche produit sans découverte."), "ecoute"); suite(false); } },
+      { label: (EN ? "“Hello, let me introduce Novaborne One, the sales management software for SMEs!”" : "« Bonjour, je vous présente Novaborne One, le logiciel de gestion commerciale des PME ! »"), action: () => { manque((EN ? "Product pitch without discovery." : "Accroche produit sans découverte."), "ecoute"); suite(false); } },
       { label: (EN ? "“I'll leave you our brochure, enjoy your visit!”" : "« Je vous laisse notre plaquette, bonne visite ! »"), action: () => {
         if (v.type === "icp") {
           manque((EN ? `Brochure handed to ${v.nom} without a conversation, despite being on target: missed opportunity.` : `Plaquette remise sans échange à ${v.nom}, pourtant dans la cible : opportunité manquée.`), "ciblage");
@@ -4482,7 +4523,7 @@ const LEADS_ENTRANTS = [
   { stade: "hors", motif: (EN ? "student" : "étudiant"), nom: "Théo Martin", fonction: (EN ? "Student" : "Étudiant"), entreprise: (EN ? "University business school" : "IUT Techniques de commercialisation"), effectif: null, secteur: (EN ? "Education" : "Enseignement"), source: (EN ? "White paper" : "Livre blanc"), signaux: ["Blog ×1"], message: (EN ? "It's for my final-year dissertation." : "C'est pour mon mémoire de fin d'études.") },
   { stade: "hors", motif: "concurrent", nom: "Laura Vincent", fonction: (EN ? "Market watch analyst" : "Chargée de veille"), entreprise: "Kordis Solutions", effectif: 60, secteur: (EN ? "Software publisher" : "Éditeur de logiciels"), source: (EN ? "“Request a demo” form" : "Formulaire « Demander une démonstration »"), signaux: [(EN ? "Pricing page ×5" : "Page Tarifs ×5"), (EN ? "API documentation ×3" : "Documentation API ×3")], message: (EN ? "Please send me your full price list." : "Merci de m'envoyer votre grille tarifaire complète.") },
   { stade: "hors", motif: (EN ? "freelancer" : "indépendant"), nom: "Yann Le Goff", fonction: "Auto-entrepreneur", entreprise: "Le Goff Dépannage", effectif: 1, secteur: (EN ? "Repair services" : "Dépannage"), source: (EN ? "Quote request" : "Demande de devis"), signaux: [(EN ? "Pricing page ×1" : "Page Tarifs ×1")], message: (EN ? "I'm looking for free software to do three quotes a month." : "Je cherche un logiciel gratuit pour faire trois devis par mois.") },
-  { stade: "hors", motif: "candidat", nom: "Sébastien Hamon", fonction: "Commercial (candidat)", entreprise: (EN ? "Private individual" : "Particulier"), effectif: null, secteur: "—", source: (EN ? "Contact form" : "Formulaire de contact"), signaux: [(EN ? "Careers page ×2" : "Page Carrières ×2")], message: (EN ? "I'd like to apply to Veltis." : "Je souhaite postuler chez Veltis.") }
+  { stade: "hors", motif: "candidat", nom: "Sébastien Hamon", fonction: "Commercial (candidat)", entreprise: (EN ? "Private individual" : "Particulier"), effectif: null, secteur: "—", source: (EN ? "Contact form" : "Formulaire de contact"), signaux: [(EN ? "Careers page ×2" : "Page Carrières ×2")], message: (EN ? "I'd like to apply to Novaborne." : "Je souhaite postuler chez Novaborne.") }
 ];
 
 const M2 = {
@@ -4494,7 +4535,7 @@ const M2 = {
   reflexeRequin: (EN ? "Calling everyone to “push” a proposal, even those barely discovering the topic: they unsubscribe and never become leads. To convert, nurture each prospect with content matched to their maturity and call back those who are ready without delay." : "Appeler tout le monde pour « placer » une proposition, même ceux qui découvrent à peine le sujet : ils se désabonnent et ne deviennent jamais des leads. Pour convertir, nourrissez chaque prospect avec le contenu adapté à sa maturité et rappelez sans délai ceux qui sont prêts."),
   mode: { terrain: (EN ? "Inbound leads" : "Leads entrants"), sedentaire: (EN ? "Inbound leads" : "Leads entrants") },
   titre: (EN ? "Turn prospects into leads" : "Transformer les prospects en leads"),
-  contexte: (EN ? "This month's campaign brought 2,400 visitors to the Veltis website. Léa Chevalier, Marketing Manager, asks you to set up the conversion system and then handle inbound leads, from Monday to Thursday." : "La campagne du mois a amené 2 400 visiteurs sur le site Veltis. Léa Chevalier, responsable marketing, vous demande de paramétrer le dispositif de conversion puis de prendre en charge les leads entrants, du lundi au jeudi."),
+  contexte: (EN ? "This month's campaign brought 2,400 visitors to the Novaborne website. Léa Chevalier, Marketing Manager, asks you to set up the conversion system and then handle inbound leads, from Monday to Thursday." : "La campagne du mois a amené 2 400 visiteurs sur le site Novaborne. Léa Chevalier, responsable marketing, vous demande de paramétrer le dispositif de conversion puis de prendre en charge les leads entrants, du lundi au jeudi."),
   objectifBusiness: (EN ? "Second stage of the funnel: turn prospects into leads, i.e. identified and engaged contacts, without burning those who aren't ready yet. Key activities: content, white papers, webinars, forms. KPIs: number of leads, cost per lead (CPL), visitor → lead conversion rate." : "Deuxième étage du tunnel : transformer les prospects en leads, c'est-à-dire en contacts identifiés et engagés, sans brûler ceux qui ne sont pas encore prêts. Activités clés : contenus, livres blancs, webinaires, formulaires. Indicateurs : nombre de leads, coût par lead (CPL), taux de conversion visiteur → lead."),
   params: {
     standard: { objectif: 8, sla: 120, volume: { decouverte: 4, preuves: 3, voir: 2, demo: 3, hors: 2 } },
@@ -4795,7 +4836,7 @@ function appelLeadChaud(n, l, delai) {
     signal: (EN ? `<strong>Tone of voice:</strong> ${prenom} answers quickly, sounding busy but interested.` : `<strong>Ton de voix :</strong> ${prenom} répond rapidement, d'un ton pressé mais intéressé.`),
     texte: (EN ? `${prenom} picks up: “Yes, hello?”\n\nHow do you introduce the purpose of your call?` : `${prenom} décroche : « Oui, bonjour ? »\n\nComment présentez-vous l'objet de votre appel ?`),
     choix: melangerChoix([
-      { label: (EN ? "“You requested a demo of Veltis One: I'm calling to understand your context and suggest a suitable meeting.”" : "« Vous avez demandé une démonstration de Veltis One : je vous appelle pour comprendre votre contexte et vous proposer un rendez-vous adapté. »"), action: () => {
+      { label: (EN ? "“You requested a demo of Novaborne One: I'm calling to understand your context and suggest a suitable meeting.”" : "« Vous avez demandé une démonstration de Novaborne One : je vous appelle pour comprendre votre contexte et vous proposer un rendez-vous adapté. »"), action: () => {
         confiance += 15;
         reussite((EN ? "Opening focused on the prospect's request." : "Accroche centrée sur la demande du prospect."), "ecoute", { silencieux: true, muet: true });
         rendezVous((EN ? "“Yes, thanks for calling back so quickly. Let me explain.”" : "« Oui, merci de me rappeler si vite. Je vous explique. »"));
@@ -5055,7 +5096,7 @@ function appelerLead(n, a) {
       interlocuteur: { nom: (EN ? "Reception" : "Accueil"), fonction: "Standard", entreprise: c.entreprise, couleur: "#64748b" }, canal: (EN ? "Phone" : "Téléphone"),
       texte: (EN ? `“${c.entreprise}, good morning. What is it regarding?”` : `« ${c.entreprise}, bonjour. C'est à quel sujet ? »`),
       choix: melangerChoix([
-        { label: (EN ? `“Hello, this is ${nomJoueur} from Veltis. I'm calling for ${c.contact.split(" ")[1]} about the sales tool project mentioned in their request. When is the best time to reach them?”` : `« Bonjour, ${nomJoueur}, de Veltis. J'appelle ${titre} ${c.contact.split(" ")[1]} au sujet du projet d'outil commercial évoqué lors de sa demande. À quel moment est-${pronom(c, false)} le plus joignable ? »`), action: () => {
+        { label: (EN ? `“Hello, this is ${nomJoueur} from Novaborne. I'm calling for ${c.contact.split(" ")[1]} about the sales tool project mentioned in their request. When is the best time to reach them?”` : `« Bonjour, ${nomJoueur}, de Novaborne. J'appelle ${titre} ${c.contact.split(" ")[1]} au sujet du projet d'outil commercial évoqué lors de sa demande. À quel moment est-${pronom(c, false)} le plus joignable ? »`), action: () => {
           a.barragePasse = true;
           reussite((EN ? `${c.entreprise}: switchboard handled transparently.` : `${c.entreprise} : standard franchi avec transparence.`), "conformite", { silencieux: true, muet: true });
           lancer(55);
@@ -5747,7 +5788,7 @@ const OBJECTIONS = {
     ]
   }),
   salesbase: () => ({
-    texte: (EN ? "“Salesbase seems more comprehensive. What guarantees that Veltis One will be enough?”" : "« Salesbase semble plus complet. Qu'est-ce qui nous garantit que Veltis One suffira ? »"),
+    texte: (EN ? "“Salesbase seems more comprehensive. What guarantees that Novaborne One will be enough?”" : "« Salesbase semble plus complet. Qu'est-ce qui nous garantit que Novaborne One suffira ? »"),
     choix: [
       { label: (EN ? "Ask: “Which Salesbase features would you actually use?”, then show your needs are covered in 3 weeks instead of 4 to 6 months." : "Questionner : « Quelles fonctions de Salesbase utiliseriez-vous réellement ? », puis montrer que vos besoins sont couverts en 3 semaines au lieu de 4 à 6 mois."), effet: 12, tag: "objections", type: "ok", journal: (EN ? "“More comprehensive” objection handled with questions and the roll-out time." : "Objection « plus complet » traitée par le questionnement et le délai de déploiement.") },
       { label: (EN ? "Offer a conversation with a customer of comparable size who left Salesbase." : "Proposer un échange avec un client de taille comparable qui a quitté Salesbase."), effet: 10, tag: "argumentation", type: "ok", journal: (EN ? "Objection handled with a customer reference." : "Objection traitée par une référence client.") },
@@ -5809,7 +5850,7 @@ function soutenance(n, o) {
     texte: (EN ? `You present your proposal to ${c.contact}: ${OFFRES[pr.offre].nom} plan, ${pr.utilisateurs} licences, ${euros(o.calc.arr)} per year.\n\nHow do you start?` : `Vous présentez votre proposition à ${c.contact} : offre ${OFFRES[pr.offre].nom}, ${pr.utilisateurs} licences, ${euros(o.calc.arr)} par an.\n\nPar quoi commencez-vous ?`),
     choix: melangerChoix([
       { label: (EN ? `Recall the stakes they raised (${c.pains.map(p => PAINS[p].court.toLowerCase()).join(", ")}), then present the chosen solution and the investment.` : `Rappeler les enjeux exprimés (${c.pains.map(p => PAINS[p].court.toLowerCase()).join(", ")}), puis présenter la solution retenue et l'investissement.`), action: () => { ajuster(12); reussite((EN ? "Presentation opened on the customer's stakes." : "Soutenance ouverte sur les enjeux du client."), "ecoute", { silencieux: true, muet: true }); suivant(i + 1); } },
-      { label: (EN ? "Present Veltis first: history, key figures and references, then the proposal." : "Présenter d'abord Veltis : histoire, chiffres clés et références, puis la proposition."), action: () => { ajuster(-6); manque((EN ? "Presentation centred on Veltis rather than on the customer." : "Soutenance centrée sur Veltis plutôt que sur le client."), "ecoute"); suivant(i + 1); } },
+      { label: (EN ? "Present Novaborne first: history, key figures and references, then the proposal." : "Présenter d'abord Novaborne : histoire, chiffres clés et références, puis la proposition."), action: () => { ajuster(-6); manque((EN ? "Presentation centred on Novaborne rather than on the customer." : "Soutenance centrée sur Novaborne plutôt que sur le client."), "ecoute"); suivant(i + 1); } },
       { label: (EN ? "Announce the price and the discount you're ready to give right away." : "Annoncer d'emblée le prix et la remise que vous êtes prêt à faire."), action: () => { ajuster(-10); manque((EN ? "Presentation opened on price and discount." : "Soutenance ouverte sur le prix et la remise."), "negociation"); suivant(i + 1); } },
       { label: (EN ? "Run through the full platform presentation, module by module." : "Dérouler la présentation complète de la plateforme, module par module."), action: () => { ajuster(-8); manque((EN ? "Catalogue presentation unrelated to the customer's stakes." : "Présentation catalogue sans lien avec les enjeux du client."), "ecoute"); suivant(i + 1); } }
     ])
@@ -5954,7 +5995,7 @@ const M5 = {
   kpiTableau: (EN ? "Retention, churn, CLV, NPS" : "Rétention, churn, CLV, NPS"),
   mode: { terrain: (EN ? "Portfolio · meetings in client rooms" : "Portefeuille · rendez-vous en salon client"), sedentaire: (EN ? "Portfolio · remote follow-up" : "Portefeuille · suivi à distance") },
   titre: (EN ? "Keep, grow, earn referrals" : "Garder, développer, faire recommander"),
-  contexte: (EN ? "You're taking over a portfolio of Veltis One customers for the quarter. Several contracts are coming up for renewal. Inès Laurent, Customer Success Manager, supports you on technical matters." : "Vous reprenez un portefeuille de clients Veltis One pour le trimestre. Plusieurs contrats arrivent à renouvellement. Inès Laurent, Customer Success Manager, vous épaule sur les sujets techniques."),
+  contexte: (EN ? "You're taking over a portfolio of Novaborne One customers for the quarter. Several contracts are coming up for renewal. Inès Laurent, Customer Success Manager, supports you on technical matters." : "Vous reprenez un portefeuille de clients Novaborne One pour le trimestre. Plusieurs contrats arrivent à renouvellement. Inès Laurent, Customer Success Manager, vous épaule sur les sujets techniques."),
   objectifBusiness: (EN ? "Keep customers, grow revenue with them and turn them into advocates. Key activities: customer onboarding, follow-up, surveys, upselling. KPIs: retention, churn, customer lifetime value (CLV), NPS." : "Conserver les clients, développer le chiffre d'affaires avec eux et en faire des prescripteurs. Activités clés : accueil client, suivi, enquêtes, ventes additionnelles. Indicateurs : rétention, churn, valeur vie client (CLV), NPS."),
   affichageCarte: true,
   params: {
@@ -6218,7 +6259,7 @@ function descriptionEvenement(ev) {
       return (EN ? `${euros(cl.arr)}/year contract, renewal due in week ${Math.floor(jour / 5) + 1} (${JOURS[jour % 5]}) · current health ${Math.round(cl.sante)}/100.` : `Contrat de ${euros(cl.arr)}/an, renouvellement prévu en semaine ${Math.floor(jour / 5) + 1} (${JOURS[jour % 5]}) · santé actuelle ${Math.round(cl.sante)}/100.`);
     }
     case "upsell": return (EN ? `${cl.c.entreprise} is hiring and opening a new sales team: about ${ev.extension} additional users.` : `${cl.c.entreprise} recrute et ouvre une nouvelle équipe commerciale : environ ${ev.extension} utilisateurs supplémentaires.`);
-    case "sponsor": return (EN ? `${cl.contact} is leaving the company. ${ev.successeur} is taking over the account and doesn't know Veltis One.` : `${cl.contact} quitte l'entreprise. ${ev.successeur} reprend le dossier et ne connaît pas Veltis One.`);
+    case "sponsor": return (EN ? `${cl.contact} is leaving the company. ${ev.successeur} is taking over the account and doesn't know Novaborne One.` : `${cl.contact} quitte l'entreprise. ${ev.successeur} reprend le dossier et ne connaît pas Novaborne One.`);
     case "enquete": return (EN ? "Time to measure your customers' satisfaction (NPS)." : "C'est le moment de mesurer la satisfaction de vos clients (NPS).");
     case "recommandation": return (EN ? `${cl.contact} has just congratulated you on the roll-out: health ${Math.round(cl.sante)}/100.` : `${cl.contact} vient de vous féliciter pour le déploiement : santé ${Math.round(cl.sante)}/100.`);
     default: return "";
@@ -6432,7 +6473,7 @@ const IMPREVUS = {
       ]
     },
     {
-      interlocuteur: { nom: "Léa Chevalier", fonction: (EN ? "Marketing Manager" : "Responsable marketing"), entreprise: "Veltis", couleur: "#475569" }, canal: "Message",
+      interlocuteur: { nom: "Léa Chevalier", fonction: (EN ? "Marketing Manager" : "Responsable marketing"), entreprise: "Novaborne", couleur: "#475569" }, canal: "Message",
       texte: (EN ? "Léa writes to you: “The team's LinkedIn post is getting 40% more clicks than expected, but 85% of visitors leave the site without viewing anything. What do you think?”" : "Léa vous écrit : « Le post LinkedIn de l'équipe fait 40 % de clics en plus que prévu, mais 85 % des visiteurs quittent le site sans rien consulter. Qu'en penses-tu ? »"),
       choix: [
         { label: (EN ? "Check that the landing page delivers on the post's promise and adjust it." : "Vérifier que la page d'arrivée tient la promesse du post et l'ajuster."), type: "ok", tag: "ciblage", journal: (EN ? "Consistency between the post and the landing page checked." : "Cohérence entre le post et la page d'arrivée vérifiée.") },
@@ -6450,12 +6491,12 @@ const IMPREVUS = {
         { label: (EN ? "Ask what they want to check during the trial, so you can offer the most useful demo." : "Lui demander ce qu'il veut vérifier pendant l'essai, pour lui proposer la démonstration la plus utile."), type: "ok", tag: "questionnement", journal: (EN ? "Trial objective clarified through questions." : "Objectif de l'essai clarifié par le questionnement.") },
         { label: (EN ? "Offer a structured 14-day trial, with objectives set together and a mid-point review." : "Proposer un essai encadré de 14 jours, avec des objectifs fixés ensemble et un point à mi-parcours."), type: "ok", tag: "negociation", journal: (EN ? "Structured, time-limited, managed trial." : "Essai encadré, limité dans le temps et piloté.") },
         { label: (EN ? "Accept the three months so as not to lose the lead." : "Accepter les trois mois pour ne pas perdre le lead."), type: "manque", tag: "negociation", journal: (EN ? "Three-month trial with no commitment: longer sales cycle." : "Essai de trois mois sans engagement : cycle de vente allongé.") },
-        { label: (EN ? "Refuse: Veltis doesn't offer trials." : "Refuser : Veltis ne propose pas d'essai."), type: "manque", tag: "relation", journal: (EN ? "Request refused without looking for the need behind it." : "Demande refusée sans chercher le besoin derrière.") },
+        { label: (EN ? "Refuse: Novaborne doesn't offer trials." : "Refuser : Novaborne ne propose pas d'essai."), type: "manque", tag: "relation", journal: (EN ? "Request refused without looking for the need behind it." : "Demande refusée sans chercher le besoin derrière.") },
         { label: (EN ? "Open a full three-month account for them right away, you'll sort it out with your director later." : "Lui ouvrir tout de suite un compte complet de trois mois, vous régulariserez avec votre directrice ensuite."), type: "ko", tag: "conformite", journal: (EN ? "Commitment made without management approval." : "Engagement pris sans validation hiérarchique.") }
       ]
     },
     {
-      interlocuteur: { nom: "Léa Chevalier", fonction: (EN ? "Marketing Manager" : "Responsable marketing"), entreprise: "Veltis", couleur: "#475569" }, canal: (EN ? "Sales floor" : "Plateau"),
+      interlocuteur: { nom: "Léa Chevalier", fonction: (EN ? "Marketing Manager" : "Responsable marketing"), entreprise: "Novaborne", couleur: "#475569" }, canal: (EN ? "Sales floor" : "Plateau"),
       texte: (EN ? "Léa: “The field sales reps can only call back a few leads this week. Which ones do you pass to them first?”" : "Léa : « Les commerciaux terrain ne peuvent rappeler que quelques leads cette semaine. Lesquels leur transmets-tu en priorité ? »"),
       choix: [
         { label: (EN ? "Demo requests and visitors who regularly check the Pricing page." : "Les demandes de démonstration et les visiteurs qui consultent régulièrement la page Tarifs."), type: "ok", tag: "ciblage", journal: (EN ? "Priority given to leads close to a decision." : "Priorité donnée aux leads proches de la décision.") },
@@ -6477,7 +6518,7 @@ const IMPREVUS = {
       ]
     },
     {
-      interlocuteur: { nom: "Yanis Haddad", fonction: (EN ? "Pre-sales Engineer" : "Ingénieur avant-vente"), entreprise: "Veltis", couleur: "#334155" }, canal: (EN ? "Sales floor" : "Plateau"),
+      interlocuteur: { nom: "Yanis Haddad", fonction: (EN ? "Pre-sales Engineer" : "Ingénieur avant-vente"), entreprise: "Novaborne", couleur: "#334155" }, canal: (EN ? "Sales floor" : "Plateau"),
       texte: (EN ? "Yanis: “For your demo tomorrow, the client wants to see seven modules in 45 minutes. How do we do it?”" : "Yanis : « Pour ta démonstration de demain, le client veut voir sept modules en 45 minutes. On fait comment ? »"),
       choix: [
         { label: (EN ? "Call the client back to prioritise with them the two or three topics that matter most." : "Rappeler le client pour prioriser avec lui les deux ou trois sujets qui comptent le plus."), type: "ok", tag: "ecoute", journal: (EN ? "Demo refocused with the client on their priorities." : "Démonstration recentrée avec le client sur ses priorités.") },
@@ -6511,7 +6552,7 @@ const IMPREVUS = {
   ],
   fidelisation: [
     {
-      interlocuteur: { nom: (EN ? "Online reputation alert" : "Alerte e-réputation"), fonction: (EN ? "Monitoring" : "Veille"), entreprise: "Veltis", couleur: "#ea580c" }, canal: "Notification",
+      interlocuteur: { nom: (EN ? "Online reputation alert" : "Alerte e-réputation"), fonction: (EN ? "Monitoring" : "Veille"), entreprise: "Novaborne", couleur: "#ea580c" }, canal: "Notification",
       texte: (EN ? "One of your customers posts a negative review on a professional review site: “Slow support, we regret our choice.”" : "Un de vos clients publie un avis négatif sur un site d'avis professionnels : « Support lent, on regrette notre choix. »"),
       choix: [
         { label: (EN ? "Contact them quickly, understand and fix the problem, then reply publicly and factually." : "Le contacter rapidement, comprendre et régler le problème, puis répondre publiquement de façon factuelle."), type: "ok", tag: "relation", journal: (EN ? "Negative review handled: direct contact, resolution, public reply." : "Avis négatif traité : contact direct, résolution, réponse publique.") },
@@ -7954,7 +7995,7 @@ function ouvrirAide() {
   const touche = (k, t) => `<div class="aide-touche"><span class="aide-kbd">${k}</span><span>${t}</span></div>`;
   const corps = `
     <div class="aide-contexte">
-      <p>${T("Vous êtes commercial chez <strong>Veltis</strong>, éditeur du logiciel SaaS <strong>Veltis One</strong>, dans son <strong>immeuble de trois niveaux sur l'esplanade de La Défense</strong>. Tout se joue dans les bureaux : hall et showroom au RDC, plateau commercial au R+1, Academy et direction au R+2, reliés par les ascenseurs. Une quinzaine de collègues y travaillent, prennent un café, se réunissent, téléphonent : <strong>échangez avec eux</strong> (touche E) pour construire votre réseau interne.", "You are a sales rep at <strong>Veltis</strong>, publisher of the SaaS sales management software <strong>Veltis One</strong>, in its <strong>three-level building on the Esplanade de La Défense</strong>. Everything happens at the office: lobby and showroom on the ground floor, sales floor on level 1, Academy and leadership on level 2, linked by lifts. Around fifteen colleagues work, have coffee, meet and make calls there: <strong>talk to them</strong> (E key) to build your internal network.")}</p>
+      <p>${T("Vous êtes commercial chez <strong>Novaborne</strong>, éditeur du logiciel SaaS <strong>Novaborne One</strong>, dans son <strong>immeuble de trois niveaux sur l'esplanade de La Défense</strong>. Tout se joue dans les bureaux : hall et showroom au RDC, plateau commercial au R+1, Academy et direction au R+2, reliés par les ascenseurs. Une quinzaine de collègues y travaillent, prennent un café, se réunissent, téléphonent : <strong>échangez avec eux</strong> (touche E) pour construire votre réseau interne.", "You are a sales rep at <strong>Novaborne</strong>, publisher of the SaaS sales management software <strong>Novaborne One</strong>, in its <strong>three-level building on the Esplanade de La Défense</strong>. Everything happens at the office: lobby and showroom on the ground floor, sales floor on level 1, Academy and leadership on level 2, linked by lifts. Around fifteen colleagues work, have coffee, meet and make calls there: <strong>talk to them</strong> (E key) to build your internal network.")}</p>
       <p>${T("<strong>Votre fil rouge : le tunnel de conversion.</strong> Chaque mission fait avancer vos contacts d'une étape : <strong>Prospect → Lead → Opportunité → Client</strong>. Votre jauge progresse quand vos décisions font convertir et recule quand elles freinent la conversion. Le <strong>tableau de bord</strong> compare votre CA, votre prévisionnel, votre marge et votre rentabilité à ceux des autres commerciaux.", "<strong>Your common thread: the conversion funnel.</strong> Each mission moves your contacts one stage further: <strong>Prospect → Lead → Opportunity → Customer</strong>. Your funnel gauge moves forward when your decisions make contacts convert and back when they block conversion. The <strong>dashboard</strong> compares your revenue, forecast, margin and profitability with the other sales reps.")}</p>
     </div>
     <div class="aide-boucle">
@@ -9137,12 +9178,12 @@ async function etapeChargement(texte, part, action) {
 }
 
 /* =====================================================================
-   PARTIE J — L'IMMEUBLE VELTIS : TROIS NIVEAUX, ASCENSEURS, VIE DES ÉTAGES
+   PARTIE J — L'IMMEUBLE NOVABORNE : TROIS NIVEAUX, ASCENSEURS, VIE DES ÉTAGES
    ---------------------------------------------------------------------
    RDC : hall d'accueil, contrôle d'accès, Café du Parvis, showroom
-         Veltis One, auditorium, salon des visiteurs.
+         Novaborne One, auditorium, salon des visiteurs.
    R+1 : plateau commercial (open space, salons clients, Forum…).
-   R+2 : Veltis Academy, salle du Conseil, Service clients, Veltis Lab,
+   R+2 : Novaborne Academy, salle du Conseil, Service clients, Novaborne Lab,
          bibliothèque, lounge panoramique Le Belvédère.
    Un seul niveau est affiché à la fois : l'ascenseur fait passer de l'un
    à l'autre (portes palières, cabine, choix de l'étage, trajet).
@@ -9586,7 +9627,7 @@ function lieuxDuPlan(n) {
       { label: T("Votre poste (open space)", "Your desk (open space)"), x: POINT_POSTE.x, z: POINT_POSTE.z },
       { label: T("Cafétéria", "Cafeteria"), x: -4.4, z: 5.4 },
       { label: T("Espace détente", "Lounge area"), x: -12.6, z: 7.6 },
-      { label: T("Forum Veltis", "Veltis Forum"), x: 8.15, z: 5.0 },
+      { label: T("Forum Novaborne", "Novaborne Forum"), x: 8.15, z: 5.0 },
       { label: T("Accueil du plateau", "Floor reception"), x: 8.15, z: 9.2 },
       { label: "Customer Success", x: 16.4, z: 7.6 },
       { label: SALLE.agora.nom, x: SALLE.agora.entree.x, z: SALLE.agora.entree.z },
@@ -9617,7 +9658,7 @@ function ouvrirPlan() {
     ? `<ul class="carnet">${cartes.map(c => `<li><strong>${echapper(c.nom)}</strong> · ${echapper(c.fonction)}, ${echapper(c.entreprise)}<br><span class="cc-detail">${echapper(c.note)}</span></li>`).join("")}</ul>`
     : `<p class="cc-detail">${T("Aucune carte de visite pour l'instant : les visiteurs du Café du Parvis et du salon d'accueil (RDC) sont des rencontres possibles.", "No business cards yet: visitors at the Café du Parvis and in the visitors' lounge (ground floor) are people you can meet.")}</p>`;
   ouvrirFenetre({
-    titre: T("Plan de l'immeuble Veltis", "Veltis building map"),
+    titre: T("Plan de l'immeuble Novaborne", "Novaborne building map"),
     sousTitre: T("Esplanade de La Défense · 3 niveaux · ascenseurs au centre de chaque niveau", "Esplanade de La Défense · 3 levels · lifts in the middle of each level"),
     corps: `<div class="plan-immeuble">${blocs}</div>
       <div class="plan-legende"><span><i class="lg-joueur"></i>${T("Vous", "You")}</span><span><i class="lg-collegue"></i>${T("Collègues", "Colleagues")}</span><span><i class="lg-autre"></i>${T("Visiteurs et autres équipes", "Visitors and other teams")}</span><span><i class="lg-mission"></i>${T("Objectif", "Objective")}</span><span><i class="lg-dest"></i>${T("Destination", "Destination")}</span></div>
@@ -9649,7 +9690,7 @@ const ZONES_NIVEAU = {
     { nom: T("Hall des ascenseurs", "Lift lobby"), court: "", minX: 3.36, maxX: 5.3, minZ: 5.5, maxZ: 12.3, couleur: "#d6d3d1" },
     { nom: T("Hall d'accueil", "Main lobby"), court: T("HALL", "LOBBY"), minX: 6.3, maxX: 14.6, minZ: 3.1, maxZ: 12.3, couleur: "#e8e1d4", acces: { x: 10.4, z: 7.6 } },
     { nom: T("Salon des visiteurs", "Visitors' lounge"), court: T("SALON", "LOUNGE"), minX: 14.6, maxX: 19, minZ: 3.1, maxZ: 12.3, couleur: "#ddd3c2", acces: { x: 16.6, z: 9.4 } },
-    { nom: T("Showroom Veltis One", "Veltis One showroom"), court: "SHOWROOM", minX: 6.3, maxX: 19, minZ: -12.8, maxZ: 0.8, couleur: "#c7d2fe", acces: { x: 12.6, z: -1.6 } },
+    { nom: T("Showroom Novaborne One", "Novaborne One showroom"), court: "SHOWROOM", minX: 6.3, maxX: 19, minZ: -12.8, maxZ: 0.8, couleur: "#c7d2fe", acces: { x: 12.6, z: -1.6 } },
     { nom: "Café du Parvis", court: "CAFÉ", minX: -18.6, maxX: -6.6, minZ: 1.4, maxZ: 12.3, couleur: "#e6d6bd", acces: { x: -10.5, z: 5.6 } },
     { nom: T("Auditorium Grande Arche", "Grande Arche auditorium"), court: "AUDITORIUM", minX: -18.6, maxX: -6.6, minZ: -12.8, maxZ: -1.4, couleur: "#cbd5e1", acces: { x: -8.0, z: -4.0 } },
     { nom: "Atrium", court: "ATRIUM", minX: -6.6, maxX: 1.9, minZ: -12.8, maxZ: 12.3, couleur: "#ebe7df", acces: { x: -1.6, z: 2.4 } },
@@ -9659,9 +9700,9 @@ const ZONES_NIVEAU = {
   2: [
     { nom: T("Hall des ascenseurs", "Lift lobby"), court: "", minX: 3.36, maxX: 6.3, minZ: 5.5, maxZ: 12.3, couleur: "#d6d3d1" },
     { nom: "Le Belvédère", court: T("BELVÉDÈRE", "BELVÉDÈRE"), minX: 6.3, maxX: 19, minZ: 3.6, maxZ: 12.3, couleur: "#e6d6bd", acces: { x: 11.2, z: 8.0 } },
-    { nom: "Veltis Lab", court: "LAB", minX: 6.3, maxX: 19, minZ: -12.8, maxZ: -1.6, couleur: "#bae6fd", acces: { x: 12.6, z: -0.6 } },
+    { nom: "Novaborne Lab", court: "LAB", minX: 6.3, maxX: 19, minZ: -12.8, maxZ: -1.6, couleur: "#bae6fd", acces: { x: 12.6, z: -0.6 } },
     { nom: T("Salle du Conseil", "Board Room"), court: T("CONSEIL", "BOARD"), minX: -4.4, maxX: 4.6, minZ: -12.8, maxZ: -6.6, couleur: "#475569", fonce: true, acces: { x: 0.1, z: -5.6 } },
-    { nom: "Veltis Academy", court: "ACADEMY", minX: -18.6, maxX: -6.6, minZ: -12.8, maxZ: -2.6, couleur: "#c7d2fe", acces: { x: -12.6, z: -1.7 } },
+    { nom: "Novaborne Academy", court: "ACADEMY", minX: -18.6, maxX: -6.6, minZ: -12.8, maxZ: -2.6, couleur: "#c7d2fe", acces: { x: -12.6, z: -1.7 } },
     { nom: T("Service clients", "Customer Care"), court: T("SERVICE CLIENTS", "CUSTOMER CARE"), minX: -18.6, maxX: -6.6, minZ: -1.4, maxZ: 6.4, couleur: "#d5d9de", acces: { x: -8.2, z: 2.2 } },
     { nom: T("Bibliothèque", "Library"), court: T("BIBLIO.", "LIBRARY"), minX: -18.6, maxX: -6.6, minZ: 7.6, maxZ: 12.3, couleur: "#e2d2b8", acces: { x: -10.0, z: 9.2 } },
     { nom: T("Pôle grands comptes", "Key accounts area"), court: T("GRANDS COMPTES", "KEY ACC."), minX: -1.2, maxX: 1.9, minZ: 2.0, maxZ: 7.4, couleur: "#dbe4f0", acces: { x: -1.6, z: 4.4 } },
@@ -9861,7 +9902,7 @@ function construireRDC(g) {
   comptoir(g, 10.4, 6.1, 3.4, false, { corps: 0xe7e2da, plateau: 0x57534e });
   g.add(pos(boite(0.6, 0.36, 0.04, 0x111827), 9.6, 1.3, 5.95));
   g.add(pos(boite(0.6, 0.36, 0.04, 0x111827), 11.2, 1.3, 5.95));
-  enseigne(g, 10.4, 0.6, 6.42, 0, 1.8, 0.3, [{ texte: "VELTIS · ACCUEIL", taille: 30, gras: 800, couleur: "#ffffff" }]);
+  enseigne(g, 10.4, 0.6, 6.42, 0, 1.8, 0.3, [{ texte: "NOVABORNE · ACCUEIL", taille: 30, gras: 800, couleur: "#ffffff" }]);
   g.add(pos(boite(7.0, HAUTEUR_PLAFOND, 0.22, 0x4a4540), 10.4, HAUTEUR_PLAFOND / 2, 3.0));
   obstacleBoite(10.4, 3.0, 3.5, 0.13);
   panneauMarque(g, 9.0, 1.95, 3.12, 0, 2.6, 1.0);
@@ -9882,7 +9923,7 @@ function construireRDC(g) {
   planteEn(g, 15.0, 11.8);
   enseigne(g, 18.95, 1.7, 9.5, -O / 2, 1.7, 0.95, [{ texte: T("BIENVENUE", "WELCOME"), taille: 44, gras: 800, couleur: "#ffffff" }, { texte: T("Merci de vous présenter à l'accueil", "Please check in at reception"), taille: 20, gras: 500, couleur: "#cbd5e1" }]);
 
-  // Showroom Veltis One : bornes de démonstration, table de démo, mur LED
+  // Showroom Novaborne One : bornes de démonstration, table de démo, mur LED
   murVitre(g, 6.3, -12.8, 6.3, 0.8);
   murAvecPorte(g, 6.3, 0.8, 19, 0.8, 12.6, 1.9);
   [[8.8, -9.2, "PIPELINE", T("Prévisions en temps réel", "Real-time forecasts")], [12.6, -10.2, T("DEVIS", "QUOTES"), T("Relances automatiques", "Automatic follow-ups")],
@@ -9890,8 +9931,8 @@ function construireRDC(g) {
     [16.4, -4.6, "MOBILE", T("En rendez-vous", "In meetings")]].forEach(([x, z, t, s]) => borne(g, x, z, t, s));
   creerTableReunion(g, 12.6, -4.4, 2.4, 1.1, []);
   [[11.9, -4.45], [13.3, -4.45]].forEach(([x, z]) => { g.add(pos(boite(0.36, 0.02, 0.26, 0x374151), x, 0.8, z)); const e = boite(0.36, 0.24, 0.02, 0x111827); e.rotation.x = -0.25; g.add(pos(e, x, 0.92, z - 0.13)); });
-  enseigne(g, 6.38, 1.75, -6.0, O / 2, 3.4, 1.6, [{ texte: "VELTIS ONE", taille: 92, gras: 800, couleur: "#ffffff" }, { texte: T("La gestion commerciale des PME et ETI", "Sales management for SMEs and mid-caps"), taille: 30, gras: 500, couleur: "#93c5fd" }, { texte: T("Pipeline · Devis · Facturation · Reporting", "Pipeline · Quotes · Invoicing · Reporting"), taille: 24, gras: 600, couleur: "#fdba74" }], "#0b1f3a");
-  enseigne(g, 12.6 + 1.8, 2.3, 0.86, 0, 1.6, 0.34, [{ texte: "SHOWROOM", taille: 32, gras: 800, couleur: "#ffffff" }, { texte: "Veltis One", taille: 18, gras: 500, couleur: "#cbd5e1" }]);
+  enseigne(g, 6.38, 1.75, -6.0, O / 2, 3.4, 1.6, [{ texte: "NOVABORNE ONE", taille: 92, gras: 800, couleur: "#ffffff" }, { texte: T("La gestion commerciale des PME et ETI", "Sales management for SMEs and mid-caps"), taille: 30, gras: 500, couleur: "#93c5fd" }, { texte: T("Pipeline · Devis · Facturation · Reporting", "Pipeline · Quotes · Invoicing · Reporting"), taille: 24, gras: 600, couleur: "#fdba74" }], "#0b1f3a");
+  enseigne(g, 12.6 + 1.8, 2.3, 0.86, 0, 1.6, 0.34, [{ texte: "SHOWROOM", taille: 32, gras: 800, couleur: "#ffffff" }, { texte: "Novaborne One", taille: 18, gras: 500, couleur: "#cbd5e1" }]);
   planteEn(g, 18.4, -12.2, true);
   planteEn(g, 7.0, -12.2, true);
 
@@ -9912,7 +9953,7 @@ function construireRDC(g) {
   murVitre(g, -18.6, -1.4, -6.6, -1.4);
   g.add(pos(boite(11.6, 0.25, 2.2, 0x2a2724), -12.6, 0.125, -11.6));
   obstacleBoite(-12.6, -11.6, 5.8, 1.1);
-  enseigne(g, -12.6, 1.9, -12.6, 0, 4.4, 1.6, [{ texte: "KEYNOTE VELTIS", taille: 84, gras: 800, couleur: "#ffffff" }, { texte: T("Du prospect au client : la valeur vie client", "From prospect to customer: customer lifetime value"), taille: 30, gras: 500, couleur: "#fdba74" }], "#0b1f3a");
+  enseigne(g, -12.6, 1.9, -12.6, 0, 4.4, 1.6, [{ texte: "KEYNOTE NOVABORNE", taille: 84, gras: 800, couleur: "#ffffff" }, { texte: T("Du prospect au client : la valeur vie client", "From prospect to customer: customer lifetime value"), taille: 30, gras: 500, couleur: "#fdba74" }], "#0b1f3a");
   g.add(pos(boite(0.6, 1.1, 0.5, 0x374151), -9.6, 0.8, -10.9));
   RANGEES_AUDITORIUM.forEach(z => rangeeChaises(g, -16.4, -8.8, z, O));
   enseigne(g, -6.54, 2.25, -6.0, O / 2, 1.7, 0.36, [{ texte: "AUDITORIUM", taille: 32, gras: 800, couleur: "#ffffff" }, { texte: "Grande Arche · 120 places", taille: 18, gras: 500, couleur: "#cbd5e1" }]);
@@ -9927,7 +9968,7 @@ function construireRDC(g) {
   planteEn(g, 1.3, -12.2, true);
   g.add(pos(boite(0.5, 2.0, 0.16, 0x1f2937), 1.2, 1.0, 4.2));
   obstacleBoite(1.2, 4.2, 0.28, 0.12);
-  enseigne(g, 1.2, 1.25, 4.29, 0, 0.44, 1.5, [{ texte: "VELTIS", taille: 26, gras: 800, couleur: "#ffffff" }, { texte: ETAGES[2].code, taille: 22, gras: 700, couleur: "#fdba74" }, { texte: "Academy", taille: 15, gras: 500, couleur: "#cbd5e1" }, { texte: ETAGES[1].code, taille: 22, gras: 700, couleur: "#fdba74" }, { texte: T("Commercial", "Sales"), taille: 15, gras: 500, couleur: "#cbd5e1" }, { texte: ETAGES[0].code, taille: 22, gras: 700, couleur: "#fdba74" }, { texte: T("Hall", "Lobby"), taille: 15, gras: 500, couleur: "#cbd5e1" }]);
+  enseigne(g, 1.2, 1.25, 4.29, 0, 0.44, 1.5, [{ texte: "NOVABORNE", taille: 26, gras: 800, couleur: "#ffffff" }, { texte: ETAGES[2].code, taille: 22, gras: 700, couleur: "#fdba74" }, { texte: "Academy", taille: 15, gras: 500, couleur: "#cbd5e1" }, { texte: ETAGES[1].code, taille: 22, gras: 700, couleur: "#fdba74" }, { texte: T("Commercial", "Sales"), taille: 15, gras: 500, couleur: "#cbd5e1" }, { texte: ETAGES[0].code, taille: 22, gras: 700, couleur: "#fdba74" }, { texte: T("Hall", "Lobby"), taille: 15, gras: 500, couleur: "#cbd5e1" }]);
 }
 const TABLES_CAFE_RDC = [[-14.2, 3.4], [-11.6, 3.4], [-9.0, 3.4], [-14.2, 6.4], [-11.6, 6.4], [-9.0, 6.4], [-14.2, 9.4], [-11.6, 9.4], [-9.0, 9.4]];
 const RANGEES_AUDITORIUM = [-8.8, -7.4, -6.0, -4.6, -3.2];
@@ -9949,16 +9990,16 @@ function construireR2(g) {
   g.add(solTexture(6.3, 19, -12.8, -1.6, "beton", 0.014, 0x9c968c));
   creerAscenseurs(g, 2);
 
-  // Veltis Academy : salle de formation vitrée
+  // Novaborne Academy : salle de formation vitrée
   murAvecPorte(g, -18.6, -2.6, -6.6, -2.6, -12.6, 1.6);
   murVitre(g, -6.6, -12.8, -6.6, -2.6);
   g.add(pos(boite(3.2, 1.8, 0.08, 0x111827), -12.6, 1.55, -12.25));
   g.add(pos(boite(0.1, 0.6, 0.1, 0x6b7280), -12.6, 0.3, -12.25));
   obstacleBoite(-12.6, -12.25, 1.65, 0.12);
-  enseigne(g, -12.6, 1.6, -12.2, 0, 3.0, 1.6, [{ texte: "VELTIS ACADEMY", taille: 70, gras: 800, couleur: "#ffffff" }, { texte: T("Formation flash : du prospect au client", "Quick course: from prospect to customer"), taille: 28, gras: 500, couleur: "#93c5fd" }, { texte: T("Tunnel · BANT · SPIN · CLV", "Funnel · BANT · SPIN · CLV"), taille: 26, gras: 600, couleur: "#fdba74" }], "#0b1f3a");
+  enseigne(g, -12.6, 1.6, -12.2, 0, 3.0, 1.6, [{ texte: "NOVABORNE ACADEMY", taille: 70, gras: 800, couleur: "#ffffff" }, { texte: T("Formation flash : du prospect au client", "Quick course: from prospect to customer"), taille: 28, gras: 500, couleur: "#93c5fd" }, { texte: T("Tunnel · BANT · SPIN · CLV", "Funnel · BANT · SPIN · CLV"), taille: 26, gras: 600, couleur: "#fdba74" }], "#0b1f3a");
   TABLES_ACADEMY.forEach(([x, z]) => creerTableReunion(g, x, z, 2.4, 0.7, [[x - 0.6, z + 0.6, O], [x + 0.6, z + 0.6, O]]));
   creerEtagere(g, -18.3, -8.0, O / 2, 2.4);
-  enseigne(g, -6.54, 2.25, -9.0, O / 2, 1.7, 0.36, [{ texte: "VELTIS ACADEMY", taille: 30, gras: 800, couleur: "#ffffff" }, { texte: T("Formation des équipes", "Team training"), taille: 18, gras: 500, couleur: "#cbd5e1" }]);
+  enseigne(g, -6.54, 2.25, -9.0, O / 2, 1.7, 0.36, [{ texte: "NOVABORNE ACADEMY", taille: 30, gras: 800, couleur: "#ffffff" }, { texte: T("Formation des équipes", "Team training"), taille: 18, gras: 500, couleur: "#cbd5e1" }]);
 
   // Salle du Conseil
   murVitre(g, -4.4, -12.8, -4.4, -6.6);
@@ -10005,11 +10046,11 @@ function construireR2(g) {
   planteEn(g, -6.0, 11.8, true);
   planteEn(g, 1.3, -6.0, true);
 
-  // Veltis Lab : innovation produit
+  // Novaborne Lab : innovation produit
   murVitre(g, 6.3, -12.8, 6.3, -1.6);
   murAvecPorte(g, 6.3, -1.6, 19, -1.6, 12.6, 1.8);
   creerTableau(g, 12.6, -12.2, 0, [
-    { texte: T("FEUILLE DE ROUTE VELTIS ONE", "VELTIS ONE ROADMAP"), taille: 28, gras: 800 },
+    { texte: T("FEUILLE DE ROUTE NOVABORNE ONE", "NOVABORNE ONE ROADMAP"), taille: 28, gras: 800 },
     { texte: T("T3 : connecteur e-commerce", "Q3: e-commerce connector"), taille: 22, gras: 600, couleur: "#1e3a8a" },
     { texte: T("T4 : prévisions assistées · à confirmer", "Q4: assisted forecasting · to be confirmed"), taille: 22, gras: 600, couleur: "#b45309" }
   ]);
@@ -10017,9 +10058,9 @@ function construireR2(g) {
   creerTableReunion(g, 15.6, -7.0, 2.4, 1.2, [[15.0, -6.1, O], [16.2, -6.1, O]]);
   [[9.2, -7.05], [10.0, -7.05], [15.2, -7.05], [16.0, -7.05]].forEach(([x, z]) => { g.add(pos(boite(0.34, 0.02, 0.24, 0x374151), x, 0.8, z)); const e = boite(0.34, 0.22, 0.02, 0x111827); e.rotation.x = -0.25; g.add(pos(e, x, 0.91, z - 0.12)); });
   g.add(pos(boite(1.9, 1.05, 0.08, 0x111827), 18.9, 1.6, -7.0));
-  enseigne(g, 18.84, 1.6, -7.0, -O / 2, 1.8, 1.0, [{ texte: "VELTIS LAB", taille: 50, gras: 800, couleur: "#ffffff" }, { texte: T("Prototypes et tests clients", "Prototypes and customer testing"), taille: 22, gras: 500, couleur: "#93c5fd" }]);
+  enseigne(g, 18.84, 1.6, -7.0, -O / 2, 1.8, 1.0, [{ texte: "NOVABORNE LAB", taille: 50, gras: 800, couleur: "#ffffff" }, { texte: T("Prototypes et tests clients", "Prototypes and customer testing"), taille: 22, gras: 500, couleur: "#93c5fd" }]);
   planteEn(g, 7.0, -12.2, true);
-  enseigne(g, 14.4, 2.3, -1.54, 0, 1.5, 0.34, [{ texte: "VELTIS LAB", taille: 32, gras: 800, couleur: "#ffffff" }, { texte: T("Innovation produit", "Product innovation"), taille: 18, gras: 500, couleur: "#cbd5e1" }]);
+  enseigne(g, 14.4, 2.3, -1.54, 0, 1.5, 0.34, [{ texte: "NOVABORNE LAB", taille: 32, gras: 800, couleur: "#ffffff" }, { texte: T("Innovation produit", "Product innovation"), taille: 18, gras: 500, couleur: "#cbd5e1" }]);
 
   // Le Belvédère : lounge panoramique, bar libre-service, canapés, tables hautes
   comptoir(g, 17.9, 8.0, 4.0, true, { corps: 0x2a2724, plateau: 0xd6cfc4, h: 1.05, p: 0.6 });
@@ -10265,32 +10306,32 @@ const CONTACTS_EXTERNES = {
   dumont: { nom: "Claire Dumont", fonction: T("Consultante RH indépendante", "Independent HR consultant"), entreprise: "Dumont Conseil", cible: false,
     secteur: T("conseil en recrutement, indépendante", "recruitment consulting, self-employed"),
     besoin: T("« Je viens rencontrer votre DRH pour un recrutement. Moi, je n'ai pas vraiment de logiciel commercial à acheter ! »", "“I'm here to meet your HR director about a hire. I don't really have any sales software to buy!”"),
-    note: T("Hors cible (pas de besoin logiciel). Peut recommander Veltis auprès de ses clients PME.", "Not a target (no software need). Could recommend Veltis to her SME clients.") }
+    note: T("Hors cible (pas de besoin logiciel). Peut recommander Novaborne auprès de ses clients PME.", "Not a target (no software need). Could recommend Novaborne to her SME clients.") }
 };
 const FIGURANTS_DEF = [
-  { cle: "nadia", etage: 0, nom: "Nadia Benali", fonction: T("Hôtesse d'accueil", "Receptionist"), entreprise: "Veltis", type: "accueil", apparence: 3, genre: "f", variante: 41, fixe: { x: 10.4, z: 5.45, a: 0, pose: "debout" }, couleur: "#475569" },
-  { cle: "karim", etage: 0, nom: "Karim Haddou", fonction: T("Agent de sûreté", "Security officer"), entreprise: "Veltis", type: "surete", apparence: 2, genre: "h", variante: 52, costume: 0x111827, cravate: 0x111827, fixe: { x: 7.55, z: 6.4, a: -O / 2, pose: "debout" }, couleur: "#111827" },
+  { cle: "nadia", etage: 0, nom: "Nadia Benali", fonction: T("Hôtesse d'accueil", "Receptionist"), entreprise: "Novaborne", type: "accueil", apparence: 3, genre: "f", variante: 41, fixe: { x: 10.4, z: 5.45, a: 0, pose: "debout" }, couleur: "#475569" },
+  { cle: "karim", etage: 0, nom: "Karim Haddou", fonction: T("Agent de sûreté", "Security officer"), entreprise: "Novaborne", type: "surete", apparence: 2, genre: "h", variante: 52, costume: 0x111827, cravate: 0x111827, fixe: { x: 7.55, z: 6.4, a: -O / 2, pose: "debout" }, couleur: "#111827" },
   { cle: "hugo", etage: 0, nom: "Hugo Lambert", fonction: "Barista", entreprise: "Café du Parvis", type: "barista", apparence: 0, genre: "h", variante: 63, tenue: "ville", haut: 0x3f3f46, bas: 0x1f2937, fixe: { x: -17.55, z: 5.2, a: O / 2, pose: "debout" }, couleur: "#78350f" },
-  { cle: "lucas", etage: 0, nom: "Lucas Meyer", fonction: T("Spécialiste produit", "Product specialist"), entreprise: "Veltis", type: "produit", apparence: 4, genre: "h", variante: 74, lieux: ["showroom"], couleur: "#1e3a8a" },
-  { cle: "emilie", etage: 0, nom: "Émilie Roux", fonction: T("Responsable événements", "Events manager"), entreprise: "Veltis", type: "evenement", apparence: 1, genre: "f", variante: 85, lieux: ["scene", "atrium", "hall"], couleur: "#9f1239" },
+  { cle: "lucas", etage: 0, nom: "Lucas Meyer", fonction: T("Spécialiste produit", "Product specialist"), entreprise: "Novaborne", type: "produit", apparence: 4, genre: "h", variante: 74, lieux: ["showroom"], couleur: "#1e3a8a" },
+  { cle: "emilie", etage: 0, nom: "Émilie Roux", fonction: T("Responsable événements", "Events manager"), entreprise: "Novaborne", type: "evenement", apparence: 1, genre: "f", variante: 85, lieux: ["scene", "atrium", "hall"], couleur: "#9f1239" },
   { cle: "marchal", etage: 0, contact: "marchal", type: "visiteur", apparence: 5, genre: "h", variante: 91, badge: true, lieux: ["cafe", "comptoir", "salon", "atrium"] },
   { cle: "lemaire", etage: 0, contact: "lemaire", type: "visiteur", apparence: 3, genre: "f", variante: 13, badge: true, lieux: ["salon", "cafe", "showroom", "hall"] },
   { cle: "benslimane", etage: 0, contact: "benslimane", type: "visiteur", apparence: 2, genre: "h", variante: 27, badge: true, tenue: "ville", haut: 0x3f6212, bas: 0x1f2937, lieux: ["cafe", "comptoir", "atrium", "auditorium"] },
   { cle: "vasseur", etage: 0, contact: "vasseur", type: "visiteur", apparence: 6, genre: "f", variante: 38, badge: true, lieux: ["showroom", "salon", "cafe", "auditorium"] },
   { cle: "ngata", etage: 0, contact: "ngata", type: "visiteur", apparence: 2, genre: "h", variante: 49, badge: true, lieux: ["cafe", "hall", "salon", "showroom"] },
   { cle: "dumont", etage: 0, contact: "dumont", type: "visiteur", apparence: 7, genre: "f", variante: 56, badge: true, lieux: ["salon", "cafe", "comptoir", "atrium"] },
-  { cle: "claire", etage: 2, nom: "Claire Fontaine", fonction: T("Responsable de la Veltis Academy", "Head of Veltis Academy"), entreprise: "Veltis", type: "formateur", apparence: 1, genre: "f", variante: 22, fixe: { x: -12.6, z: -11.2, a: 0, pose: "debout" }, couleur: "#1d4ed8" },
-  { cle: "mathis", etage: 2, nom: "Mathis Robert", fonction: T("Commercial en formation", "Sales rep in training"), entreprise: "Veltis", type: "apprenant", apparence: 0, genre: "h", variante: 33, lieux: ["academy"], couleur: "#1e3a8a" },
-  { cle: "camille", etage: 2, nom: "Camille Leroy", fonction: T("Commerciale en formation", "Sales rep in training"), entreprise: "Veltis", type: "apprenant", apparence: 6, genre: "f", variante: 44, lieux: ["academy"], couleur: "#1e3a8a" },
-  { cle: "leo", etage: 2, nom: "Léo Martin", fonction: T("Conseiller service clients", "Customer care advisor"), entreprise: "Veltis", type: "support", apparence: 4, genre: "h", variante: 55, lieux: ["service"], couleur: "#0f766e" },
-  { cle: "aicha", etage: 2, nom: "Aïcha Traoré", fonction: T("Conseillère service clients", "Customer care advisor"), entreprise: "Veltis", type: "support", apparence: 7, genre: "f", variante: 66, lieux: ["service"], couleur: "#0f766e" },
-  { cle: "jonas", etage: 2, nom: "Jonas Weber", fonction: T("Responsable service clients", "Customer care manager"), entreprise: "Veltis", type: "support", apparence: 5, genre: "h", variante: 77, lieux: ["service", "collab"], couleur: "#0f766e" },
-  { cle: "marc", etage: 2, nom: "Marc Delaunay", fonction: T("Directeur administratif et financier", "Chief Financial Officer"), entreprise: "Veltis", type: "daf", apparence: 5, genre: "h", variante: 88, lieux: ["conseil", "belvedere", "collab"], couleur: "#334155" },
-  { cle: "pauline", etage: 2, nom: "Pauline Girard", fonction: T("Directrice des ressources humaines", "HR Director"), entreprise: "Veltis", type: "drh", apparence: 3, genre: "f", variante: 99, lieux: ["conseil", "belvedere", "biblio"], couleur: "#7c2d12" },
-  { cle: "emma", etage: 2, nom: "Emma Rousseau", fonction: "Product Manager", entreprise: "Veltis", type: "pm", apparence: 1, genre: "f", variante: 15, lieux: ["lab"], couleur: "#0369a1" },
-  { cle: "antoine", etage: 2, nom: "Antoine Leclerc", fonction: T("Responsable grands comptes", "Key Account Manager"), entreprise: "Veltis", type: "commercial", apparence: 0, genre: "h", variante: 61, fixe: { x: 0.2, z: 3.78, a: O, pose: "ecran" }, couleur: "#1e3a8a" },
-  { cle: "nora", etage: 2, nom: "Nora Benamar", fonction: T("Commerciale terrain", "Field Sales Rep"), entreprise: "Veltis", type: "commercial", apparence: 6, genre: "f", variante: 72, fixe: { x: 0.2, z: 6.58, a: O, pose: "ecran" }, couleur: "#1e3a8a" },
-  { cle: "nicolas", etage: 2, nom: "Nicolas Faure", fonction: T("Développeur", "Developer"), entreprise: "Veltis", type: "dev", apparence: 0, genre: "h", variante: 26, tenue: "ville", haut: 0x1e3a8a, bas: 0x1f2937, lieux: ["lab", "bar", "collab"], couleur: "#0369a1" }
+  { cle: "claire", etage: 2, nom: "Claire Fontaine", fonction: T("Responsable de la Novaborne Academy", "Head of Novaborne Academy"), entreprise: "Novaborne", type: "formateur", apparence: 1, genre: "f", variante: 22, fixe: { x: -12.6, z: -11.2, a: 0, pose: "debout" }, couleur: "#1d4ed8" },
+  { cle: "mathis", etage: 2, nom: "Mathis Robert", fonction: T("Commercial en formation", "Sales rep in training"), entreprise: "Novaborne", type: "apprenant", apparence: 0, genre: "h", variante: 33, lieux: ["academy"], couleur: "#1e3a8a" },
+  { cle: "camille", etage: 2, nom: "Camille Leroy", fonction: T("Commerciale en formation", "Sales rep in training"), entreprise: "Novaborne", type: "apprenant", apparence: 6, genre: "f", variante: 44, lieux: ["academy"], couleur: "#1e3a8a" },
+  { cle: "leo", etage: 2, nom: "Léo Martin", fonction: T("Conseiller service clients", "Customer care advisor"), entreprise: "Novaborne", type: "support", apparence: 4, genre: "h", variante: 55, lieux: ["service"], couleur: "#0f766e" },
+  { cle: "aicha", etage: 2, nom: "Aïcha Traoré", fonction: T("Conseillère service clients", "Customer care advisor"), entreprise: "Novaborne", type: "support", apparence: 7, genre: "f", variante: 66, lieux: ["service"], couleur: "#0f766e" },
+  { cle: "jonas", etage: 2, nom: "Jonas Weber", fonction: T("Responsable service clients", "Customer care manager"), entreprise: "Novaborne", type: "support", apparence: 5, genre: "h", variante: 77, lieux: ["service", "collab"], couleur: "#0f766e" },
+  { cle: "marc", etage: 2, nom: "Marc Delaunay", fonction: T("Directeur administratif et financier", "Chief Financial Officer"), entreprise: "Novaborne", type: "daf", apparence: 5, genre: "h", variante: 88, lieux: ["conseil", "belvedere", "collab"], couleur: "#334155" },
+  { cle: "pauline", etage: 2, nom: "Pauline Girard", fonction: T("Directrice des ressources humaines", "HR Director"), entreprise: "Novaborne", type: "drh", apparence: 3, genre: "f", variante: 99, lieux: ["conseil", "belvedere", "biblio"], couleur: "#7c2d12" },
+  { cle: "emma", etage: 2, nom: "Emma Rousseau", fonction: "Product Manager", entreprise: "Novaborne", type: "pm", apparence: 1, genre: "f", variante: 15, lieux: ["lab"], couleur: "#0369a1" },
+  { cle: "antoine", etage: 2, nom: "Antoine Leclerc", fonction: T("Responsable grands comptes", "Key Account Manager"), entreprise: "Novaborne", type: "commercial", apparence: 0, genre: "h", variante: 61, fixe: { x: 0.2, z: 3.78, a: O, pose: "ecran" }, couleur: "#1e3a8a" },
+  { cle: "nora", etage: 2, nom: "Nora Benamar", fonction: T("Commerciale terrain", "Field Sales Rep"), entreprise: "Novaborne", type: "commercial", apparence: 6, genre: "f", variante: 72, fixe: { x: 0.2, z: 6.58, a: O, pose: "ecran" }, couleur: "#1e3a8a" },
+  { cle: "nicolas", etage: 2, nom: "Nicolas Faure", fonction: T("Développeur", "Developer"), entreprise: "Novaborne", type: "dev", apparence: 0, genre: "h", variante: 26, tenue: "ville", haut: 0x1e3a8a, bas: 0x1f2937, lieux: ["lab", "bar", "collab"], couleur: "#0369a1" }
 ];
 FIGURANTS_DEF.forEach(d => {
   if (!d.contact) return;
@@ -10306,7 +10347,7 @@ const REPLIQUES_FIGURANTS = {
   evenement: [T("Test micro… un, deux.", "Mic check… one, two."), T("Il faudra quarante chaises de plus pour la matinale.", "We'll need forty more chairs for the breakfast event.")],
   formateur: [T("Qui peut me donner un exemple de question d'implication ?", "Who can give me an example of an implication question?"), T("Rappelez-vous : on qualifie avant de chiffrer.", "Remember: qualify before you quote."), T("La CLV, c'est toute la relation, pas la signature.", "CLV is the whole relationship, not the signature.")],
   apprenant: [T("Situation, Problème, Implication…", "Situation, Problem, Implication…"), T("Je n'avais jamais calculé une CLV.", "I'd never calculated a CLV before.")],
-  support: [T("Service clients Veltis, bonjour !", "Veltis customer care, good morning!"), T("Je vous envoie le tutoriel tout de suite.", "I'll send you the tutorial right away."), T("Votre ticket est résolu, bonne journée.", "Your ticket is resolved, have a good day.")],
+  support: [T("Service clients Novaborne, bonjour !", "Novaborne customer care, good morning!"), T("Je vous envoie le tutoriel tout de suite.", "I'll send you the tutorial right away."), T("Votre ticket est résolu, bonne journée.", "Your ticket is resolved, have a good day.")],
   daf: [T("La marge brute du trimestre tient bien.", "This quarter's gross margin is holding up well."), T("Encore une remise à 20 % ?", "Another 20% discount?")],
   drh: [T("Deux recrutements de commerciaux ce mois-ci.", "Two sales hires this month."), T("Le séminaire d'équipe est calé en juin.", "The team off-site is booked for June.")],
   commercial: [T("Mon prévisionnel est à jour pour le trimestre.", "My forecast is up to date for the quarter."), T("Je relance mes opportunités de la semaine.", "I'm following up this week's opportunities."), T("Deux signatures attendues vendredi.", "Two signatures expected on Friday.")],
@@ -10487,7 +10528,7 @@ function parlerFigurant(f) {
       { label: T("Lui demander qui vient le plus au café.", "Ask who comes to the café most."), reponse: T("Les visiteurs qui attendent un rendez-vous. Les gens se confient plus volontiers autour d'un café qu'en salle de réunion !", "Visitors waiting for a meeting. People open up much more over a coffee than in a meeting room!") }
     ], "Café du Parvis"],
     produit: [T("« Je prépare une démo pour un groupe de visiteurs. Tu veux revoir les modules ? »", "“I'm preparing a demo for a group of visitors. Want to go over the modules again?”"), [
-      { label: T("Revoir les modules de Veltis One.", "Go over the Veltis One modules."), action: () => { fermerEntretien(); f.enEchange = false; ouvrirShowroom(); } },
+      { label: T("Revoir les modules de Novaborne One.", "Go over the Novaborne One modules."), action: () => { fermerEntretien(); f.enEchange = false; ouvrirShowroom(); } },
       { label: T("Lui demander ce que les clients regardent en premier.", "Ask what customers look at first."), reponse: T("Le pipeline et la relance des devis. Mais ce qui fait signer, c'est quand on part de leur problème, pas de l'écran.", "The pipeline and quote follow-ups. But what gets them to sign is starting from their problem, not from the screen."), journal: T("conseil de démonstration reçu au showroom.", "demo tip received at the showroom.") }
     ]],
     evenement: [T("« On prépare la prochaine matinale et la keynote de fin de trimestre. »", "“We're preparing the next breakfast event and the end-of-quarter keynote.”"), [
@@ -10497,7 +10538,7 @@ function parlerFigurant(f) {
     apprenant: [T("« On est en formation aujourd'hui : la découverte SPIN. »", "“We're in training today: SPIN discovery.”"), [
       { label: T("Partager un conseil de terrain.", "Share a tip from the field."), reponse: T("Merci ! Je note : la question d'implication, c'est celle qui fait parler le client.", "Thanks! Noted: the implication question is the one that gets the customer talking."), journal: T("conseil partagé avec un nouveau commercial.", "tip shared with a new sales rep.") },
       { label: T("Leur dire que la méthode, c'est de la théorie : seul le chiffre compte.", "Tell them method is just theory: only the numbers count."), posture: -1, reflexe: T("Discours « chiffre à tout prix » tenu devant des commerciaux en formation.", "“Numbers at any cost” talk in front of sales reps in training."), reponse: T("Ah… Ce n'est pas ce que Claire nous explique.", "Oh… That's not what Claire is teaching us.") }
-    ], "Veltis Academy"],
+    ], "Novaborne Academy"],
     support: [T("« Le téléphone sonne beaucoup aujourd'hui. »", "“The phone is ringing a lot today.”"), [
       { label: T("Demander les principaux motifs d'appel des nouveaux clients.", "Ask why new customers call most often."), posture: 1, journal: T("intérêt pour l'après-vente et la satisfaction client.", "interest in after-sales and customer satisfaction."), reponse: T("Surtout des clients sur-équipés : trop de licences, des modules qu'ils n'utilisent pas. Ceux-là, on les perd souvent au renouvellement.", "Mostly over-equipped customers: too many licences, modules they don't use. We often lose those at renewal."), complement: T("Vendre au juste besoin, c'est aussi protéger la CLV.", "Selling to the real need also protects CLV.") },
       { label: T("Leur dire que l'après-vente, ce n'est pas votre sujet.", "Tell them after-sales isn't your problem."), posture: -1, reflexe: T("Désintérêt affiché pour l'après-vente.", "Open lack of interest in after-sales."), reponse: T("Pourtant, ce sont tes clients qui nous appellent…", "And yet it's your customers who call us…") }
@@ -10507,14 +10548,14 @@ function parlerFigurant(f) {
       { label: T("Lui demander de valider une grosse remise pour signer vite.", "Ask him to approve a big discount to sign fast."), posture: -1, reflexe: T("Remise demandée sans contrepartie au DAF.", "Discount requested from the CFO with nothing in return."), reponse: T("Pas sans contrepartie. Reviens avec un engagement de trois ans ou un volume ferme.", "Not without something in return. Come back with a three-year commitment or a firm volume.") }
     ]],
     drh: [T("« On prépare l'intégration des deux nouveaux commerciaux. »", "“We're preparing the onboarding of the two new sales reps.”"), [
-      { label: T("Lui demander ce qui fait réussir un commercial chez Veltis.", "Ask what makes a sales rep succeed at Veltis."), reponse: T("La curiosité et la constance. Ceux qui durent sont ceux que leurs clients rappellent d'eux-mêmes.", "Curiosity and consistency. The ones who last are the ones customers call back of their own accord.") },
+      { label: T("Lui demander ce qui fait réussir un commercial chez Novaborne.", "Ask what makes a sales rep succeed at Novaborne."), reponse: T("La curiosité et la constance. Ceux qui durent sont ceux que leurs clients rappellent d'eux-mêmes.", "Curiosity and consistency. The ones who last are the ones customers call back of their own accord.") },
       { label: T("Proposer de parrainer un nouveau commercial.", "Offer to mentor a new sales rep."), reponse: T("Merveilleux, je t'associe à Mathis. Il est à l'Academy en ce moment.", "Wonderful, I'll pair you with Mathis. He's at the Academy right now."), journal: T("parrainage proposé à un nouveau commercial.", "mentoring offered to a new sales rep.") }
     ]],
     pm: [T("« Tu as des retours terrain pour nous ? »", "“Do you have any feedback from the field for us?”"), [
       { label: T("Partager un besoin client réel entendu en rendez-vous.", "Share a real customer need you heard in a meeting."), posture: 1, journal: T("retour client transmis à l'équipe produit.", "customer feedback passed on to the product team."), reponse: T("Précieux, merci. C'est exactement ce qui fait évoluer la feuille de route.", "Precious, thank you. That's exactly what shapes the roadmap.") },
       { label: T("Annoncer que vous promettez déjà la fonction « à confirmer » du T4 à vos clients.", "Say you're already promising customers the Q4 “to be confirmed” feature."), posture: -1, reflexe: T("Promesse d'une fonctionnalité non validée.", "Promise of an unconfirmed feature."), reponse: T("Surtout pas ! Rien n'est validé. Une promesse non tenue, c'est un client perdu au renouvellement.", "Please don't! Nothing is confirmed. A broken promise is a customer lost at renewal.") },
       { label: T("Lire la feuille de route produit.", "Read the product roadmap."), action: () => { fermerEntretien(); f.enEchange = false; ouvrirFeuilleRoute(); } }
-    ], "Veltis Lab"],
+    ], "Novaborne Lab"],
     commercial: [T("« Je finalise mon prévisionnel du trimestre. »", "“I'm finalising my forecast for the quarter.”"), [
       Object.assign(choixComparaison(f.def.cle) || {}, { suiteLabel: T("Ouvrir le tableau de bord", "Open the dashboard"), suite: () => ouvrirTableauDeBord("synthese") }),
       { label: T("Lui demander comment elle ou il fait avancer ses opportunités.", "Ask how they move their opportunities forward."), reponse: () => (COMMERCIAUX.find(x => x.cle === f.def.cle) || {}).conseil || "", journal: T("bonne pratique de conversion partagée par un commercial.", "conversion best practice shared by a sales rep.") }
@@ -10522,7 +10563,7 @@ function parlerFigurant(f) {
     dev: [T("« On teste le connecteur e-commerce avec trois clients pilotes. »", "“We're testing the e-commerce connector with three pilot customers.”"), [
       { label: T("Lui demander comment se passent les tests.", "Ask how the tests are going."), reponse: T("Bien ! Les clients pilotes nous remontent des cas qu'on n'aurait jamais imaginés. Le terrain a toujours raison.", "Well! The pilot customers report cases we'd never have imagined. The field is always right.") },
       { label: T("Lui proposer un café au bar.", "Offer him a coffee at the bar."), temps: 4, reponse: T("Volontiers, cinq minutes et j'y retourne.", "Gladly, five minutes and then back to it.") }
-    ], "Veltis Lab"]
+    ], "Novaborne Lab"]
   };
   const d = D[t] || (DIALOGUES_SERVICE[t] && DIALOGUES_SERVICE[t]());
   if (!d) return;
@@ -10559,10 +10600,10 @@ function rencontreVisiteur(f) {
   dialogueFigurant(f, intro, melangerChoix([
     { label: T("Engager la conversation et vous intéresser à son activité.", "Start a conversation and take an interest in their work."), posture: 1, journal: T("écoute avant de parler de soi.", "listening before talking about yourself."),
       reponse: () => c.besoin,
-      complement: () => `${c.entreprise} · ${c.secteur}.\n\n` + (c.cible ? T("Vous écoutez sans pitcher. Avant de partir, elle ou il vous tend sa carte : « Appelez-moi, ça m'intéresse d'en parler. » Bonne piste : profil conforme à la cible Veltis.", "You listen without pitching. Before leaving, they hand you their card: “Call me, I'd like to talk about it.” Good lead: matches the Veltis target profile.")
+      complement: () => `${c.entreprise} · ${c.secteur}.\n\n` + (c.cible ? T("Vous écoutez sans pitcher. Avant de partir, elle ou il vous tend sa carte : « Appelez-moi, ça m'intéresse d'en parler. » Bonne piste : profil conforme à la cible Novaborne.", "You listen without pitching. Before leaving, they hand you their card: “Call me, I'd like to talk about it.” Good lead: matches the Novaborne target profile.")
         : T("Vous écoutez sans pitcher et échangez vos cartes. Contact sympathique, mais hors cible : inutile de le relancer commercialement.", "You listen without pitching and swap cards. Friendly contact, but not a target: no point in a sales follow-up.")),
       avant: ajouterCarte },
-    { label: T("Lui présenter Veltis One en détail, plaquette à l'appui.", "Present Veltis One in detail, brochure in hand."), posture: -1, reflexe: T("Pitch produit imposé à un inconnu au café.", "Product pitch forced on a stranger at the café."), journal: T("pitch imposé sans découverte.", "pitch forced without discovery."),
+    { label: T("Lui présenter Novaborne One en détail, plaquette à l'appui.", "Present Novaborne One in detail, brochure in hand."), posture: -1, reflexe: T("Pitch produit imposé à un inconnu au café.", "Product pitch forced on a stranger at the café."), journal: T("pitch imposé sans découverte.", "pitch forced without discovery."),
       reponse: T("Euh… merci, mais je ne suis pas vraiment venu pour ça.", "Er… thanks, but that's not really why I'm here."), avant: () => { f.froid = jeu.def ? jeu.def.id : "libre"; f.fin = vie.temps + 2; } },
     { label: T("Lui demander directement son budget logiciel de l'année.", "Ask straight away about their software budget for the year."), posture: -1, reflexe: T("Question de budget posée avant toute relation.", "Budget question asked before any relationship."), journal: T("question budget prématurée.", "premature budget question."),
       reponse: T("C'est un peu direct, non ? On se connaît depuis deux minutes…", "That's a bit direct, isn't it? We've known each other for two minutes…"), avant: () => { f.froid = jeu.def ? jeu.def.id : "libre"; f.fin = vie.temps + 2; } },
@@ -10570,7 +10611,7 @@ function rencontreVisiteur(f) {
   ]), T("Rencontre", "Encounter"));
 }
 
-/* Veltis Academy : formation flash de trois questions */
+/* Novaborne Academy : formation flash de trois questions */
 const QUESTIONS_ACADEMY = [
   { q: T("Un contact a téléchargé un livre blanc. C'est…", "A contact downloaded a white paper. They are…"), r: [[T("un lead à qualifier", "a lead to qualify"), true], [T("une opportunité à chiffrer", "an opportunity to quote"), false], [T("un client prêt à signer", "a customer ready to sign"), false]], e: T("Un téléchargement, c'est de la curiosité : il faut d'abord qualifier (besoin, décideur, budget, échéance).", "A download is curiosity: you need to qualify first (need, decision-maker, budget, timing).") },
   { q: T("Avec BANT, un lead est sérieux à partir de…", "With BANT, a lead is serious from…"), r: [[T("3 critères sur 4, dont le besoin", "3 criteria out of 4, including need"), true], [T("dès qu'il a un budget", "as soon as they have a budget"), false], [T("dès qu'il accepte un rendez-vous", "as soon as they accept a meeting"), false]], e: T("Sans besoin réel, il n'y a pas d'affaire, même avec un budget.", "Without a real need there's no deal, even with a budget.") },
@@ -10584,11 +10625,11 @@ const QUESTIONS_ACADEMY = [
 const academyFaite = new Set();
 function accueilAcademy(f) {
   const meilleur = resultats.academy ? resultats.academy.meilleur : null;
-  dialogueFigurant(f, EN ? `“Welcome to the Veltis Academy! I run a quick 3-question course on the funnel and customer value. It takes about ten minutes.”${meilleur !== null ? ` Your best score: ${meilleur}/3.` : ""}` : `« Bienvenue à la Veltis Academy ! Je propose une formation flash de trois questions sur le tunnel et la valeur client. Comptez une dizaine de minutes. »${meilleur !== null ? ` Votre meilleur score : ${meilleur}/3.` : ""}`, [
+  dialogueFigurant(f, EN ? `“Welcome to the Novaborne Academy! I run a quick 3-question course on the funnel and customer value. It takes about ten minutes.”${meilleur !== null ? ` Your best score: ${meilleur}/3.` : ""}` : `« Bienvenue à la Novaborne Academy ! Je propose une formation flash de trois questions sur le tunnel et la valeur client. Comptez une dizaine de minutes. »${meilleur !== null ? ` Votre meilleur score : ${meilleur}/3.` : ""}`, [
     { label: T("Suivre la formation flash (3 questions).", "Take the quick course (3 questions)."), action: () => lancerQuiz(f) },
     { label: T("Lui demander ce que les nouveaux commerciaux trouvent le plus difficile.", "Ask what new sales reps find hardest."), reponse: T("Se taire et écouter. Tout le monde veut présenter le produit ; les meilleurs posent d'abord des questions.", "Keeping quiet and listening. Everyone wants to present the product; the best ask questions first.") },
     { label: T("Revenir plus tard.", "Come back later."), reponse: T("La porte est toujours ouverte !", "The door is always open!") }
-  ], "Veltis Academy");
+  ], "Novaborne Academy");
 }
 function lancerQuiz(f) {
   if (jeu.def) avancerTemps(10);
@@ -10597,12 +10638,12 @@ function lancerQuiz(f) {
   const poser_ = k => {
     const q = questions[k];
     ouvrirEntretien({
-      interlocuteur: interlocuteurFigurant(f), canal: "Veltis Academy", focus: f.mesh,
+      interlocuteur: interlocuteurFigurant(f), canal: "Novaborne Academy", focus: f.mesh,
       texte: `${T("Question", "Question")} ${k + 1}/3 — ${q.q}`,
       choix: melangerChoix(q.r.map(([label, juste]) => ({ label, action: () => {
         if (juste) { score++; son("succes"); } else son("erreur");
         ouvrirEntretien({
-          interlocuteur: interlocuteurFigurant(f), canal: "Veltis Academy", focus: f.mesh,
+          interlocuteur: interlocuteurFigurant(f), canal: "Novaborne Academy", focus: f.mesh,
           texte: `${juste ? T("Exact !", "Correct!") : T("Pas tout à fait.", "Not quite.")} ${q.e}`,
           choix: [{ label: k < 2 ? T("Question suivante", "Next question") : T("Voir le résultat", "See the result"), action: () => (k < 2 ? poser_(k + 1) : finQuiz(f, score)) }]
         });
@@ -10623,9 +10664,9 @@ function finQuiz(f, score) {
     deplacerPosture(score === 3 ? 2 : 1);
     bonus = score === 3 ? T("Vous progressez dans le tunnel : vous appliquerez ces réflexes en rendez-vous.", "You move forward in the funnel: you'll apply these reflexes in meetings.") : T("Vous progressez un peu dans le tunnel.", "You move forward a little in the funnel.");
   }
-  noter(score >= 2 ? "ok" : "info", EN ? `Veltis Academy: quick course passed with ${score}/3.` : `Veltis Academy : formation flash réussie à ${score}/3.`);
+  noter(score >= 2 ? "ok" : "info", EN ? `Novaborne Academy: quick course passed with ${score}/3.` : `Novaborne Academy : formation flash réussie à ${score}/3.`);
   ouvrirEntretien({
-    interlocuteur: interlocuteurFigurant(f), canal: "Veltis Academy", focus: f.mesh,
+    interlocuteur: interlocuteurFigurant(f), canal: "Novaborne Academy", focus: f.mesh,
     texte: `${EN ? `“${score}/3. ${score === 3 ? "Perfect, you've mastered the conversion funnel!" : score === 2 ? "Well done, just one point to review." : "Let's go over these points again together."}”` : `« ${score}/3. ${score === 3 ? "Parfait, vous maîtrisez le tunnel de conversion !" : score === 2 ? "Bravo, un seul point à revoir." : "On reprendra ces points ensemble."} »`}${bonus ? `\n\n${bonus}` : ""}`,
     choix: [{ label: T("Remercier et repartir", "Say thanks and leave"), action: () => finEchangeFigurant(f) }]
   });
@@ -10635,7 +10676,7 @@ function finQuiz(f, score) {
 function ouvrirShowroom() {
   const lignes = Object.values(PAINS).map(p => `<tr><td>${echapper(p.court)}</td><td><strong>${echapper(MODULES[p.module].nom)}</strong><br><span class="cc-detail">${echapper(MODULES[p.module].detail)}</span></td></tr>`).join("");
   ouvrirFenetre({
-    titre: T("Showroom · Veltis One", "Showroom · Veltis One"), sousTitre: T("Borne de démonstration · du problème client au module", "Demo kiosk · from customer problem to module"),
+    titre: T("Showroom · Novaborne One", "Showroom · Novaborne One"), sousTitre: T("Borne de démonstration · du problème client au module", "Demo kiosk · from customer problem to module"),
     corps: `<p>${T("Chaque module répond à un problème précis. En rendez-vous, partez du problème exprimé par le client et ne montrez que les modules qui y répondent.", "Each module solves a specific problem. In a meeting, start from the problem the customer expressed and only show the modules that address it.")}</p>
       <table class="guide-table"><thead><tr><th>${T("Problème exprimé", "Problem expressed")}</th><th>${T("Module qui y répond", "Module that addresses it")}</th></tr></thead><tbody>${lignes}</tbody></table>`,
     large: true, navigation: "document", boutons: [{ label: T("Fermer", "Close"), classe: "btn-principal", action: fermerFenetre }]
@@ -10647,11 +10688,11 @@ function ouvrirActualites() {
     ? `<ul class="liste">${derniers.map(h => `<li><strong>${echapper(h.etape)}</strong> · ${echapper(h.statut || "")} · ${echapper(String(h.score ?? ""))}/100</li>`).join("")}</ul>`
     : `<p class="cc-detail">${T("Vos premiers résultats de mission apparaîtront ici.", "Your first mission results will appear here.")}</p>`;
   ouvrirFenetre({
-    titre: T("Actualités Veltis", "Veltis news"), sousTitre: T("Écran du hall d'accueil", "Main lobby screen"),
+    titre: T("Actualités Novaborne", "Novaborne news"), sousTitre: T("Écran du hall d'accueil", "Main lobby screen"),
     corps: `<ul class="liste">
         <li>${T("<strong>Signature</strong> · Batinord renouvelle pour 3 ans grâce au suivi de son Customer Success Manager.", "<strong>Deal</strong> · Batinord renews for 3 years thanks to its Customer Success Manager's follow-up.")}</li>
         <li>${T("<strong>Satisfaction</strong> · NPS à 47 ce trimestre, churn à 4,1 % (objectif : moins de 5 %).", "<strong>Satisfaction</strong> · NPS at 47 this quarter, churn at 4.1% (target: under 5%).")}</li>
-        <li>${T("<strong>Événement</strong> · Matinale « Solutions PME » jeudi au Forum Veltis (R+1).", "<strong>Event</strong> · “SME Solutions” breakfast on Thursday at the Veltis Forum (level 1).")}</li>
+        <li>${T("<strong>Événement</strong> · Matinale « Solutions PME » jeudi au Forum Novaborne (R+1).", "<strong>Event</strong> · “SME Solutions” breakfast on Thursday at the Novaborne Forum (level 1).")}</li>
         <li>${T("<strong>Academy</strong> · Formation flash « Du prospect au client » au R+2 avec Claire Fontaine.", "<strong>Academy</strong> · Quick course “From prospect to customer” on level 2 with Claire Fontaine.")}</li>
       </ul><h4>${T("Vos dernières missions", "Your latest missions")}</h4>${vos}`,
     navigation: "document", boutons: [{ label: T("Fermer", "Close"), classe: "btn-principal", action: fermerFenetre }]
@@ -10675,7 +10716,7 @@ function ouvrirFeuilleRoute() {
     [T("Prévisions assistées", "Assisted forecasting"), T("À confirmer (T4)", "To be confirmed (Q4)"), "ko"]
   ];
   ouvrirFenetre({
-    titre: T("Feuille de route Veltis One", "Veltis One roadmap"), sousTitre: "Veltis Lab · R+2",
+    titre: T("Feuille de route Novaborne One", "Novaborne One roadmap"), sousTitre: "Novaborne Lab · R+2",
     corps: `<table class="guide-table"><thead><tr><th>${T("Fonction", "Feature")}</th><th>${T("Statut", "Status")}</th></tr></thead><tbody>${items.map(([a, b, c]) => `<tr><td>${echapper(a)}</td><td><span class="statut-${c}">${echapper(b)}</span></td></tr>`).join("")}</tbody></table>
       <p>${T("Règle d'or : on ne vend que ce qui est disponible. Une fonction « à confirmer » ne se promet jamais à un client : elle se mentionne, au mieux, comme une piste, avec l'accord de l'équipe produit.", "Golden rule: you only sell what is available. A “to be confirmed” feature is never promised to a customer: at most it's mentioned as a possibility, with the product team's agreement.")}</p>`,
     navigation: "document", boutons: [{ label: T("Fermer", "Close"), classe: "btn-principal", action: fermerFenetre }]
@@ -10687,7 +10728,7 @@ function ajouterObjetsImmeuble() {
   ETAGES.forEach(e => CABINES.forEach((zc, i) => OBJETS_ETAGE.push({ etage: e.niveau, x: 3.95, z: zc, rayon: 1.25, label: T("prendre l'ascenseur", "take the lift"), action: () => entrerAscenseur(i) })));
   OBJETS_ETAGE.push(
     { etage: 0, x: 10.2, z: 11.9, rayon: 1.5, label: T("sortir sur l'esplanade", "go out onto the Esplanade"), action: () => message(T("La journée n'est pas finie : vos prospects vous attendent dans l'immeuble.", "The day isn't over: your prospects are waiting for you in the building."), "info", 3000) },
-    { etage: 0, x: 12.4, z: 3.8, rayon: 1.6, label: T("lire les actualités Veltis", "read the Veltis news"), action: ouvrirActualites },
+    { etage: 0, x: 12.4, z: 3.8, rayon: 1.6, label: T("lire les actualités Novaborne", "read the Novaborne news"), action: ouvrirActualites },
     { etage: 0, x: 1.2, z: 4.75, rayon: 1.4, label: T("consulter le plan de l'immeuble", "check the building map"), action: ouvrirPlan },
     { etage: 0, x: -12.6, z: -10.0, rayon: 1.8, label: T("lire le programme de l'auditorium", "read the auditorium programme"), action: () => message(T("Programme : matinale « Solutions PME » jeudi 8 h 30 · keynote de fin de trimestre vendredi 17 h.", "Programme: “SME Solutions” breakfast Thursday 8:30 · end-of-quarter keynote Friday 5 pm."), "info", 4200) },
     { etage: 2, x: -2.0, z: -5.0, rayon: 1.6, label: T("consulter le mur de la valeur client", "check the customer value wall"), action: ouvrirTableauEquipe },
@@ -10697,14 +10738,14 @@ function ajouterObjetsImmeuble() {
     { etage: 2, x: 17.2, z: 8.0, rayon: 1.3, label: T("prendre un café au bar", "grab a coffee at the bar"), action: () => { avancerTemps(4); message(T("Café pris au Belvédère. Vue imprenable sur l'esplanade et la Grande Arche.", "Coffee at the Belvédère. A stunning view of the Esplanade and the Grande Arche."), "info", 3000); } },
     { etage: 2, x: 9.0, z: 12.0, rayon: 1.5, label: T("admirer la vue depuis le Belvédère", "enjoy the view from the Belvédère"), action: () => message(T("Les tours de La Défense se reflètent les unes dans les autres ; au bout de l'esplanade, la Grande Arche. Une respiration avant la suite.", "The towers of La Défense reflect in one another; at the end of the Esplanade, the Grande Arche. A breather before what's next."), "info", 4200) }
   );
-  [[8.8, -9.2], [12.6, -10.2], [16.4, -9.2], [8.8, -4.6], [16.4, -4.6]].forEach(([x, z]) => OBJETS_ETAGE.push({ etage: 0, x, z: z + 0.55, rayon: 1.2, label: T("consulter la borne Veltis One", "use the Veltis One kiosk"), action: ouvrirShowroom }));
+  [[8.8, -9.2], [12.6, -10.2], [16.4, -9.2], [8.8, -4.6], [16.4, -4.6]].forEach(([x, z]) => OBJETS_ETAGE.push({ etage: 0, x, z: z + 0.55, rayon: 1.2, label: T("consulter la borne Novaborne One", "use the Novaborne One kiosk"), action: ouvrirShowroom }));
 }
 
 
 /* =====================================================================
    PARTIE K — ÉQUIPE COMMERCIALE, TABLEAU DE BORD ET ANIMATIONS DU TUNNEL
    ---------------------------------------------------------------------
-   Sept commerciaux de Veltis (plateau R+1 et pôle grands comptes du R+2)
+   Sept commerciaux de Novaborne (plateau R+1 et pôle grands comptes du R+2)
    servent de points de comparaison. Leurs chiffres suivent le même modèle
    que ceux du participant : volume de prospects × taux de conversion de
    chaque étape × panier moyen × (1 − remise). Le tableau de bord (touche K)
@@ -10910,7 +10951,7 @@ function ouvrirTableauDeBord(onglet = "synthese") {
   };
   ouvrirFenetre({
     titre: T("Tableau de bord commercial", "Sales dashboard"),
-    sousTitre: T(`Équipe Veltis · ${COMMERCIAUX.length} commerciaux et vous · six derniers mois`, `Veltis team · ${COMMERCIAUX.length} sales reps and you · last six months`),
+    sousTitre: T(`Équipe Novaborne · ${COMMERCIAUX.length} commerciaux et vous · six derniers mois`, `Novaborne team · ${COMMERCIAUX.length} sales reps and you · last six months`),
     corps: `<div class="kpi-onglets" role="tablist"></div><div class="kpi-contenu"></div>`,
     large: true, navigation: "document",
     boutons: [{ label: T("Fermer", "Close"), classe: "btn-principal", action: fermerFenetre }],
@@ -11538,7 +11579,7 @@ function bilanConversion(def, tunnel, succes) {
 /* =====================================================================
    PARTIE L — UNE VRAIE ENTREPRISE : IDENTITÉ VISUELLE ET VIE QUOTIDIENNE
    ---------------------------------------------------------------------
-   Identité Veltis (logo, affiches, art), postes de travail équipés,
+   Identité Novaborne (logo, affiches, art), postes de travail équipés,
    écrans d'applications, horloges à l'heure du jeu, sécurité incendie,
    panneaux de réservation des salles, écrans de ventes en direct.
    Rythme de la journée (stand-up, déjeuner, départs et arrivées, afterwork
@@ -11546,10 +11587,10 @@ function bilanConversion(def, tunnel, succes) {
    personnel de service, objets portés par les collègues.
    ===================================================================== */
 
-/* ---------- L1. Identité visuelle Veltis ---------- */
+/* ---------- L1. Identité visuelle Novaborne ---------- */
 const MARQUE = { marine: "#0b1f3a", orange: "#f97316", peche: "#fdba74", ardoise: "#334155", clair: "#e2e8f0" };
 // Logo : monogramme (carré marine, chevron orange) et nom
-function dessinerLogo(x, cx, cy, taille, clair = true) {
+function dessinerLogo(x, cx, cy, taille, clair = true, largeurTexte = taille * 3.6) {
   const r = taille * 0.18;
   x.save();
   x.fillStyle = clair ? MARQUE.orange : MARQUE.marine;
@@ -11563,15 +11604,16 @@ function dessinerLogo(x, cx, cy, taille, clair = true) {
   x.lineCap = "round";
   x.lineJoin = "round";
   x.beginPath();
-  x.moveTo(cx + taille * 0.26, cy + taille * 0.3);
-  x.lineTo(cx + taille * 0.5, cy + taille * 0.72);
-  x.lineTo(cx + taille * 0.74, cy + taille * 0.3);
+  x.moveTo(cx + taille * 0.3, cy + taille * 0.72);
+  x.lineTo(cx + taille * 0.3, cy + taille * 0.3);
+  x.lineTo(cx + taille * 0.7, cy + taille * 0.72);
+  x.lineTo(cx + taille * 0.7, cy + taille * 0.3);
   x.stroke();
   x.fillStyle = clair ? "#ffffff" : MARQUE.marine;
   x.font = `800 ${Math.round(taille * 0.78)}px Inter, "Segoe UI", Arial, sans-serif`;
   x.textBaseline = "middle";
   x.textAlign = "left";
-  x.fillText("VELTIS", cx + taille * 1.28, cy + taille * 0.54);
+  x.fillText("NOVABORNE", cx + taille * 1.28, cy + taille * 0.54, largeurTexte);
   x.restore();
 }
 const cacheTexturesL = {};
@@ -11599,7 +11641,7 @@ function panneauMarque(g, x, y, z, a, w = 2.2, h = 0.95, signature = T("Vendre, 
     fond.addColorStop(0, "#0b1f3a"); fond.addColorStop(1, "#13315c");
     c.fillStyle = fond; c.fillRect(0, 0, L, H);
     c.fillStyle = "rgba(249,115,22,0.9)"; c.fillRect(0, H - 10, L, 10);
-    dessinerLogo(c, L * 0.12, H * 0.2, H * 0.4);
+    dessinerLogo(c, L * 0.12, H * 0.2, H * 0.4, true, L * 0.8);
     c.fillStyle = MARQUE.peche;
     c.font = `500 ${Math.round(H * 0.11)}px Inter, Arial, sans-serif`;
     c.fillText(signature, L * 0.12, H * 0.8);
@@ -11631,7 +11673,7 @@ function afficheValeurs(g, x, y, z, a) {
   const t = textureCanvas("valeurs", 600, 840, (c, L, H) => {
     c.fillStyle = "#fbfaf7"; c.fillRect(0, 0, L, H);
     c.fillStyle = MARQUE.marine; c.fillRect(0, 0, L, 150);
-    dessinerLogo(c, 50, 45, 60);
+    dessinerLogo(c, 50, 45, 60, true, 420);
     c.fillStyle = MARQUE.marine;
     c.font = "800 44px Inter, Arial, sans-serif";
     c.fillText(T("Nos valeurs", "Our values"), 50, 220);
@@ -11658,7 +11700,7 @@ function textureAppli(type) {
   return textureCanvas(`appli|${type}`, 320, 180, (c, L, H) => {
     c.fillStyle = "#f8fafc"; c.fillRect(0, 0, L, H);
     c.fillStyle = MARQUE.marine; c.fillRect(0, 0, L, 18);
-    c.fillStyle = "#ffffff"; c.font = "700 11px Inter, Arial, sans-serif"; c.fillText({ crm: "Veltis One · Pipeline", mail: T("Messagerie", "Mail"), tableau: T("Tableau de bord", "Dashboard"), tableur: T("Prévisions T3.xlsx", "Forecast Q3.xlsx"), visio: T("Visio · Point client", "Video · Customer call") }[type], 8, 13);
+    c.fillStyle = "#ffffff"; c.font = "700 11px Inter, Arial, sans-serif"; c.fillText({ crm: "Novaborne One · Pipeline", mail: T("Messagerie", "Mail"), tableau: T("Tableau de bord", "Dashboard"), tableur: T("Prévisions T3.xlsx", "Forecast Q3.xlsx"), visio: T("Visio · Point client", "Video · Customer call") }[type], 8, 13);
     c.fillStyle = "#e2e8f0"; c.fillRect(0, 18, 46, H - 18);
     for (let i = 0; i < 6; i++) { c.fillStyle = i === 1 ? "#93c5fd" : "#cbd5e1"; c.fillRect(8, 28 + i * 18, 30, 7); }
     if (type === "crm") {
@@ -11896,7 +11938,7 @@ function dessinActualites(c, L, H, test) {
   dessinerLogo(c, 22, 18, 30);
   c.fillStyle = "#ffffff"; c.font = "800 22px Inter, Arial"; c.textAlign = "right"; c.fillText(heureTexte(), L - 22, 42);
   c.textAlign = "left"; c.fillStyle = MARQUE.peche; c.font = "800 18px Inter, Arial"; c.fillText(T("ACTUALITÉS", "NEWS"), 22, 86);
-  const lignes = fil.length ? fil : [{ auteur: "Veltis", texte: T("NPS 47 · churn 4,1 % ce trimestre", "NPS 47 · churn 4.1% this quarter") }];
+  const lignes = fil.length ? fil : [{ auteur: "Novaborne", texte: T("NPS 47 · churn 4,1 % ce trimestre", "NPS 47 · churn 4.1% this quarter") }];
   lignes.forEach((f, i) => {
     const y = 118 + i * 58;
     c.fillStyle = "#13315c"; c.fillRect(18, y - 22, L - 36, 50);
@@ -12073,13 +12115,13 @@ LIEUX_NIVEAU[1] = {
 };
 LIEUX_NIVEAU[0].livraison = [{ x: 9.4, z: 7.0, a: O, pose: "debout" }, { x: 10.2, z: 10.8, a: O, pose: "debout" }, { x: 13.0, z: 9.0, a: -O / 2, pose: "debout" }];
 FIGURANTS_DEF.push(
-  { cle: "sebastien", etage: 1, nom: "Sébastien Roy", fonction: T("Technicien informatique", "IT technician"), entreprise: "Veltis", type: "it", apparence: 4, genre: "h", variante: 83, tenue: "ville", haut: 0x0369a1, bas: 0x1f2937, badge: true, lieux: ["imprimante", "bureaux", "couloir"], couleur: "#0369a1", objet: "portable" },
+  { cle: "sebastien", etage: 1, nom: "Sébastien Roy", fonction: T("Technicien informatique", "IT technician"), entreprise: "Novaborne", type: "it", apparence: 4, genre: "h", variante: 83, tenue: "ville", haut: 0x0369a1, bas: 0x1f2937, badge: true, lieux: ["imprimante", "bureaux", "couloir"], couleur: "#0369a1", objet: "portable" },
   { cle: "maria", etage: 1, nom: "Maria Lopes", fonction: T("Agente d'entretien", "Cleaning staff"), entreprise: T("Services généraux", "Facilities"), type: "entretien", apparence: 7, genre: "f", variante: 94, tenue: "ville", haut: 0x0f766e, bas: 0x334155, lieux: ["couloir", "cafeteria", "detente"], couleur: "#0f766e", objet: "chariot" },
   { cle: "kevin", etage: 0, nom: "Kévin Martin", fonction: T("Coursier", "Courier"), entreprise: "Express Défense", type: "coursier", apparence: 2, genre: "h", variante: 17, tenue: "ville", haut: 0x1f2937, bas: 0x1f2937, lieux: ["livraison", "hall"], couleur: "#1f2937", objet: "diable" }
 );
 REPLIQUES_FIGURANTS.it = [T("Encore un bourrage papier…", "Another paper jam…"), T("Je redémarre le point d'accès Wi-Fi.", "I'm restarting the Wi-Fi access point."), T("Ton poste est à jour, tu peux y aller.", "Your computer is up to date, you're good to go.")];
 REPLIQUES_FIGURANTS.entretien = [T("Attention, sol mouillé.", "Careful, wet floor."), T("Bonne journée !", "Have a good day!")];
-REPLIQUES_FIGURANTS.coursier = [T("Une livraison pour Veltis.", "A delivery for Veltis."), T("Signature ici, s'il vous plaît.", "Sign here, please.")];
+REPLIQUES_FIGURANTS.coursier = [T("Une livraison pour Novaborne.", "A delivery for Novaborne."), T("Signature ici, s'il vous plaît.", "Sign here, please.")];
 // Accessoires qui accompagnent une personne (chariot, diable)
 function equiperFigurant(f) {
   const o = f.def.objet;
@@ -12179,7 +12221,7 @@ const DIALOGUES_SERVICE = {
     { label: T("La remercier et lui souhaiter une bonne journée.", "Thank her and wish her a good day."), reponse: T("Merci, vous aussi !", "Thanks, you too!") },
     { label: T("Lui demander depuis combien de temps elle travaille ici.", "Ask how long she's worked here."), reponse: T("Six ans ! Je connais tout le monde, même ceux qui oublient leur tasse sur le bureau…", "Six years! I know everyone, even the ones who leave their mug on the desk…") }
   ]],
-  coursier: () => [T("« Un colis pour Veltis. C'est bien ici, l'accueil ? »", "“A parcel for Veltis. Is this reception?”"), [
+  coursier: () => [T("« Un colis pour Novaborne. C'est bien ici, l'accueil ? »", "“A parcel for Novaborne. Is this reception?”"), [
     { label: T("Lui indiquer l'accueil, juste devant.", "Point him to reception, just ahead."), reponse: T("Merci, bonne journée !", "Thanks, have a good day!") },
     { label: T("Lui demander s'il livre souvent à La Défense.", "Ask if he often delivers in La Défense."), reponse: T("Tous les jours, une quarantaine de tours. Ici, au moins, l'accueil est souriant !", "Every day, about forty towers. Here, at least, reception is friendly!") }
   ]]
