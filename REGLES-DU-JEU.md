@@ -138,6 +138,6 @@ Le jeu se joue aussi entièrement à la souris, ou au doigt sur tablette.
 
 ## Version physique
 
-Le jeu existe aussi en **jeu de plateau** (2 à 5 équipes, 45 à 60 minutes) : kit à imprimer dans [plateau/funnelia-plateau.pdf](plateau/funnelia-plateau.pdf).
+Le jeu existe aussi en **jeu de plateau** (2 à 5 équipes, 45 à 60 minutes) : kit à imprimer dans [plateau/funnelia-plateau.pdf](plateau/funnelia-plateau.pdf). Chaque manche a sa **carte Quête** de 3 étapes, validées dans l'ordre en fin de manche : 1 point par étape, et 1 jeton Aide repris quand la quête est accomplie.
 
 *Toutes les entreprises, personnes et données du jeu sont fictives.*

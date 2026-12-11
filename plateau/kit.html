@@ -73,7 +73,9 @@
   .rond.aide { border-color: var(--p2); }
 
   /* Feuille de marque */
-  .marque td, .marque th { padding: 1.1mm 2mm; font-size: 8.5pt; }
+  .marque td, .marque th { padding: 0.9mm 2mm; font-size: 8.5pt; }
+  .fin-partie td:nth-child(3) { white-space: nowrap; }
+  .feuille h2 { margin: 3.5mm 0 1.5mm; }
   .vide { min-width: 18mm; }
   .canal-piege td:first-child::after { content: ""; }
 
@@ -98,6 +100,19 @@
   .reponse { border: 0.25mm dashed #94a3b8; display: grid; place-items: center; text-align: center; }
   .reponse .lettre { font-size: 72pt; font-weight: 900; line-height: 1; }
   .reponse .eq { font-size: 9pt; color: var(--doux); margin-top: 2mm; }
+
+  /* Cartes quête : 105 × 99 mm, 6 par feuille A4 */
+  .grille6 { display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: repeat(3, 99mm); }
+  .page.cartes6 { padding: 0; }
+  .quete { border: 0.25mm dashed #94a3b8; padding: 5mm 6mm 4mm; display: flex; flex-direction: column; overflow: hidden; }
+  .quete .bandeau { color: #fff; margin: -5mm -6mm 3mm; padding: 2.6mm 6mm; display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 8.5pt; letter-spacing: .04em; text-transform: uppercase; }
+  .quete .titre { font-size: 12.5pt; font-weight: 800; line-height: 1.15; margin-bottom: 1mm; }
+  .quete .accroche { font-size: 8.8pt; color: var(--doux); margin-bottom: 2.5mm; }
+  .quete .etapes { display: grid; gap: 1.8mm; font-size: 9.6pt; }
+  .quete .etapes div { display: grid; grid-template-columns: 6.5mm 1fr; align-items: start; }
+  .quete .etapes b { font-size: 9pt; display: inline-grid; place-items: center; width: 5mm; height: 5mm; border-radius: 50%; color: #fff; }
+  .quete .recompense { margin-top: auto; border-top: 0.4mm solid var(--trait); padding-top: 1.8mm; font-size: 8pt; color: #334155; }
+  .quete.regle-quetes .etapes { font-size: 8.8pt; gap: 1.4mm; }
 
   /* Jetons */
   .jetons { display: grid; grid-template-columns: repeat(13, 13mm); grid-auto-rows: 13mm; gap: 1.2mm; justify-content: center; }
@@ -142,8 +157,9 @@
     <tr><td>Plateau d'équipe (A4 paysage)</td><td class="num">1 par équipe</td><td>6</td></tr>
     <tr><td>Feuille de marque</td><td class="num">1 par équipe</td><td>7</td></tr>
     <tr><td>Cartes Situation (6 par étape) et Imprévu (6), format A6</td><td class="num">36</td><td>8 – 16</td></tr>
-    <tr><td>Cartes réponse A, B, C</td><td class="num">3 par équipe</td><td>17 – 18</td></tr>
-    <tr><td>Jetons Contact, Erreur, Aide</td><td class="num">1 planche</td><td>19</td></tr>
+    <tr><td>Cartes Quête (1 par manche) et carte règle des quêtes</td><td class="num">6</td><td>17</td></tr>
+    <tr><td>Cartes réponse A, B, C</td><td class="num">3 par équipe</td><td>18 – 19</td></tr>
+    <tr><td>Jetons Contact, Erreur, Aide</td><td class="num">1 planche</td><td>20</td></tr>
   </table>
   <p style="margin-top:3mm">À prévoir en plus : un dé à six faces, des crayons, des ciseaux. Les jetons peuvent être remplacés par des pièces, des perles ou des trombones.</p>
   <div class="pied"><span>Funnelia · jeu de plateau · CC BY-SA 4.0</span><span>Entreprises et personnes fictives</span><span>1</span></div>
@@ -158,7 +174,7 @@
 
   <h2>Mise en place</h2>
   <ol>
-    <li>Posez le <b>plateau central</b> au milieu. Triez les cartes Situation par couleur (une pioche par étape) et mélangez chaque pioche. Mélangez les cartes Imprévu.</li>
+    <li>Posez le <b>plateau central</b> au milieu. Triez les cartes Situation par couleur (une pioche par étape) et mélangez chaque pioche. Mélangez les cartes Imprévu. Gardez les 5 cartes <b>Quête</b> à part, dans l'ordre des manches.</li>
     <li>Chaque équipe prend un <b>plateau d'équipe</b>, une <b>feuille de marque</b>, les <b>cartes A, B, C</b> et <b>2 jetons Aide</b>. Elle place <b>20 jetons Contact</b> dans la case « Inconnus ».</li>
     <li>Les jetons Erreur restent en réserve.</li>
   </ol>
@@ -197,7 +213,8 @@
     <tr><td><b style="color:var(--p5)">5. Fidélisation</b> <span style="color:var(--doux)">Client → Client fidèle</span></td><td>1 Imprévu, puis 4 situations Fidélisation. <b>À la fin</b>, chaque client qui n'est pas devenu fidèle lance le dé : sur 1 ou 2, il part chez un concurrent (case « Perdus »).</td><td>1 contact avance</td></tr>
   </table>
   <p style="margin-top:2mm"><b>Imprévu</b> : <span class="sym s-ok">✓</span> rapporte une bonne pratique, <span class="sym s-erreur">✗</span> une Erreur. Aucun contact ne bouge.</p>
-  <p><b>À la fin de chaque manche</b>, chaque équipe remplit la ligne de l'étape sur sa feuille de marque : contacts en entrée, contacts convertis, taux de conversion. L'animateur fait lire les taux à voix haute.</p>
+  <p><b>Quête de la manche</b> : au début de chaque manche, l'animateur pose et lit la carte Quête de l'étape (3 étapes). En fin de manche, chaque équipe valide ses étapes <b>dans l'ordre</b> (une étape ne compte que si les précédentes le sont) : 1 point par étape ; les 3 étapes rendent 1 jeton Aide (2 en main au maximum).</p>
+  <p><b>À la fin de chaque manche</b>, chaque équipe remplit la ligne de l'étape sur sa feuille de marque : contacts en entrée, contacts convertis, taux de conversion, étapes de quête. L'animateur fait lire les taux à voix haute.</p>
 
   <h2>Cinq erreurs au maximum</h2>
   <p>À la <b>cinquième Erreur</b>, le manager retire le dossier à l'équipe : ses contacts ne bougent plus jusqu'à la fin de la partie. Elle continue à répondre (et à marquer des bonnes pratiques) pour apprendre. L'éthique et la conformité ne se négocient pas.</p>
@@ -207,6 +224,7 @@
     <tr><td>Chaque <b>client fidèle</b> (reste 3 ans, CLV 90 000 €)</td><td class="num">+ 9 points</td></tr>
     <tr><td>Chaque <b>client conservé</b> non fidèle (reste 1 an, CLV 30 000 €)</td><td class="num">+ 3 points</td></tr>
     <tr><td>Chaque <b>bonne pratique</b> cochée</td><td class="num">+ 1 point</td></tr>
+    <tr><td>Chaque <b>étape de quête</b> validée</td><td class="num">+ 1 point</td></tr>
     <tr><td>Chaque <b>Erreur</b></td><td class="num">− 4 points</td></tr>
     <tr><td>Chaque <b>jeton Aide</b> dépensé</td><td class="num">− 3 points</td></tr>
   </table>
@@ -223,8 +241,8 @@
   <table>
     <tr><th style="width:24mm">Temps</th><th>Ce que fait l'animateur</th></tr>
     <tr><td>5 min</td><td>Présente le tunnel avec le plateau central. Fait placer les 20 contacts. Rappelle les 4 symboles et la règle du tunnel.</td></tr>
-    <tr><td>12 min</td><td><b>Manche 1.</b> 3 minutes de plan de visibilité, puis correction des pièges (fichier acheté : RGPD ; affichage et radio : hors cible). Fait calculer le coût par prospect. Puis 3 situations de salon.</td></tr>
-    <tr><td>4 × 8 min</td><td><b>Manches 2 à 5.</b> 1 Imprévu, 4 situations. À la fin de chaque manche, demande à chaque équipe son taux de conversion et le note au tableau.</td></tr>
+    <tr><td>12 min</td><td><b>Manche 1.</b> Lecture de la carte Quête, 3 minutes de plan de visibilité, puis correction des pièges (fichier acheté : RGPD ; affichage et radio : hors cible). Fait calculer le coût par prospect. Puis 3 situations de salon.</td></tr>
+    <tr><td>4 × 8 min</td><td><b>Manches 2 à 5.</b> Carte Quête, 1 Imprévu, 4 situations. À la fin de chaque manche, fait valider les étapes de quête et demande à chaque équipe son taux de conversion, qu'il note au tableau.</td></tr>
     <tr><td>3 min</td><td>Lancer de dé de la fidélisation, puis calcul des scores et de la CLV.</td></tr>
     <tr><td>15 min</td><td>Débriefing (questions ci-dessous).</td></tr>
   </table>
@@ -284,7 +302,7 @@
     <div>
       <b>Imprévus</b>
       <div class="pioche-imprevu" style="margin-top:1.5mm;height:44mm;border:0.6mm dashed var(--imprevu);border-radius:3mm;display:grid;place-items:center;font-weight:700;color:var(--imprevu)">Pioche Imprévu<br>(début des manches 2 à 5)</div>
-      <div style="margin-top:3mm;font-size:9pt"><b>5 erreurs</b> : le manager retire le dossier, vos contacts ne bougent plus.<br><b>Aide</b> (−3 points) : l'animateur vous montre une mauvaise réponse.<br><b>Score</b> : fidèle 9 · conservé 3 · ✓ 1 · erreur −4 · aide −3.</div>
+      <div style="margin-top:3mm;font-size:9pt"><b>5 erreurs</b> : le manager retire le dossier, vos contacts ne bougent plus.<br><b>Aide</b> (−3 points) : l'animateur vous montre une mauvaise réponse.<br><b>Quête</b> : 1 point par étape validée dans l'ordre ; 3 étapes = 1 Aide reprise.<br><b>Score</b> : fidèle 9 · conservé 3 · ✓ 1 · étape de quête 1 · erreur −4 · aide −3.</div>
     </div>
   </div>
 </section>
@@ -304,7 +322,7 @@
 </section>
 
 <!-- ============ 7. FEUILLE DE MARQUE ============ -->
-<section class="page">
+<section class="page feuille">
   <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="sur">Feuille de marque</div><div>Équipe : ____________________________</div></div>
   <h2 style="margin-top:3mm">Manche 1 · Plan de visibilité (5 000 € au maximum)</h2>
   <table class="marque" id="marque-canaux"></table>
@@ -313,20 +331,21 @@
 
   <h2>Le tunnel, manche par manche</h2>
   <table class="marque">
-    <tr><th>Étape</th><th>Contacts en entrée</th><th>Contacts convertis</th><th>Taux de conversion</th><th>Bonnes pratiques ✓</th><th>Erreurs ✗ ⚠</th></tr>
-    <tr><td><b style="color:var(--p1)">Prospection</b> <span style="color:var(--doux)">Inconnu → Prospect</span></td><td>20</td><td></td><td>—</td><td></td><td></td></tr>
-    <tr><td><b style="color:var(--p2)">Captation</b> <span style="color:var(--doux)">Prospect → Lead</span></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td><b style="color:var(--p3)">Qualification</b> <span style="color:var(--doux)">Lead → Opportunité</span></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td><b style="color:var(--p4)">Closing</b> <span style="color:var(--doux)">Opportunité → Client</span></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td><b style="color:var(--p5)">Fidélisation</b> <span style="color:var(--doux)">Client → Client fidèle</span></td><td></td><td></td><td></td><td></td><td></td></tr>
-    <tr><td>Imprévus</td><td colspan="3" style="color:var(--doux)">aucun contact ne bouge</td><td></td><td></td></tr>
+    <tr><th>Étape</th><th>Contacts en entrée</th><th>Contacts convertis</th><th>Taux de conversion</th><th>Bonnes pratiques ✓</th><th>Erreurs ✗ ⚠</th><th>Étapes de quête (0 à 3)</th></tr>
+    <tr><td><b style="color:var(--p1)">Prospection</b> <span style="color:var(--doux)">Inconnu → Prospect</span></td><td>20</td><td></td><td>—</td><td></td><td></td><td></td></tr>
+    <tr><td><b style="color:var(--p2)">Captation</b> <span style="color:var(--doux)">Prospect → Lead</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b style="color:var(--p3)">Qualification</b> <span style="color:var(--doux)">Lead → Opportunité</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b style="color:var(--p4)">Closing</b> <span style="color:var(--doux)">Opportunité → Client</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><b style="color:var(--p5)">Fidélisation</b> <span style="color:var(--doux)">Client → Client fidèle</span></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>Imprévus</td><td colspan="3" style="color:var(--doux)">aucun contact ne bouge</td><td></td><td></td><td style="color:var(--doux)">—</td></tr>
   </table>
 
   <h2>Fin de partie</h2>
-  <table class="marque">
+  <table class="marque fin-partie">
     <tr><td>Clients fidèles</td><td class="vide"></td><td>× 9 =</td><td class="vide"></td><td rowspan="2" style="font-size:8.5pt;color:var(--doux)">Lancer de dé : chaque client non fidèle part sur 1 ou 2.</td></tr>
     <tr><td>Clients conservés (non fidèles, restés après le dé)</td><td></td><td>× 3 =</td><td></td></tr>
     <tr><td>Bonnes pratiques (total)</td><td></td><td>× 1 =</td><td></td><td></td></tr>
+    <tr><td>Étapes de quête validées (total)</td><td></td><td>× 1 =</td><td></td><td></td></tr>
     <tr><td>Erreurs (total)</td><td></td><td>× −4 =</td><td></td><td></td></tr>
     <tr><td>Aides dépensées</td><td></td><td>× −3 =</td><td></td><td></td></tr>
     <tr><th colspan="3">Score</th><th></th><th></th></tr>
@@ -370,6 +389,15 @@ const MESSAGES = [
   { nom: "Jargon", texte: "« CRM SaaS multi-tenant, API REST et webhooks. »", effet: "0" },
   { nom: "Prix le plus bas", texte: "« Le logiciel le moins cher du marché. »", effet: "−1" }
 ];
+
+// Quêtes (une par manche), comme le journal de quêtes du jeu vidéo : 3 étapes validées dans l'ordre en fin de manche.
+const QUETES = {
+  p1: { titre: "Ouvrir le tunnel", accroche: "Préparer, aller au contact, puis faire du volume.", etapes: ["Plan de visibilité sans canal piège (aucune ✗ au plan).", "Au moins 1 bonne pratique ✓ au salon.", "Au moins 8 prospects à la fin de la manche."] },
+  p2: { titre: "Transformer l'intérêt", accroche: "Rappeler vite, rester juste, remplir le tunnel.", etapes: ["Faire avancer un premier lead (✓ ou ~).", "Aucune Erreur (✗ ou ⚠) pendant la manche, Imprévu compris.", "Au moins 6 leads à la fin de la manche."] },
+  p3: { titre: "Trier les leads sérieux", accroche: "Qualifier avant de vendre, sans pression.", etapes: ["Une première bonne pratique ✓ en Qualification.", "Aucun frein ⚠ pendant la manche.", "Au moins 3 opportunités à la fin de la manche."] },
+  p4: { titre: "Signer sans forcer", accroche: "Un client signé de force est un client perdu demain.", etapes: ["Signer un premier client (une ✓ en Closing).", "Aucune Erreur (✗ ou ⚠) pendant la manche, Imprévu compris.", "Au moins 2 clients à la fin de la manche."] },
+  p5: { titre: "Garder ses clients", accroche: "La vraie valeur se gagne après la signature.", etapes: ["Un premier client fidèle.", "Bonne réponse ✓ à l'Imprévu de la manche.", "Au plus 1 client parti au lancer de dé."] }
+};
 
 // Situations. r : [lettre, texte, résultat (ok | manque | erreur | frein), explication]
 const S = (titre, situation, r) => ({ titre, situation, r });
@@ -546,6 +574,7 @@ document.getElementById("plateau-zones").innerHTML = PHASES.map((p, i) => `
     <div class="regle">${p.nb}</div>
     <div class="regle"><b>✓</b> ${p.gain}</div>
     <div class="kpi">${p.kpi}</div>
+    <div class="regle"><b>◆ Quête</b> · ${QUETES[p.id].titre}</div>
     <div class="pioche">Pioche<br>${p.nom}</div>
     ${i < 4 ? `<span class="fleche" style="color:${PHASES[i + 1].couleur}"></span>` : ""}
   </div>`).join("");
@@ -583,6 +612,29 @@ for (let i = 0; i < cartes.length; i += 4) {
   conteneur.appendChild(el(`<section class="page cartes4"><div class="grille4">${cartes.slice(i, i + 4).map(carteHTML).join("")}</div></section>`));
   numPage++;
 }
+
+// Cartes Quête : 1 carte règle + 5 quêtes, 6 par page
+const carteRegleQuetes = `
+  <div class="quete regle-quetes">
+    <div class="bandeau" style="background:#4338ca"><span>Quêtes · règle</span><span>Q-0</span></div>
+    <div class="titre">Le journal de quêtes</div>
+    <div class="accroche">Comme dans le jeu vidéo, chaque manche est une quête en 3 étapes.</div>
+    <div class="etapes">
+      <div><span>1.</span><span>Au début de la manche, l'animateur pose la carte Quête de l'étape, face visible, sur le plateau central et la lit.</span></div>
+      <div><span>2.</span><span>À la fin de la manche, chaque équipe vérifie ses étapes <b style="all:unset;font-weight:800">dans l'ordre</b> : une étape ne compte que si les précédentes sont validées.</span></div>
+      <div><span>3.</span><span>Elle coche le nombre d'étapes validées (0 à 3) sur sa feuille de marque.</span></div>
+    </div>
+    <div class="recompense"><b>Récompenses :</b> 1 point par étape validée. Quête accomplie (3 étapes) : l'équipe reprend 1 jeton Aide (2 en main au maximum).</div>
+  </div>`;
+const queteHTML = (p, i) => `
+  <div class="quete">
+    <div class="bandeau" style="background:${p.couleur}"><span>Quête · Manche ${i + 1} · ${p.nom}</span><span>Q-${i + 1}</span></div>
+    <div class="titre">${QUETES[p.id].titre}</div>
+    <div class="accroche">${QUETES[p.id].accroche}</div>
+    <div class="etapes">${QUETES[p.id].etapes.map((t, k) => `<div><b style="background:${p.couleur}">${k + 1}</b><span>☐ ${t}</span></div>`).join("")}</div>
+    <div class="recompense"><b>Récompense :</b> 1 point par étape validée dans l'ordre ; quête accomplie : reprenez 1 jeton Aide.</div>
+  </div>`;
+conteneur.appendChild(el(`<section class="page cartes6"><div class="grille6">${carteRegleQuetes}${PHASES.map(queteHTML).join("")}</div></section>`));
 
 // Cartes réponse A, B, C : 5 équipes
 const reponses = [];

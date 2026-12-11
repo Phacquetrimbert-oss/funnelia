@@ -489,13 +489,14 @@ Chaque équipe est un commercial de Veltis. Elle commence avec **20 contacts inc
 | Feuille de marque (plan de visibilité, KPI manche par manche, score) | 1 par équipe |
 | Cartes Situation, 6 par étape (Prospection, Captation, Qualification, Closing, Fidélisation) | 30 |
 | Cartes Imprévu | 6 |
+| Cartes Quête (1 par manche) et carte règle des quêtes | 6 |
 | Cartes réponse A, B, C | 3 par équipe |
 | Jetons Contact | 20 par équipe |
 | Jetons Erreur | 25 |
 | Jetons Aide | 2 par équipe |
 | Dé à six faces, crayons | 1 dé |
 
-Tout est dans [plateau/funnelia-plateau.pdf](../plateau/funnelia-plateau.pdf) (19 pages).
+Tout est dans [plateau/funnelia-plateau.pdf](../plateau/funnelia-plateau.pdf) (20 pages).
 
 ### 8.3 Les rôles
 
@@ -592,6 +593,22 @@ Chaque équipe remplit la ligne de l'étape sur sa feuille de marque :
 
 L'animateur fait lire les taux à voix haute et les note au tableau (une colonne par étape, une ligne par équipe) : les **fuites du tunnel** deviennent visibles.
 
+### 8.9 bis Les cartes Quête
+
+Comme le journal de quêtes du jeu vidéo (5.12), chaque manche a sa **carte Quête** de 3 étapes. Au début de la manche, l'animateur la pose face visible sur le plateau central et la lit. À la fin de la manche, chaque équipe valide ses étapes **dans l'ordre** : une étape ne compte que si les précédentes sont validées. Elle note le nombre d'étapes validées (0 à 3) sur sa feuille de marque.
+
+| Manche | Quête | Étape 1 | Étape 2 | Étape 3 |
+|---|---|---|---|---|
+| 1 · Prospection | Ouvrir le tunnel | Plan de visibilité sans canal piège | Au moins 1 ✓ au salon | Au moins 8 prospects en fin de manche |
+| 2 · Captation | Transformer l'intérêt | Faire avancer un premier lead (✓ ou ~) | Aucune Erreur (✗ ou ⚠) dans la manche, Imprévu compris | Au moins 6 leads en fin de manche |
+| 3 · Qualification | Trier les leads sérieux | Une première ✓ en Qualification | Aucun frein ⚠ dans la manche | Au moins 3 opportunités en fin de manche |
+| 4 · Closing | Signer sans forcer | Signer un premier client (une ✓) | Aucune Erreur (✗ ou ⚠) dans la manche, Imprévu compris | Au moins 2 clients en fin de manche |
+| 5 · Fidélisation | Garder ses clients | Un premier client fidèle | ✓ à l'Imprévu de la manche | Au plus 1 client parti au lancer de dé |
+
+**Récompenses.** 1 point par étape validée (15 au maximum sur la partie). Quête accomplie (les 3 étapes) : l'équipe reprend 1 jeton Aide, sans dépasser 2 jetons en main. Une équipe bloquée par 5 Erreurs peut encore valider les étapes qui ne demandent pas de faire avancer des contacts.
+
+**Pourquoi des quêtes.** Les étapes suivent la même séquence que dans le jeu vidéo : se préparer, réussir un premier contact, puis faire du volume. Les étapes « aucune Erreur » et « aucun frein » récompensent la manière de vendre, pas seulement le résultat.
+
 ### 8.10 Cinq erreurs au maximum
 
 À la **5e Erreur**, le manager retire le dossier à l'équipe : **ses contacts ne bougent plus** jusqu'à la fin de la partie, y compris au lancer de dé (ses clients non fidèles sont alors tous conservés pour 1 an, sans possibilité de devenir fidèles). Elle continue à répondre et à marquer des bonnes pratiques, pour apprendre.
@@ -603,6 +620,7 @@ L'animateur fait lire les taux à voix haute et les note au tableau (une colonne
 | Chaque client fidèle (reste 3 ans, CLV 90 000 €) | +9 |
 | Chaque client conservé, non fidèle (reste 1 an, CLV 30 000 €) | +3 |
 | Chaque bonne pratique cochée (situations et imprévus) | +1 |
+| Chaque étape de quête validée (3 par manche au maximum) | +1 |
 | Chaque Erreur | −4 |
 | Chaque jeton Aide dépensé | −3 |
 

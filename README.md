@@ -35,7 +35,7 @@ Règles pour les joueurs : [REGLES-DU-JEU.md](REGLES-DU-JEU.md). Document de ré
 
 Le même tunnel se joue autour d'une table, en 45 à 60 minutes, pour 2 à 5 équipes et un animateur. Les équipes partent de 20 contacts inconnus ; à chaque manche, l'animateur lit des situations et toutes les équipes répondent en même temps (A, B ou C). Une bonne réponse fait avancer des contacts à l'étape suivante, seulement s'il en reste : le tunnel se vide par le haut. Mêmes étapes, mêmes couleurs, mêmes canaux, mêmes règles du métier que le jeu vidéo (5 erreurs au maximum, aides payantes, imprévus, CLV).
 
-- **Kit à imprimer (PDF, 19 pages)** : [plateau/funnelia-plateau.pdf](plateau/funnelia-plateau.pdf) : règles, fiche de l'animateur, plateau central A3, plateau d'équipe, feuille de marque avec les KPI, 36 cartes Situation et Imprévu, cartes réponse, jetons.
+- **Kit à imprimer (PDF, 20 pages)** : [plateau/funnelia-plateau.pdf](plateau/funnelia-plateau.pdf) : règles, fiche de l'animateur, plateau central A3, plateau d'équipe, feuille de marque avec les KPI, 36 cartes Situation et Imprévu, 6 cartes Quête, cartes réponse, jetons.
 - **Source** : [plateau/kit.html](plateau/kit.html) (cartes générées à partir des données en bas du fichier). Après une modification : `sh outils/imprimer-plateau.sh`.
 
 Formateurs : voir le [guide du formateur](docs/guide-formateur.md).
