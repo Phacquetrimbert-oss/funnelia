@@ -35,7 +35,7 @@ window.FUNNELIA_TEXTES.demo = {
       id: "briefing", duree: 25,
       titre: { fr: "Le briefing", en: "The briefing" },
       legendes: [
-        { a: 0, texte: { fr: "Chaque mission commence par un briefing court : la situation et un objectif chiffré.", en: "Each mission starts with a short briefing: the situation and a measurable goal." } },
+        { a: 0, texte: { fr: "Les objectifs de chaque mission : la situation et un objectif chiffré. En jeu, la directrice commerciale vous confie la mission et la touche B les rappelle.", en: "Each mission's goals: the situation and a measurable target. In the game, the sales director hands you the mission and the B key brings the goals back." } },
         { a: 10, texte: { fr: "Les détails restent à portée de main : critères de réussite et d'excellence, et le frein à la conversion à éviter.", en: "Details stay within reach: success and excellence criteria, and the conversion blocker to avoid." } }
       ]
     },
@@ -44,8 +44,8 @@ window.FUNNELIA_TEXTES.demo = {
       titre: { fr: "Prospection", en: "Prospecting" },
       legendes: [
         { a: 0, texte: { fr: "Mission 1 : faire passer des inconnus au stade de prospect.", en: "Mission 1: turn strangers into prospects." } },
-        { a: 5, texte: { fr: "D'abord, un plan de visibilité : les canaux où se trouve la cible, dans le budget.", en: "First, a visibility plan: the channels where the target is, within budget." } },
-        { a: 14, texte: { fr: "Un message centré sur le bénéfice client, puis on ouvre le salon.", en: "A message focused on customer benefit, then the trade show opens." } },
+        { a: 5, texte: { fr: "Pas de formulaire à remplir : on arrive directement sur le stand, le salon est ouvert.", en: "No form to fill in: you arrive straight at the stand, the show is open." } },
+        { a: 14, texte: { fr: "En haut à gauche, le journal de quêtes indique l'étape en cours et la suivante à débloquer.", en: "Top left, the quest journal shows the current step and the next one to unlock." } },
         { a: 20, texte: { fr: "Au salon, on lit le badge avant d'aborder : ce contact est dans la cible.", en: "At the show, read the badge before approaching: this contact is on target." } },
         { a: 27, texte: { fr: "Une question ouverte plutôt qu'un discours : le contact parle de son besoin.", en: "An open question rather than a pitch: the contact talks about their need." } },
         { a: 35, texte: { fr: "L'argument s'adapte à sa fonction : la confiance monte.", en: "The argument fits their role: trust goes up." } },

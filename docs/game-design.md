@@ -11,7 +11,7 @@ Trois boucles s'emboîtent, de la seconde à la séance.
 ```mermaid
 flowchart LR
   subgraph S["Séance (minutes)"]
-    A[Accueil : mission recommandée] --> B[Briefing : situation, objectif chiffré]
+    A[Accueil : mission recommandée] --> B[Mission confiée en jeu par la directrice commerciale]
     B --> M
     M --> R[Bilan : score, KPI, compétences, erreurs expliquées]
     R --> A
@@ -36,7 +36,8 @@ flowchart LR
 | **Réponses mélangées à chaque dialogue** | La bonne réponse n'est jamais à la même place : il faut lire, pas mémoriser une position. | Écoute et choix argumenté. |
 | **Trois niveaux de retour** : réussite, manque, erreur | Un manque (carte de visite sans prochaine étape) n'est pas une faute, une remise hors délégation en est une. | Nuance entre maladresse et faute professionnelle. |
 | **Jauge de confiance** du visiteur (mission 1) | Une accroche ouverte et un argument adapté à la fonction la font monter ; un discours générique la fait baisser. | Questionnement, argumentation par fonction (DG, DAF, DSI…). |
-| **Plan de visibilité sous budget** (mission 1) | Huit canaux avec coût, audience et part de cible ; certains sont des pièges (fichier acheté, radio grand public). | Ciblage, coût par visiteur, RGPD. |
+| **Salon sans formulaire** (mission 1) | La mission démarre au stand ; la campagne du marketing amène des visiteurs. Le joueur lit le badge, choisit qui aborder et comment conclure. | Ciblage par le badge, part des échanges dans la cible, taux échange → prospect. |
+| **Moins de menus** | Pas d'écran de briefing : la directrice commerciale confie la mission dans le monde 3D, le journal de quêtes guide, un collègue proche félicite à chaque étape ; touche B pour les objectifs. | Le joueur apprend en jouant, pas en lisant. |
 | **Lecture du badge au salon** (mission 1) | Le badge (fonction, effectif) dit si le visiteur est dans la cible avant même de parler. | Cible idéale (ICP), qualification. |
 | **Formulaire et appel à l'action** (mission 2) | Formulaire court ou long, contenus gradués ou « démo » seule : le joueur arbitre volume contre information. | Conversion visiteur → lead, maturité. |
 | **Délai de rappel** des demandes de démonstration (mission 2) | Une demande non rappelée à temps est perdue. | Réactivité commerciale (SLA). |

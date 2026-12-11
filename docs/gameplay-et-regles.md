@@ -47,7 +47,7 @@ Sommaire :
 
 | Phase | Ce qu'il apprend | Notions |
 |---|---|---|
-| Prospection | Choisir des canaux où se trouve la cible, qualifier un contact avant d'investir son temps, obtenir une prochaine étape datée | Cible idéale (ICP), coût par visiteur, RGPD, accroche ouverte, argumentation par fonction |
+| Prospection | Qualifier un contact à son badge avant d'investir son temps, adapter son argument, obtenir une prochaine étape datée | Cible idéale (ICP), part des échanges dans la cible, RGPD, accroche ouverte, argumentation par fonction |
 | Captation | Arbitrer volume contre qualité, nourrir chaque prospect selon sa maturité, rappeler vite ceux qui sont prêts | Formulaire, appel à l'action, signaux de comportement, délai de rappel (SLA), taux de conversion, coût par lead |
 | Qualification | Questionner avant de montrer, qualifier honnêtement, faire une démonstration ciblée | SPIN, BANT, scoring, lead sérieux (SQL), nurturing |
 | Closing | Dimensionner au juste besoin, traiter les objections, ne concéder que contre une contrepartie, relancer | Offre, SONCAS, délégation de remise, contrepartie, cycle de vente, CPA, panier moyen |
@@ -114,7 +114,7 @@ Trois boucles s'emboîtent, de la seconde à la séance.
 | **Mission** | une séance (20 à 30 min) | Accomplit la quête principale (des étapes qui se débloquent l'une après l'autre jusqu'à l'objectif chiffré) dans un temps simulé | Un bilan : score sur 100, étoiles, KPI réels de l'étape, compétences mobilisées, journal des décisions, « à retenir » |
 | **Progression** | plusieurs séances | Enchaîne les 4 étapes et la mission bonus, en profil terrain ou sédentaire, en exigence standard ou confirmé | Sa position dans le tunnel (0 à 100), la durée de vie projetée de ses clients (CLV), des badges, un classement, un certificat |
 
-**Le cycle d'une mission** : Accueil → Briefing (situation, objectif chiffré, critères) → Mission (observer → agir → retour) → Bilan → (mission réussie : briefing de l'étape suivante, automatiquement) ou Accueil.
+**Le cycle d'une mission** : Accueil → Mission, lancée directement dans la scène 3D (la directrice commerciale confie l'objectif, le journal de quêtes guide ; observer → agir → retour) → Bilan → (mission réussie : étape suivante, automatiquement) ou Accueil. Pas d'écran de briefing : la touche **B** affiche à tout moment les objectifs, consignes et critères.
 
 ---
 
@@ -140,6 +140,7 @@ Trois boucles s'emboîtent, de la seconde à la séance.
 | Parler, agir | E, Espace ou Entrée | Cliquer |
 | Choisir une réponse | Touches 1 à 9 | Cliquer |
 | Ouvrir le CRM | Tab | Bouton CRM |
+| Objectifs de la mission | B | Bouton du menu |
 | Tableau de bord · équipe · guide · plan · aide | K · O · G · P · H | Boutons du menu |
 | Accélérer le temps (×3) · couper le son | F · M | Bouton » |
 | Pause et menu | Échap | Bouton ☰ |
@@ -212,7 +213,7 @@ Cette progression fixe la **durée de vie projetée** de ses clients et donc leu
 
 ### 5.9 Le parcours enchaîné (option)
 
-Coché dans le profil, il relie les missions : chaque mission hérite du **dernier résultat** de l'étape précédente, pour le même profil et la même exigence. Le briefing affiche l'effet.
+Coché dans le profil, il relie les missions : chaque mission hérite du **dernier résultat** de l'étape précédente, pour le même profil et la même exigence. Un message au début de la mission annonce l'effet.
 
 | Mission | Étape précédente ratée | Étape précédente réussie avec 2 ou 3 étoiles |
 |---|---|---|
@@ -268,7 +269,7 @@ Inspiré des jeux d'aventure à quêtes, chaque mission est une **quête princip
 
 | Mission | Étapes de la quête principale (dans l'ordre) |
 |---|---|
-| 1 · Prospection | Construire le plan de visibilité → Mener un premier échange au stand → Obtenir un premier prospect qualifié (RDV fixé) → Obtenir 5 prospects qualifiés (7 en confirmé) → Atteindre 1 800 visiteurs sur le mois (2 000 en confirmé) |
+| 1 · Prospection | Lire un badge et aborder un visiteur de la cible → Obtenir un premier prospect qualifié (RDV fixé) → Obtenir 5 prospects qualifiés (7 en confirmé) |
 | 2 · Captation | Paramétrer le dispositif de conversion → Traiter un premier lead → Fixer un premier rendez-vous → Qualifier 8 leads (10 en confirmé) |
 | 3 · Qualification | Mener un premier appel de découverte → Identifier un lead sérieux (SQL) → Réussir une première démonstration → Réussir 2 démonstrations (3 en confirmé) |
 | 4 · Closing | Envoyer une première proposition → Mener une première soutenance → Signer un premier client → Signer 2 clients (3 en confirmé) |
@@ -282,53 +283,33 @@ Inspiré des jeux d'aventure à quêtes, chaque mission est une **quête princip
 
 ### Mission 1 · Prospection (Inconnu → Prospect)
 
-**Contexte.** Sandrine Morel vous confie le plan de visibilité du mois et la tenue du stand Veltis à la matinale « Solutions PME », au Forum Veltis.
+**Contexte.** Léa, au marketing, a mené la campagne du mois. Sandrine Morel vous confie la tenue du stand Veltis à la matinale « Solutions PME », au Forum Veltis. La mission démarre directement au stand : pas de formulaire à remplir avant de jouer.
 
 **Objectif.**
 
 | | Standard | Confirmé |
 |---|---|---|
-| Budget du plan de visibilité | 5 000 € | 4 500 € |
-| Visiteurs sur le mois (site et stand) | au moins 1 800 | au moins 2 000 |
-| Prospects qualifiés au salon | au moins 5 | au moins 7 |
+| Prospects qualifiés au salon (rendez-vous fixé) | au moins 5 | au moins 7 |
 | Visiteurs qui passent au stand | 14 | 16 |
 
-**Déroulé.**
+**Déroulé.** Salon de 9 h à 17 h : les visiteurs arrivent et repartent. Le joueur lit le **badge** en s'approchant (fonction, entreprise, effectif), puis aborde (touche E).
 
-1. **Plan de visibilité.** Répartir le budget entre 8 canaux et choisir un message de campagne.
+- Visiteur **dans la cible** (dirigeant, DAF, directeur commercial, DSI, responsable ADV d'une PME de 20 à 250 salariés) : accroche ouverte, argument adapté à sa fonction, scan du badge et rendez-vous daté. La **jauge de confiance** du visiteur monte ou baisse selon les réponses.
+- Visiteur **hors cible** (étudiant, artisan seul, fournisseur) : rester courtois et écourter.
 
-| Canal | Coût | Remarque |
-|---|---|---|
-| LinkedIn Ads ciblées | 2 400 € | Très ciblé (80 % dans la cible), mais cher |
-| Google Ads (recherche) | 1 800 € | Gros volume de visites, 60 % dans la cible |
-| Référencement naturel | 1 400 € | Bon compromis |
-| Social selling | 300 € | Peu cher, bien ciblé |
-| E-mailing aux contacts professionnels | 400 € | Peu cher, conforme (désinscription en un clic) |
-| Achat d'un fichier de 20 000 e-mails | 900 € | **Piège : non conforme au RGPD** (erreur) |
-| Affichage dans le métro | 3 200 € | **Piège : hors cible** (4 % dans la cible) |
-| Spot radio grand public | 3 800 € | **Piège : hors cible** (5 % dans la cible) |
+**Bonnes pratiques.** Lire le badge avant d'investir son temps ; question ouverte ; argument par fonction (DAF → trésorerie, DSI → intégration et sécurité…) ; rendez-vous daté.
 
-| Message | Effet |
-|---|---|
-| Bénéfice client (« vos commerciaux gagnent cinq heures par semaine ») | Le meilleur |
-| Preuve (« plus de 1 200 PME… ») | Bon |
-| Superlatif (« la meilleure solution ») | Flou |
-| Jargon technique | Flou |
-| Prix le plus bas | Faux et dévalorisant |
-
-2. **Salon (9 h – 17 h).** Les visiteurs arrivent et repartent. Le joueur lit le **badge** en s'approchant (fonction, entreprise, effectif), puis aborde (touche E).
-   - Visiteur **dans la cible** (dirigeant, DAF, directeur commercial, DSI, responsable ADV d'une PME de 20 à 250 salariés) : accroche ouverte, argument adapté à sa fonction, scan du badge et rendez-vous daté. La **jauge de confiance** du visiteur monte ou baisse selon les réponses.
-   - Visiteur **hors cible** (étudiant, artisan seul, fournisseur) : rester courtois et écourter.
-
-**Bonnes pratiques.** Canaux ciblés et conformes ; message orienté bénéfice ; lire le badge avant d'investir son temps ; question ouverte ; argument par fonction (DAF → trésorerie, DSI → intégration et sécurité…) ; rendez-vous daté.
-
-**Erreurs.** Canal non ciblé ou non conforme au RGPD ; information confidentielle divulguée ; temps perdu avec un visiteur hors cible ; vente forcée.
+**Erreurs.** Information confidentielle divulguée ; temps perdu avec un visiteur hors cible ; vente forcée.
 
 **Frein à éviter.** Aborder tout le monde avec une « offre spéciale salon » et vouloir vendre dès le premier contact.
 
-**Étoiles.** ★★★ coût par visiteur ≤ 3,40 € et au moins 62 % de visiteurs dans la cible · ★★ coût par visiteur ≤ 4,20 € · ★ objectif atteint.
+**Étoiles.** ★★★ au moins 60 % des échanges transformés en prospects et au moins 75 % des échanges avec des visiteurs de la cible · ★★ au moins 45 % des échanges transformés en prospects · ★ objectif atteint.
 
-**KPI du bilan.** Impressions · Visiteurs (≥ objectif) · Part de visiteurs dans la cible (≥ 62 %) · Coût par visiteur (≤ 3,40 € pour l'excellence) · Prospects qualifiés au salon (≥ objectif).
+**KPI du bilan.** Échanges menés au stand · Part des échanges dans la cible (≥ 75 % pour l'excellence) · Taux échange → prospect (≥ 60 % pour l'excellence) · Contacts tièdes, sans prochaine étape datée (≤ 1) · Prospects qualifiés au salon (≥ objectif).
+
+*Le plan de visibilité (canaux, budget, message) n'est plus joué dans le jeu vidéo : c'était une étape de formulaire avant même de jouer. Il reste dans le jeu de plateau (manche 1), où il se joue en équipe en 3 minutes.*
+
+---
 
 ### Mission 2 · Captation (Prospect → Lead)
 
@@ -452,9 +433,9 @@ Une demande de démonstration non rappelée à temps est **perdue** : le prospec
 
 | Étape | KPI | Calcul | Cible dans le jeu |
 |---|---|---|---|
-| Prospection | Coût par visiteur | Budget dépensé ÷ visiteurs | ≤ 3,40 € (excellence), ≤ 4,20 € (maîtrise) |
-| Prospection | Part de visiteurs dans la cible | Visiteurs dans la cible ÷ visiteurs | ≥ 62 % |
-| Prospection | Taux échange → prospect | Prospects qualifiés ÷ échanges menés | — |
+| Prospection | Part des échanges dans la cible | Échanges avec des visiteurs de la cible ÷ échanges menés | ≥ 75 % (excellence) |
+| Prospection | Taux échange → prospect | Prospects qualifiés ÷ échanges menés | ≥ 60 % (excellence), ≥ 45 % (maîtrise) |
+| Prospection | Contacts tièdes | Échanges conclus sans prochaine étape datée | ≤ 1 |
 | Captation | Taux de conversion visiteur → lead | Leads ÷ visiteurs du site | ≥ 2,5 % (excellence), ≥ 2 % (maîtrise) |
 | Captation | Coût par lead (CPL) | Coût des contenus ÷ leads | ≤ 60 € |
 | Captation | Délai de rappel | Temps moyen avant rappel d'une demande de démo | ≤ 2 h (standard), ≤ 1 h (confirmé) |
@@ -480,7 +461,7 @@ Sur l'accueil, chaque carte d'étape du tunnel affiche les KPI de l'étape en fa
 
 | Étape | KPI du tableau avant / après |
 |---|---|
-| Prospection | Prospects qualifiés · taux échange → prospect · part des contacts dans la cible (cible ≥ 62 %) · coût par visiteur (≤ 3,40 €) |
+| Prospection | Prospects qualifiés · taux échange → prospect · part des échanges dans la cible (≥ 75 %) · contacts tièdes, sans prochaine étape datée (≤ 1) |
 | Captation | Leads qualifiés · taux de conversion visiteur → lead (≥ 2,5 %) · coût par lead (≤ 60 €) · délai moyen de rappel (≤ 2 h) · rendez-vous obtenus |
 | Qualification | Taux de qualification (SQL ÷ leads traités) · fiabilité du scoring (100 %) · critères BANT connus par lead (≥ 3 / 4) · démonstrations réussies · taux lead → opportunité |
 | Closing | Taux de closing · chiffre d'affaires signé (ARR) · panier moyen · remise moyenne (≤ 10 %) · cycle de vente (≤ 45 jours) · coût d'acquisition client (≤ 600 €) |
@@ -716,7 +697,7 @@ L'équipe **Bleue** joue en standard. Elle part de 20 inconnus.
 | Jeu vidéo | Jeu de plateau |
 |---|---|
 | Contacts qui changent d'étape dans le CRM | Jetons Contact qui avancent case par case |
-| Plan de visibilité sous budget (mission 1) | Mêmes 8 canaux, mêmes 5 messages, même budget, mêmes pièges |
+| Campagne de visibilité (mission 1 : menée par le marketing, le joueur arrive au salon) | Plan de visibilité de la manche 1 : 8 canaux, 5 messages, budget, pièges (gardé dans le jeu de plateau, où il se joue en 3 minutes et en équipe) |
 | Dialogues à réponses mélangées | Cartes Situation à trois réponses, corrigé au bas de la carte |
 | Retours ✓, « à revoir », erreur | Symboles ✓, ~, ✗ |
 | Frein à la conversion (−6 au tunnel) | Symbole ⚠ : une Erreur et un contact perdu |

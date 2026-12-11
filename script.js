@@ -3190,7 +3190,7 @@ function majPanneau(force = false) {
   }
 }
 // Raccourcis du panneau : mêmes actions que les touches K, O, G, P, H
-const ACTIONS_RACCOURCIS = { k: () => ouvrirTableauDeBord(), o: () => ouvrirOrganigramme(), g: () => ouvrirGuide(), p: () => ouvrirPlan(), h: () => ouvrirAide() };
+const ACTIONS_RACCOURCIS = { b: () => ouvrirObjectifs(), k: () => ouvrirTableauDeBord(), o: () => ouvrirOrganigramme(), g: () => ouvrirGuide(), p: () => ouvrirPlan(), h: () => ouvrirAide() };
 document.querySelectorAll("[data-raccourci]").forEach(b => b.addEventListener("click", () => { if (jeu.mode !== "jeu") return; son("clic"); ACTIONS_RACCOURCIS[b.dataset.raccourci](); }));
 $("pm-contenu").addEventListener("pointerdown", () => { panneauPresse = true; });
 window.addEventListener("pointerup", () => { panneauPresse = false; });
@@ -4166,37 +4166,37 @@ const M1 = {
   id: "notoriete", phase: (EN ? "Prospecting" : "Prospection"), couleur: "#1e3a8a", texteCouleur: "#ffffff",
   transition: [(EN ? "Unknown" : "Inconnu"), "Prospect"],
   objectifTableau: (EN ? "Attract the target and spot qualified prospects" : "Attirer la cible et repérer des prospects qualifiés"),
-  activitesTableau: (EN ? "Targeted media plan, trade show, badge reading, booking meetings" : "Plan média ciblé, salon, lecture des badges, prise de rendez-vous"),
-  kpiTableau: (EN ? "Qualified prospects, conversation → prospect rate, cost per visitor" : "Prospects qualifiés, taux échange → prospect, coût par visiteur"),
+  activitesTableau: (EN ? "Trade show, badge reading, opening line, booking meetings" : "Salon, lecture des badges, accroche, prise de rendez-vous"),
+  kpiTableau: (EN ? "Qualified prospects, conversation → prospect rate, share of conversations on target" : "Prospects qualifiés, taux échange → prospect, part des échanges dans la cible"),
   reflexeRequin: (EN ? "Approaching everyone with a “trade-show special offer” and trying to sell at first contact: nobody becomes a prospect. To convert, read the badge, listen, and only invest time in contacts with a real need." : "Aborder tout le monde avec une « offre spéciale salon » et vouloir vendre dès le premier contact : personne ne devient prospect. Pour convertir, lisez le badge, écoutez et n'investissez votre temps que sur les contacts qui ont un vrai besoin."),
-  mode: { terrain: (EN ? "Trade show and media plan" : "Salon et plan média"), sedentaire: (EN ? "Trade show and media plan" : "Salon et plan média") },
+  mode: { terrain: (EN ? "Trade show" : "Salon"), sedentaire: (EN ? "Trade show" : "Salon") },
   titre: (EN ? "Turn strangers into qualified prospects" : "Transformer des inconnus en prospects qualifiés"),
-  contexte: (EN ? "Veltis occupies a three-level building on the Esplanade de La Défense (ground floor, levels 1 and 2). Sandrine Morel, your Sales Director, puts you in charge of this month's visibility plan and the Veltis stand at the “SME Solutions” breakfast event on Thursday, at the Veltis Forum: SME managers come up to the floor to discover the solutions on show. First stage of the funnel: fill the top of the funnel with the right prospects." : "Veltis occupe un immeuble de trois niveaux sur l'esplanade de La Défense (RDC, R+1, R+2). Sandrine Morel, votre directrice commerciale, vous confie le plan de visibilité du mois et la tenue du stand Veltis à la matinale « Solutions PME », jeudi, au Forum Veltis : des dirigeants de PME montent à l'étage pour découvrir les solutions exposées. Premier étage du tunnel : remplir le haut de l'entonnoir avec les bons prospects."),
-  objectifBusiness: (EN ? "Bring target prospects into the funnel, identified and committed to a next step. Key activities: targeted media plan, trade show, opening line, booking meetings. KPIs: qualified prospects, conversation → prospect conversion rate, cost per visitor." : "Faire entrer dans le tunnel des prospects de la cible, identifiés et engagés sur une prochaine étape. Activités clés : plan média ciblé, salon, accroche, prise de rendez-vous. Indicateurs : prospects qualifiés, taux de transformation échange → prospect, coût par visiteur."),
+  contexte: (EN ? "Veltis occupies a three-level building on the Esplanade de La Défense (ground floor, levels 1 and 2). Léa, in marketing, has run this month's campaign; Sandrine Morel, your Sales Director, puts you in charge of the Veltis stand at the “SME Solutions” breakfast event on Thursday, at the Veltis Forum: SME managers come up to the floor to discover the solutions on show. First stage of the funnel: fill the top of the funnel with the right prospects." : "Veltis occupe un immeuble de trois niveaux sur l'esplanade de La Défense (RDC, R+1, R+2). Léa, au marketing, a mené la campagne du mois ; Sandrine Morel, votre directrice commerciale, vous confie la tenue du stand Veltis à la matinale « Solutions PME », jeudi, au Forum Veltis : des dirigeants de PME montent à l'étage pour découvrir les solutions exposées. Premier étage du tunnel : remplir le haut de l'entonnoir avec les bons prospects."),
+  objectifBusiness: (EN ? "Bring target prospects into the funnel, identified and committed to a next step. Key activities: badge reading, opening line, argument suited to the role, booking meetings. KPIs: qualified prospects, conversation → prospect conversion rate, share of conversations on target." : "Faire entrer dans le tunnel des prospects de la cible, identifiés et engagés sur une prochaine étape. Activités clés : lecture du badge, accroche, argument adapté à la fonction, prise de rendez-vous. Indicateurs : prospects qualifiés, taux de transformation échange → prospect, part des échanges dans la cible."),
   params: {
-    standard: { budget: 5000, objectifVisiteurs: 1800, objectifContacts: 5, nbVisiteurs: 14 },
-    confirme: { budget: 4500, objectifVisiteurs: 2000, objectifContacts: 7, nbVisiteurs: 16 }
+    standard: { objectifContacts: 5, nbVisiteurs: 14 },
+    confirme: { objectifContacts: 7, nbVisiteurs: 16 }
   },
   periode: () => ({ debut: 3 * JOURNEE, fin: 3 * JOURNEE + 480, rythme: 2.2, affichage: "jour" }),
   depart: () => ({ x: 8.15, z: 1.9, angle: Math.PI }),
-  mission: p => (EN ? `Build a ${euros(p.budget)} visibility plan, then run the trade-show stand: at least ${nombre(p.objectifVisiteurs)} visitors over the month and ${p.objectifContacts} qualified prospects at the show.` : `Construisez un plan de visibilité de ${euros(p.budget)}, puis tenez le stand du salon : au moins ${nombre(p.objectifVisiteurs)} visiteurs sur le mois et ${p.objectifContacts} prospects qualifiés au salon.`),
+  mission: p => (EN ? `Run the Veltis trade-show stand and win at least ${p.objectifContacts} qualified prospects (meeting booked).` : `Tenez le stand Veltis du salon et obtenez au moins ${p.objectifContacts} prospects qualifiés (rendez-vous fixé).`),
   consignes: p => [
-    (EN ? `Visibility plan: split ${euros(p.budget)} across the channels and choose the campaign message. The stand (${euros(COUT_STAND)}) is already booked.` : `Plan de visibilité : répartissez ${euros(p.budget)} entre les leviers et choisissez le message de campagne. Le stand (${euros(COUT_STAND)}) est déjà réservé.`),
+    (EN ? "The show is open: marketing's campaign brings visitors to the stand all day long." : "Le salon est ouvert : la campagne du marketing amène des visiteurs au stand toute la journée."),
     (EN ? "Trade show (9 am to 5 pm): visitors come and go throughout the day. Read their badge as you approach, then talk to them (E key)." : "Salon (de 9 h à 17 h) : les visiteurs arrivent et repartent au fil de la journée. Lisez leur badge en vous approchant, puis abordez-les (touche E)."),
     (EN ? "With a target prospect: open question, argument suited to their role, then badge scan and meeting." : "Avec un prospect de la cible : accroche ouverte, argument adapté à sa fonction, puis scan du badge et rendez-vous."),
     (EN ? "With an out-of-target visitor: stay courteous and keep it short, your time is limited." : "Avec un visiteur hors cible : restez courtois et écourtez, votre temps est compté.")
   ],
-  profilNote: () => (EN ? "Mission shared by field and inside sales profiles: both take part in the visibility plan and in running trade shows." : "Mission commune aux profils terrain et sédentaire : les deux participent au plan de visibilité et à la tenue des salons."),
+  profilNote: () => (EN ? "Mission shared by field and inside sales profiles: both take part in running trade shows." : "Mission commune aux profils terrain et sédentaire : les deux participent à la tenue des salons."),
   criteres: p => [
-    (EN ? `Success: at least ${nombre(p.objectifVisiteurs)} visitors over the month and ${p.objectifContacts} qualified prospects at the show.` : `Réussite : au moins ${nombre(p.objectifVisiteurs)} visiteurs sur le mois et ${p.objectifContacts} prospects qualifiés au salon.`),
-    (EN ? "Excellence: cost per visitor ≤ €3.40 and at least 62% of visitors on target · Proficient: cost per visitor ≤ €4.20." : "Excellence : coût par visiteur ≤ 3,40 € et au moins 62 % de visiteurs dans la cible · Maîtrise : coût par visiteur ≤ 4,20 €."),
-    (EN ? "Errors: untargeted or GDPR-non-compliant channel, confidential information disclosed, time wasted with an out-of-target visitor, hard selling." : "Erreurs : canal non ciblé ou non conforme au RGPD, information confidentielle divulguée, temps perdu avec un visiteur hors cible, vente forcée.")
+    (EN ? `Success: at least ${p.objectifContacts} qualified prospects at the show.` : `Réussite : au moins ${p.objectifContacts} prospects qualifiés au salon.`),
+    (EN ? "Excellence: at least 60% of conversations turned into prospects and at least 75% of conversations with target visitors · Proficient: at least 45% of conversations turned into prospects." : "Excellence : au moins 60 % des échanges transformés en prospects et au moins 75 % des échanges avec des visiteurs de la cible · Maîtrise : au moins 45 % des échanges transformés en prospects."),
+    (EN ? "Errors: confidential information disclosed, time wasted with an out-of-target visitor, hard selling." : "Erreurs : information confidentielle divulguée, temps perdu avec un visiteur hors cible, vente forcée.")
   ],
-  aRetenir: (EN ? "The top of the funnel can be managed: channels where the target is, a message focused on customer benefit, and tracking of cost per visitor and share of qualified visitors. At a trade show, the badge is the first qualifying information: invest your time in the target, secure a dated next step, and politely keep the rest short. A prospect well targeted from the start is a future customer who will stay." : "Le haut du tunnel se pilote : des canaux où se trouve la cible, un message orienté bénéfice client, et un suivi du coût par visiteur et de la part de visiteurs qualifiés. Sur un salon, le badge est la première information de qualification : on investit son temps sur la cible, on obtient une prochaine étape datée, et on écourte poliment le reste. Un prospect bien ciblé dès le départ, c'est un futur client qui restera."),
-  conseilEchec: (EN ? "Favour targeted, low-cost channels (SEO, social selling, compliant emailing, keywords) and a message centred on customer benefit. At the show, read the badge before approaching and tailor your argument to the visitor's role." : "Privilégiez les canaux ciblés et peu coûteux (référencement, social selling, e-mailing conforme, mots-clés) et un message centré sur le bénéfice client. Au salon, lisez le badge avant d'aborder et adaptez votre argument à la fonction du visiteur."),
+  aRetenir: (EN ? "The top of the funnel can be managed. At a trade show, the badge is the first qualifying information: invest your time in the target, secure a dated next step, and politely keep the rest short. Track two ratios: the share of your conversations spent on the target, and the share turned into prospects. A prospect well targeted from the start is a future customer who will stay." : "Le haut du tunnel se pilote. Sur un salon, le badge est la première information de qualification : on investit son temps sur la cible, on obtient une prochaine étape datée, et on écourte poliment le reste. Deux ratios à suivre : la part de vos échanges consacrée à la cible, et la part transformée en prospects. Un prospect bien ciblé dès le départ, c'est un futur client qui restera."),
+  conseilEchec: (EN ? "Read the badge before approaching and invest your time in target visitors (companies with 20 to 250 employees, decision-makers and influencers). Tailor your argument to the visitor's role and always end with a dated next step." : "Lisez le badge avant d'aborder et investissez votre temps sur les visiteurs de la cible (entreprises de 20 à 250 salariés, décideurs et prescripteurs). Adaptez votre argument à la fonction du visiteur et terminez toujours par une prochaine étape datée."),
 
   demarrer(n, p) {
-    Object.assign(n, { p, plan: null, contacts: 0, tiedes: 0, rencontres: 0, echanges: [], visiteurs: [] });
+    Object.assign(n, { p, contacts: 0, tiedes: 0, rencontres: 0, rencontresCible: 0, echanges: [], visiteurs: [] });
     construireSalon();
     const ordre = melanger(VISITEURS_SALON.filter(v => v.type === "icp")).slice(0, p.nbVisiteurs - 5)
       .concat(VISITEURS_SALON.filter(v => v.type !== "icp"));
@@ -4217,7 +4217,10 @@ const M1 = {
       n.visiteurs.push(pnj);
     });
   },
-  auDemarrage(n) { ouvrirPlanMedia(n); },
+  auDemarrage(n) {
+    ouvrirPanneau((EN ? "SME Solutions breakfast · Veltis Forum" : "Matinale Solutions PME · Forum Veltis"), (EN ? "Veltis stand · Thursday 9 am to 5 pm" : "Stand Veltis · jeudi de 9 h à 17 h"));
+    message((EN ? "The show opens its doors. The first visitors are arriving." : "Le salon ouvre ses portes. Les premiers visiteurs arrivent."), "info");
+  },
 
   maj(n) {
     const t = jeu.minutes - jeu.debutMinutes;
@@ -4261,23 +4264,18 @@ const M1 = {
     hudJauge((EN ? "Qualified prospects at the show" : "Prospects qualifiés au salon"), (n.contacts / p.objectifContacts) * 100, `${n.contacts} / ${p.objectifContacts}`);
     const presents = n.visiteurs.filter(v => v.etat === "present").length;
     hudKpis([
-      { label: (EN ? "Media plan" : "Plan média"), valeur: n.plan ? euros(n.plan.cout) : (EN ? "to build" : "à construire") },
+      { label: (EN ? "Lukewarm contacts" : "Contacts tièdes"), valeur: `${n.tiedes}`, alerte: n.tiedes >= 2 },
       { label: (EN ? "Visitors at the stand" : "Visiteurs sur le stand"), valeur: `${presents}` },
       { label: (EN ? "Conversations" : "Échanges"), valeur: `${n.rencontres}` }
     ]);
   },
   panneau(n) {
     const p = n.p;
-    if (!n.plan) return (EN ? `<div class="pm-vide">The visibility plan is being prepared.</div>` : `<div class="pm-vide">Le plan de visibilité est en cours de préparation.</div>`);
     let h = (EN ? `<div class="pm-section">SME Solutions breakfast · Veltis Forum · Thursday</div>` : `<div class="pm-section">Matinale Solutions PME · Forum Veltis · jeudi</div>`);
     h += (EN ? `<div class="pm-note">Get closer to read the badge. Target: <strong>companies with 20 to 250 employees</strong>, decision-makers (managing director, CFO, sales director, CIO) and influencers (sales admin, office manager).</div>` : `<div class="pm-note">Approchez-vous pour lire le badge. Cible : <strong>entreprises de 20 à 250 salariés</strong>, décideurs (dirigeant, DAF, direction commerciale, DSI) et influenceurs (ADV, office manager).</div>`);
     h += (EN ? `<div class="fiche"><div class="fiche-entete"><span class="fiche-titre">Stand results</span></div>
       <div class="chips">${chip((EN ? `Qualified prospects ${n.contacts}/${p.objectifContacts}` : `Prospects qualifiés ${n.contacts}/${p.objectifContacts}`), n.contacts >= p.objectifContacts ? "ok" : "info")}${chip((EN ? `Lukewarm contacts ${n.tiedes}` : `Contacts tièdes ${n.tiedes}`), "neutre")}${chip((EN ? `Conversations ${n.rencontres}` : `Échanges ${n.rencontres}`), "neutre")}</div></div>` : `<div class="fiche"><div class="fiche-entete"><span class="fiche-titre">Résultats du stand</span></div>
       <div class="chips">${chip((EN ? `Qualified prospects ${n.contacts}/${p.objectifContacts}` : `Prospects qualifiés ${n.contacts}/${p.objectifContacts}`), n.contacts >= p.objectifContacts ? "ok" : "info")}${chip((EN ? `Lukewarm contacts ${n.tiedes}` : `Contacts tièdes ${n.tiedes}`), "neutre")}${chip((EN ? `Conversations ${n.rencontres}` : `Échanges ${n.rencontres}`), "neutre")}</div></div>`);
-    h += (EN ? `<div class="pm-section">Visibility plan · 4 weeks</div><div class="fiche">` : `<div class="pm-section">Plan de visibilité · 4 semaines</div><div class="fiche">`);
-    h += `<div class="chips">${n.plan.canaux.map(k => chip(CANAUX[k].nom, CANAUX[k].erreur ? "ko" : "")).join("")}</div>`;
-    h += (EN ? `<div class="fiche-ligne">Budget committed: <strong>${euros(n.plan.cout)}</strong> + stand ${euros(COUT_STAND)}</div>` : `<div class="fiche-ligne">Budget engagé : <strong>${euros(n.plan.cout)}</strong> + stand ${euros(COUT_STAND)}</div>`);
-    h += `<div class="fiche-citation">${echapper(MESSAGES_CAMPAGNE[n.plan.message].texte)}</div></div>`;
     if (n.echanges.length) {
       h += (EN ? `<div class="pm-section">Latest conversations</div>` : `<div class="pm-section">Derniers échanges</div>`);
       h += n.echanges.slice(-6).reverse().map(e => `<div class="fiche terminee"><div class="fiche-entete"><span class="fiche-titre">${echapper(e.nom)}</span>${chip(e.statut, e.type)}</div><div class="fiche-ligne">${echapper(e.detail)}</div></div>`).join("");
@@ -4286,132 +4284,35 @@ const M1 = {
   },
   commande() {},
   resultats(n) {
-    const plan = n.plan || { canaux: [], cout: 0, message: "benefice", alea: {} };
-    let impressions = IMPRESSIONS_SALON, visites = 0, visitesCible = 0;
-    plan.canaux.forEach(k => {
-      const c = CANAUX[k];
-      const coef = c.erreur ? 1 : MESSAGES_CAMPAGNE[plan.message].coef;
-      const v = c.visites * coef * (plan.alea[k] || 1);
-      impressions += c.impressions;
-      visites += v;
-      visitesCible += v * c.icp;
-    });
-    const visitesSalon = 120 + n.contacts * 30 + n.tiedes * 10;
-    visites += visitesSalon;
-    visitesCible += visitesSalon * 0.7;
-    const cout = plan.cout + COUT_STAND;
-    return { impressions, visiteurs: Math.round(visites), partCible: visites ? (visitesCible / visites) * 100 : 0, cout, cpv: visites ? cout / visites : Infinity };
+    const r = n.rencontres;
+    return {
+      rencontres: r,
+      partCible: r ? (n.rencontresCible || 0) / r * 100 : null,
+      txProspect: r ? n.contacts / r * 100 : null,
+      tiedes: n.tiedes
+    };
   },
   kpis(n) {
     const r = M1.resultats(n), p = n.p;
     return [
-      { nom: (EN ? "Impressions (campaign + show)" : "Impressions (campagne + salon)"), valeur: nombre(r.impressions), cible: "—", ok: null },
-      { nom: (EN ? "Visitors (website and stand)" : "Visiteurs (site et stand)"), valeur: nombre(r.visiteurs), cible: `≥ ${nombre(p.objectifVisiteurs)}`, ok: r.visiteurs >= p.objectifVisiteurs },
-      { nom: (EN ? "Share of on-target visitors" : "Part de visiteurs dans la cible"), valeur: pourcent(r.partCible), cible: "≥ 62 %", ok: r.partCible >= 62 },
-      { nom: (EN ? "Cost per visitor" : "Coût par visiteur"), valeur: Number.isFinite(r.cpv) ? eurosPrecis(r.cpv) : "—", cible: (EN ? "≤ €3.40 for Excellence" : "≤ 3,40 € pour Excellence"), ok: r.cpv <= 3.4 },
+      { nom: (EN ? "Conversations held at the stand" : "Échanges menés au stand"), valeur: nombre(r.rencontres), cible: "—", ok: null },
+      { nom: (EN ? "Share of conversations on target" : "Part des échanges dans la cible"), valeur: r.partCible === null ? "—" : pourcent(r.partCible), cible: (EN ? "≥ 75% for Excellence" : "≥ 75 % pour Excellence"), ok: r.partCible !== null && r.partCible >= 75 },
+      { nom: (EN ? "Conversation → prospect rate" : "Taux échange → prospect"), valeur: r.txProspect === null ? "—" : pourcent(r.txProspect), cible: (EN ? "≥ 60% for Excellence" : "≥ 60 % pour Excellence"), ok: r.txProspect !== null && r.txProspect >= 60 },
+      { nom: (EN ? "Lukewarm contacts (no dated next step)" : "Contacts tièdes (sans prochaine étape datée)"), valeur: nombre(r.tiedes), cible: "≤ 1", ok: r.tiedes <= 1 },
       { nom: (EN ? "Qualified prospects at the show" : "Prospects qualifiés au salon"), valeur: `${n.contacts}`, cible: `≥ ${p.objectifContacts}`, ok: n.contacts >= p.objectifContacts }
     ];
   },
   finTemps(n) {
     const r = M1.resultats(n), p = n.p;
-    information((EN ? `End of the show. 4-week campaign results: ${nombre(r.visiteurs)} visitors.` : `Fin du salon. Bilan de la campagne sur 4 semaines : ${nombre(r.visiteurs)} visiteurs.`));
-    if (r.visiteurs >= p.objectifVisiteurs && n.contacts >= p.objectifContacts) {
-      const etoiles = r.cpv <= 3.4 && r.partCible >= 62 ? 3 : r.cpv <= 4.2 ? 2 : 1;
-      terminerNiveau(true, etoiles, (EN ? `Your plan and your trade show generated ${nombre(r.visiteurs)} visitors for ${euros(r.cout)} invested, and ${n.contacts} qualified prospects.` : `Votre plan et votre salon ont généré ${nombre(r.visiteurs)} visiteurs pour ${euros(r.cout)} investis, et ${n.contacts} prospects qualifiés.`));
+    information((EN ? `End of the show: ${r.rencontres} conversations held at the stand.` : `Fin du salon : ${r.rencontres} échanges menés au stand.`));
+    if (n.contacts >= p.objectifContacts) {
+      const etoiles = r.txProspect >= 60 && r.partCible >= 75 ? 3 : r.txProspect >= 45 ? 2 : 1;
+      terminerNiveau(true, etoiles, (EN ? `${n.contacts} qualified prospects out of ${r.rencontres} conversations (${pourcent(r.txProspect)}), ${pourcent(r.partCible)} of your conversations with target visitors.` : `${n.contacts} prospects qualifiés sur ${r.rencontres} échanges (${pourcent(r.txProspect)}), ${pourcent(r.partCible)} de vos échanges avec des visiteurs de la cible.`));
     } else {
-      const raisons = [];
-      if (r.visiteurs < p.objectifVisiteurs) raisons.push((EN ? `${nombre(r.visiteurs)} visitors against a target of ${nombre(p.objectifVisiteurs)}` : `${nombre(r.visiteurs)} visiteurs pour un objectif de ${nombre(p.objectifVisiteurs)}`));
-      if (n.contacts < p.objectifContacts) raisons.push((EN ? `${n.contacts} qualified prospects against a target of ${p.objectifContacts}` : `${n.contacts} prospects qualifiés pour un objectif de ${p.objectifContacts}`));
-      terminerNiveau(false, 0, (EN ? `Target not reached: ${raisons.join((EN ? " and " : " et "))}.` : `Objectif non atteint : ${raisons.join((EN ? " and " : " et "))}.`));
+      terminerNiveau(false, 0, (EN ? `Target not reached: ${n.contacts} qualified prospects against a target of ${p.objectifContacts}.` : `Objectif non atteint : ${n.contacts} prospects qualifiés pour un objectif de ${p.objectifContacts}.`));
     }
   }
 };
-
-function ouvrirPlanMedia(n) {
-  const p = n.p;
-  const cartes = Object.entries(CANAUX).map(([k, c]) => (EN ? `
-    <label class="choix-carte"><input type="checkbox" name="canal" value="${k}">
-      <span class="cc-corps"><span class="cc-titre">${c.nom}</span><span class="cc-detail">${c.detail}</span>
-      <span class="cc-chiffres">Cost <strong>${euros(c.cout)}</strong> · ${nombre(c.impressions)} impressions · ≈ ${nombre(c.visites)} visits · ${Math.round(c.icp * 100)}% on target</span></span>
-    </label>` : `
-    <label class="choix-carte"><input type="checkbox" name="canal" value="${k}">
-      <span class="cc-corps"><span class="cc-titre">${c.nom}</span><span class="cc-detail">${c.detail}</span>
-      <span class="cc-chiffres">Coût <strong>${euros(c.cout)}</strong> · ${nombre(c.impressions)} impressions · ≈ ${nombre(c.visites)} visites · ${Math.round(c.icp * 100)} % dans la cible</span></span>
-    </label>`)).join("");
-  const messages = Object.entries(MESSAGES_CAMPAGNE).map(([k, m]) => `
-    <label class="choix-carte"><input type="radio" name="message" value="${k}"><span class="cc-corps"><span class="cc-titre">${m.texte}</span></span></label>`).join("");
-  ouvrirFenetre({
-    titre: (EN ? "This month's visibility plan" : "Plan de visibilité du mois"),
-    sousTitre: (EN ? "Prospecting · budget, channels and campaign message" : "Prospection · budget, canaux et message de campagne"),
-    large: true,
-    fermable: false,
-    corps: (EN ? `
-      <p class="fen-intro">Campaign budget: <strong>${euros(p.budget)}</strong> over 4 weeks. The trade-show stand (${euros(COUT_STAND)}) has already been booked by management. Target: managing directors, finance, sales and IT departments of companies with 20 to 250 employees.</p>
-      <h4>Visibility channels</h4>
-      <div class="choix-grille">${cartes}</div>
-      <h4>Campaign message</h4>
-      <div class="choix-grille">${messages}</div>
-      <div class="budget">
-        <div class="budget-ligne"><span>Budget committed</span><strong id="budget-engage">€0 / ${euros(p.budget)}</strong></div>
-        <div class="jauge-fond"><div id="budget-barre" class="jauge-rempli"></div></div>
-        <p id="budget-alerte" class="alerte-texte cache">Budget exceeded: remove a channel.</p>
-        <p class="info-texte">Visits are average market estimates; they also depend on the quality of the message.</p>
-      </div>` : `
-      <p class="fen-intro">Budget de la campagne : <strong>${euros(p.budget)}</strong> sur 4 semaines. Le stand du salon (${euros(COUT_STAND)}) est déjà réservé par la direction. Cible : dirigeants, directions financières, commerciales et informatiques d'entreprises de 20 à 250 salariés.</p>
-      <h4>Leviers de visibilité</h4>
-      <div class="choix-grille">${cartes}</div>
-      <h4>Message de campagne</h4>
-      <div class="choix-grille">${messages}</div>
-      <div class="budget">
-        <div class="budget-ligne"><span>Budget engagé</span><strong id="budget-engage">0 € / ${euros(p.budget)}</strong></div>
-        <div class="jauge-fond"><div id="budget-barre" class="jauge-rempli"></div></div>
-        <p id="budget-alerte" class="alerte-texte cache">Budget dépassé : retirez un levier.</p>
-        <p class="info-texte">Les visites sont des estimations moyennes du marché ; elles dépendent aussi de la qualité du message.</p>
-      </div>`),
-    boutons: [{ label: (EN ? "Confirm the plan and open the show" : "Valider le plan et ouvrir le salon"), classe: "btn-principal", id: "btn-valider-plan", action: () => validerPlanMedia(n) }],
-    onOuverture: racine => {
-      lierCartesChoix(racine);
-      const maj = () => {
-        const cout = [...racine.querySelectorAll('input[name="canal"]:checked')].reduce((s, i) => s + CANAUX[i.value].cout, 0);
-        $("budget-engage").textContent = `${euros(cout)} / ${euros(p.budget)}`;
-        $("budget-barre").style.width = `${clamp((cout / p.budget) * 100, 0, 100)}%`;
-        $("budget-barre").style.background = cout > p.budget ? "#b91c1c" : "";
-        $("budget-alerte").classList.toggle("cache", cout <= p.budget);
-        const choixMessage = racine.querySelector('input[name="message"]:checked');
-        $("btn-valider-plan").disabled = cout > p.budget || cout === 0 || !choixMessage;
-      };
-      racine.addEventListener("change", maj);
-      maj();
-    }
-  });
-}
-
-function validerPlanMedia(n) {
-  const racine = $("fenetre-corps");
-  const canaux = [...racine.querySelectorAll('input[name="canal"]:checked')].map(i => i.value);
-  const choixMessage = racine.querySelector('input[name="message"]:checked').value;
-  const cout = canaux.reduce((s, k) => s + CANAUX[k].cout, 0);
-  const alea = {};
-  canaux.forEach(k => { alea[k] = 0.93 + tirage(`canal|${k}`) * 0.14; });
-  n.plan = { canaux, message: choixMessage, cout, alea };
-  fermerFenetre();
-  const cibles = canaux.filter(k => !CANAUX[k].erreur);
-  canaux.filter(k => CANAUX[k].erreur).forEach(k => {
-    const c = CANAUX[k];
-    if (c.erreur === "conformite") erreur((EN ? "Email list of unknown origin: prospecting not GDPR-compliant." : "Fichier d'e-mails d'origine inconnue : prospection non conforme au RGPD."), "conformite");
-    else erreur((EN ? `${c.nom}: mass-market channel, only ${Math.round(c.icp * 100)}% of visitors on target.` : `${c.nom} : canal grand public, ${Math.round(c.icp * 100)} % seulement de visiteurs dans la cible.`), "ciblage");
-  });
-  if (cibles.length) reussite((EN ? `Visibility plan: ${cibles.map(k => CANAUX[k].nom).join(", ")}.` : `Plan de visibilité : ${cibles.map(k => CANAUX[k].nom).join(", ")}.`), "ciblage", { silencieux: true, muet: true });
-  if (choixMessage === "benefice") reussite((EN ? "Campaign message focused on customer benefit." : "Message de campagne centré sur le bénéfice client."), "argumentation", { silencieux: true, muet: true });
-  else if (choixMessage === "preuve") reussite((EN ? "Message backed by verifiable social proof." : "Message appuyé sur une preuve sociale vérifiable."), "argumentation", { silencieux: true, muet: true });
-  else if (choixMessage === "prix") erreur((EN ? "False campaign message: Kordis CRM is cheaper (€19). A comparative claim must be accurate." : "Message de campagne faux : Kordis CRM est moins cher (19 €). Une allégation comparative doit être exacte."), "conformite");
-  else if (choixMessage === "jargon") manque((EN ? "Campaign message too technical: decision-makers don't click." : "Message de campagne trop technique : les décideurs ne cliquent pas."), "argumentation", true);
-  else manque((EN ? "Superlative message without proof: it barely convinces decision-makers." : "Message superlatif sans preuve : il convainc peu les décideurs."), "argumentation", true);
-  if (cout < n.p.budget * 0.6) concession((EN ? `Budget under-used (${euros(cout)} out of ${euros(n.p.budget)}).` : `Budget sous-utilisé (${euros(cout)} sur ${euros(n.p.budget)}).`), "organisation", true);
-  ouvrirPanneau((EN ? "SME Solutions breakfast · Veltis Forum" : "Matinale Solutions PME · Forum Veltis"), (EN ? "Veltis stand · Thursday 9 am to 5 pm" : "Stand Veltis · jeudi de 9 h à 17 h"));
-  message((EN ? "The show opens its doors. The first visitors are arriving." : "Le salon ouvre ses portes. Les premiers visiteurs arrivent."), "info");
-  if (limiteAtteinte()) return;
-}
 
 function aborderVisiteur(n, p) {
   if (p.etat !== "present") return;
@@ -4425,6 +4326,7 @@ function aborderVisiteur(n, p) {
     p.inter.actif = false;
     p.fige = false;
     n.rencontres++;
+    if (v.type === "icp") n.rencontresCible = (n.rencontresCible || 0) + 1;
     majEtiquette(p.etiquette, texteEtiquette, classe);
     n.echanges.push({ nom: `${v.nom} · ${v.entreprise}`, statut, type, detail });
     avancerTemps(temps);
@@ -6690,13 +6592,11 @@ function lancerImprevu(imp) {
 const etapeQuete = (titre, fait, progres = "") => ({ titre, fait: !!fait, progres });
 const progresQuete = (v, obj) => `${Math.min(v, obj)} / ${obj}`;
 M1.quetes = n => {
-  const p = n.p, visiteurs = M1.resultats(n).visiteurs;
+  const p = n.p;
   return [
-    etapeQuete((EN ? "Build the visibility plan" : "Construire le plan de visibilité"), n.plan),
-    etapeQuete((EN ? "Hold a first conversation at the stand" : "Mener un premier échange au stand"), n.rencontres >= 1),
+    etapeQuete((EN ? "Read a badge and approach a target visitor" : "Lire un badge et aborder un visiteur de la cible"), (n.rencontresCible || 0) >= 1),
     etapeQuete((EN ? "Win a first qualified prospect (meeting booked)" : "Obtenir un premier prospect qualifié (RDV fixé)"), n.contacts >= 1),
-    etapeQuete((EN ? `Win ${p.objectifContacts} qualified prospects` : `Obtenir ${p.objectifContacts} prospects qualifiés`), n.contacts >= p.objectifContacts, progresQuete(n.contacts, p.objectifContacts)),
-    etapeQuete((EN ? `Reach ${nombre(p.objectifVisiteurs)} visitors over the month` : `Atteindre ${nombre(p.objectifVisiteurs)} visiteurs sur le mois`), visiteurs >= p.objectifVisiteurs, `${nombre(visiteurs)} / ${nombre(p.objectifVisiteurs)}`)
+    etapeQuete((EN ? `Win ${p.objectifContacts} qualified prospects` : `Obtenir ${p.objectifContacts} prospects qualifiés`), n.contacts >= p.objectifContacts, progresQuete(n.contacts, p.objectifContacts))
   ];
 };
 M2.quetes = n => {
@@ -6740,6 +6640,21 @@ M5.quetes = n => {
 };
 
 const quete = { faits: 0, html: "" };
+const BRAVOS = EN ? ["Well done!", "Nice one, keep it up!", "That's how it's done.", "Great, on to the next step!"] : ["Bien joué !", "Joli, continue comme ça !", "C'est comme ça qu'on fait.", "Super, à l'étape suivante !"];
+// Un collègue proche réagit à voix haute ; la directrice commerciale salue la quête accomplie
+function feliciterQuete(derniere) {
+  if (derniere) {
+    const m = employe("manager");
+    if (m && m.mesh.visible && m.etage === joueur.etage) parler(m, (EN ? "Target reached, congratulations! Now aim for excellence." : "Objectif atteint, bravo ! Vise maintenant l'excellence."), 6);
+  }
+  let proche = null, dMin = 9;
+  employes.forEach(e => {
+    if (e.enEchange || e.etage !== joueur.etage || !e.mesh.visible) return;
+    const d = Math.hypot(e.mesh.position.x - joueur.x, e.mesh.position.z - joueur.z);
+    if (d < dMin) { dMin = d; proche = e; }
+  });
+  if (proche) parler(proche, BRAVOS[Math.floor(Math.random() * BRAVOS.length)], 4);
+}
 function reinitialiserQuete() { quete.faits = 0; quete.html = ""; const el = $("hud-quetes"); el.innerHTML = ""; el.classList.add("cache"); }
 // Nombre d'étapes accomplies dans l'ordre (une étape n'est validée que si les précédentes le sont)
 function etapesAccomplies(liste) { const i = liste.findIndex(e => !e.fait); return i < 0 ? liste.length : i; }
@@ -6755,6 +6670,7 @@ function majQuetes() {
       setTimeout(() => {
         if (jeu.mode === "bilan") return;
         message(derniere ? (EN ? `Main quest completed: ${titre}!` : `Quête principale accomplie : ${titre} !`) : (EN ? `Quest step completed: ${titre}` : `Étape de quête accomplie : ${titre}`), "quete", 3600);
+        feliciterQuete(derniere);
         son(derniere ? "victoire" : "badge");
       }, 400 + (k - quete.faits) * 900);
     }
@@ -7069,7 +6985,9 @@ function libelleHeritage(her) {
   return { aucun: (EN ? "no previous stage" : "sans étape précédente"), normal: (EN ? "normal" : "normal"), fragile: (EN ? "weakened" : "affaibli"), solide: (EN ? "strengthened" : "renforcé") }[her.niveau];
 }
 
-function lancerNiveau(i) {
+// Moins de menus : la mission démarre directement dans la scène 3D. L'écran de briefing ne sert
+// plus qu'à la démo commentée ; les objectifs restent consultables en jeu (touche B).
+function lancerNiveau(i, { briefing = demo.actif } = {}) {
   annulerSuiteAuto();
   reinitialiserQuete();
   enregistrerAbandon();
@@ -7133,6 +7051,7 @@ function lancerNiveau(i) {
   majBoutonDetails();
   jeu.mode = "briefing";
   $("hud").classList.remove("cache");
+  if (!briefing) { commencerNiveau(); return; }
   afficherEcran("ecran-briefing");
 }
 
@@ -7147,9 +7066,37 @@ function commencerNiveau() {
   // 60 premières secondes : une consigne à la fois. Le didacticiel suit l'animation d'étape ;
   // l'astuce « Tab » est portée par le didacticiel et le rappel des touches.
   const mission = jeu.def;
-  animerDebutEtape(jeu.def, jeu.niveauIndex, () => { if (jeu.def === mission) lancerDidacticiel(); });
+  animerDebutEtape(jeu.def, jeu.niveauIndex, () => { if (jeu.def === mission) { annonceManager(mission); lancerDidacticiel(); } });
   if (jeu.def.auDemarrage) jeu.def.auDemarrage(jeu.n);
   majPanneau(true);
+}
+
+// La directrice commerciale confie la mission (bulle au-dessus d'elle et message), avec l'héritage
+// du parcours enchaîné s'il y en a un : plus d'écran de briefing à lire avant de jouer.
+function annonceManager(def) {
+  if (demo.actif || jeu.def !== def) return;
+  const e = employe("manager");
+  const texte = def.mission(jeu.n.p || jeu.p);
+  if (e && e.mesh.visible && e.etage === joueur.etage) parler(e, (EN ? `Your mission: ${texte}` : `Ta mission : ${texte}`), 12);
+  message(`${COLLEGUES_DEF.manager.nom} : « ${texte} »`, "quete", 7000);
+  const her = jeu.heritage;
+  if (her && ["fragile", "solide"].includes(her.niveau)) setTimeout(() => { if (jeu.def === def && jeu.mode !== "bilan") message(her.niveau === "fragile" ? (EN ? "Linked funnel: the previous stage was missed, you start with less material." : "Parcours enchaîné : l'étape précédente a été manquée, vous partez avec moins de matière.") : (EN ? "Linked funnel: the previous stage was well done, you start with a head start." : "Parcours enchaîné : l'étape précédente a été bien menée, vous partez avec une longueur d'avance."), her.niveau === "fragile" ? "alerte" : "ok", 5000); }, 7600);
+}
+// Objectifs de la mission, consultables à tout moment (touche B ou menu) sans quitter la partie
+function ouvrirObjectifs() {
+  if (!jeu.def || !["jeu", "pause"].includes(jeu.mode)) return;
+  const def = jeu.def, p = jeu.n.p || jeu.p;
+  const liste = l => `<ul>${l.map(c => `<li>${echapper(c)}</li>`).join("")}</ul>`;
+  ouvrirFenetre({
+    titre: def.titre,
+    sousTitre: `${def.bonus ? "Bonus" : (EN ? `Stage ${jeu.niveauIndex + 1}` : `Étape ${jeu.niveauIndex + 1}`)} · ${def.transition.join(" → ")}`,
+    corps: `<p class="fen-intro"><strong>${echapper(def.mission(p))}</strong></p>${jeu.heritage ? texteHeritage(jeu.heritage) : ""}
+      <h3>${EN ? "How to play" : "Comment jouer"}</h3>${liste(def.consignes(p))}
+      <h3>${EN ? "Success and excellence" : "Réussite et excellence"}</h3>${liste(def.criteres(p))}
+      <p class="cc-detail">${echapper(def.contexte)}</p>`,
+    navigation: "document",
+    boutons: [{ label: T("Reprendre", "Resume"), classe: "btn-principal", action: fermerFenetre }]
+  });
 }
 
 function interrompreMission() {
@@ -7431,6 +7378,7 @@ $("case-enchaine").addEventListener("change", e => { resultats.enchaine = e.targ
 $("btn-son").addEventListener("click", basculerSon);
 $("btn-pause-equipe").addEventListener("click", () => ouvrirOrganigramme());
 $("btn-pause-kpi").addEventListener("click", () => ouvrirTableauDeBord());
+$("btn-pause-objectifs").addEventListener("click", () => ouvrirObjectifs());
 $("btn-kpi-accueil").addEventListener("click", () => ouvrirTableauDeBord());
 $("btn-avant-apres-accueil").addEventListener("click", () => ouvrirTableauDeBord("avantapres"));
 $("btn-guide-accueil").addEventListener("click", ouvrirGuide);
@@ -7607,6 +7555,7 @@ document.addEventListener("keydown", e => {
       if (cle === "h" && !e.repeat) { ouvrirAide(); return; }
       if (cle === "p" && !e.repeat) { ouvrirPlan(); return; }
       if (cle === "k" && !e.repeat) { ouvrirTableauDeBord(); return; }
+      if (cle === "b" && !e.repeat) { ouvrirObjectifs(); return; }
       clavierGrille(e, cle, $("ecran-pause"));
       return;
     case "briefing":
@@ -7629,6 +7578,7 @@ document.addEventListener("keydown", e => {
   if (cle === "o" && !e.repeat) { ouvrirOrganigramme(); return; }
   if (cle === "p" && !e.repeat) { ouvrirPlan(); return; }
   if (cle === "k" && !e.repeat) { ouvrirTableauDeBord(); return; }
+  if (cle === "b" && !e.repeat) { ouvrirObjectifs(); return; }
   if (cle === "h" && !e.repeat) { ouvrirAide(); return; }
   if (cle === "f" && !e.repeat) { basculerAcceleration(); return; }
   if (cle === "m" && !e.repeat) { basculerSon(); return; }
@@ -8037,6 +7987,7 @@ function ouvrirAide() {
       ${touche("Tab", T("Piloter le CRM au clavier", "Drive the CRM with the keyboard"))}
       ${touche("1 – 9 · ↑ ↓", T("Choisir une réponse en entretien", "Choose an answer in a conversation"))}
       ${touche("O", T("Équipe : qui fait quoi, où, et vos relations", "Team: who does what, where, and your relationships"))}
+      ${touche("B", T("Objectifs de la mission : consignes, critères de réussite et d'excellence", "Mission goals: instructions, success and excellence criteria"))}
       ${touche("K", T("Tableau de bord commercial : CA, prévisionnel, marge, rentabilité, comparaison avec l'équipe", "Sales dashboard: revenue, forecast, margin, profitability, team comparison"))}
       ${touche("P", T("Plan de l'immeuble : niveaux, lieux, destination, carnet d'adresses", "Building map: levels, places, destination, contacts book"))}
       ${touche(T("E devant un ascenseur", "E at a lift"), T("Appeler l'ascenseur, puis 0 · 1 · 2 ou ↑ ↓ et Entrée pour choisir l'étage", "Call the lift, then 0 · 1 · 2 or ↑ ↓ and Enter to choose the floor"))}
@@ -8331,9 +8282,6 @@ const ACTIONS_DEMO = {
   ],
   prospection: [
     [0, () => demoMission(0)],
-    ...["linkedin", "seo", "social", "emailing"].map((k, i) => [5 + i * 2, () => demoCliquer(demoCarte("canal", k), 500)]),
-    [14, () => demoCliquer(demoCarte("message", "benefice"), 500)],
-    [18, () => demoCliquer("#btn-valider-plan")],
     [21, () => {
       // Un visiteur de la cible arrive tout de suite au stand et reste jusqu'à la fin du chapitre
       const p = jeu.n.visiteurs.find(x => x.v.type === "icp" && x.etat === "attente");
@@ -8373,19 +8321,14 @@ const ACTIONS_DEMO = {
   ],
   bilan: [
     [0, () => {
-      // Une mission de prospection jouée jusqu'au bout : plan validé par le vrai calcul (dont un fichier
-      // d'e-mails acheté, erreur RGPD expliquée au bilan), objectif de prospects atteint au salon.
+      // Une mission de prospection jouée jusqu'au bout : objectif de prospects atteint au salon.
       afficherAccueil();
       lancerNiveau(0);
       afficherEcran(null);
       jeu.mode = "jeu";
-      ouvrirPlanMedia(jeu.n);
-      ["google", "seo", "fichier", "social", "emailing"].forEach(k => { const c = demoCarte("canal", k); if (c) c.querySelector("input").checked = true; });
-      const m = demoCarte("message", "benefice"); if (m) m.querySelector("input").checked = true;
-      validerPlanMedia(jeu.n);
       // Fin de journée : tous les visiteurs sont passés au stand ; durée = temps joué au chapitre « Prospection »
       jeu.n.visiteurs.forEach(p => { p.etat = "parti"; p.mesh.visible = false; });
-      Object.assign(jeu.n, { contacts: jeu.n.p.objectifContacts, rencontres: jeu.n.p.objectifContacts + 3, tiedes: 2 });
+      Object.assign(jeu.n, { contacts: jeu.n.p.objectifContacts, rencontres: jeu.n.p.objectifContacts + 3, rencontresCible: jeu.n.p.objectifContacts + 2, tiedes: 2 });
       jeu.dureeReelle = CHAPITRES_DEMO.find(c => c.id === "prospection").duree;
       jeu.minutes = jeu.finMinutes;
       jeu.def.finTemps(jeu.n);
@@ -11020,8 +10963,8 @@ const GROUPES_PERF = [
 const KPI_PERF = [
   { id: "prospects", g: 0, nom: (EN ? "Qualified prospects (meeting booked)" : "Prospects qualifiés (RDV fixé)"), unite: "nb", sens: 1 },
   { id: "txContactProspect", g: 0, nom: (EN ? "Conversation → prospect rate" : "Taux échange → prospect"), unite: "%", sens: 1 },
-  { id: "partCible", g: 0, nom: (EN ? "Share of contacts on target" : "Part des contacts dans la cible"), unite: "%", sens: 1, cible: 62 },
-  { id: "coutVisiteur", g: 0, nom: (EN ? "Cost per visitor" : "Coût par visiteur"), unite: "€", sens: -1, cible: 3.4, precis: true },
+  { id: "partCible", g: 0, nom: (EN ? "Share of conversations on target" : "Part des échanges dans la cible"), unite: "%", sens: 1, cible: 75 },
+  { id: "tiedes", g: 0, nom: (EN ? "Lukewarm contacts (no dated next step)" : "Contacts tièdes (sans prochaine étape datée)"), unite: "nb", sens: -1, cible: 1 },
   { id: "leads", g: 1, nom: (EN ? "Qualified leads" : "Leads qualifiés"), unite: "nb", sens: 1 },
   { id: "txVisiteurLead", g: 1, nom: (EN ? "Visitor → lead conversion rate" : "Taux de conversion visiteur → lead"), unite: "%", sens: 1, cible: 2.5, precis: true },
   { id: "cpl", g: 1, nom: (EN ? "Cost per lead (CPL)" : "Coût par lead (CPL)"), unite: "€", sens: -1, cible: 60 },
@@ -11050,7 +10993,7 @@ const KPI_PERF = [
 const KPI_PAR_ID = Object.fromEntries(KPI_PERF.map(k => [k.id, k]));
 // Libellés courts pour les cartes d'étape de l'accueil
 const KPI_COURTS = {
-  prospects: (EN ? "Qualified prospects" : "Prospects qualifiés"), txContactProspect: (EN ? "Conversation → prospect" : "Échange → prospect"), partCible: (EN ? "On target" : "Part dans la cible"), coutVisiteur: (EN ? "Cost per visitor" : "Coût par visiteur"),
+  prospects: (EN ? "Qualified prospects" : "Prospects qualifiés"), txContactProspect: (EN ? "Conversation → prospect" : "Échange → prospect"), partCible: (EN ? "Conversations on target" : "Échanges dans la cible"), tiedes: (EN ? "Lukewarm contacts" : "Contacts tièdes"),
   leads: (EN ? "Qualified leads" : "Leads qualifiés"), txVisiteurLead: (EN ? "Visitor → lead" : "Visiteur → lead"), cpl: (EN ? "Cost per lead" : "Coût par lead"), delaiRappel: (EN ? "Call-back time" : "Délai de rappel"), rdvCaptation: (EN ? "Meetings" : "Rendez-vous"),
   txQualification: (EN ? "Qualification rate" : "Taux de qualification"), fiabiliteScoring: (EN ? "Scoring reliability" : "Fiabilité du scoring"), bant: (EN ? "BANT per lead" : "BANT par lead"), demos: (EN ? "Successful demos" : "Démos réussies"), txLeadOpportunite: (EN ? "Lead → opportunity" : "Lead → opportunité"),
   txClosing: (EN ? "Closing rate" : "Taux de closing"), caSigne: (EN ? "Revenue signed" : "CA signé"), panier: (EN ? "Average deal" : "Panier moyen"), remise: (EN ? "Average discount" : "Remise moyenne"), cycle: (EN ? "Sales cycle" : "Cycle de vente"), cpa: (EN ? "Acquisition cost" : "Coût d'acquisition"),
@@ -11076,7 +11019,7 @@ function mesuresMission(i, n) {
   const fini = v => (Number.isFinite(v) ? v : null);
   if (i === 0) {
     const r = M1.resultats(n);
-    return { prospects: n.contacts, txContactProspect: ratio(n.contacts, n.rencontres), partCible: fini(r.partCible), coutVisiteur: fini(r.cpv) };
+    return { prospects: n.contacts, txContactProspect: r.txProspect, partCible: r.partCible, tiedes: n.tiedes };
   }
   if (i === 1) {
     const r = M2.calculs(n);

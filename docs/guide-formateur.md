@@ -26,7 +26,7 @@ Pour faire sentir que les étapes du tunnel dépendent les unes des autres, coch
 | 4. Closing | une opportunité de moins | +10 de confiance pour chaque client |
 | Bonus. Fidélisation | santé des comptes −8 | santé des comptes +6 |
 
-Le briefing explique l'effet au joueur, et la colonne « Parcours enchaîné » de l'export CSV indique s'il a joué la mission affaiblie, renforcée ou normale. Question de débriefing : *qu'est-ce que votre étape ratée a coûté à la suivante ?*
+Un message au début de la mission explique l'effet au joueur, et la colonne « Parcours enchaîné » de l'export CSV indique s'il a joué la mission affaiblie, renforcée ou normale. Question de débriefing : *qu'est-ce que votre étape ratée a coûté à la suivante ?*
 
 ## Format court : le jeu de plateau
 
@@ -51,13 +51,13 @@ La première mission inclut un court didacticiel. Le bouton « Comment ça march
 
 | Mission | Compétences | Erreurs typiques relevées par le jeu |
 |---|---|---|
-| 1. Prospection (Inconnu → Prospect) | Choisir des canaux où se trouve la cible, message orienté bénéfice client, qualifier un visiteur à son badge, obtenir une prochaine étape datée. | Canal non ciblé ou non conforme au RGPD, information confidentielle divulguée, temps perdu hors cible, vente forcée. |
+| 1. Prospection (Inconnu → Prospect) | Qualifier un visiteur à son badge, adapter son argument à sa fonction, obtenir une prochaine étape datée. | Information confidentielle divulguée, temps perdu hors cible, vente forcée. |
 | 2. Captation (Prospect → Lead) | Arbitrer entre volume et qualité d'un formulaire, proposer le bon contenu selon la maturité, rappeler vite les demandes de démonstration. | Contact hors cible traité comme un prospect, disqualification à tort, démonstration non rappelée à temps, appel commercial prématuré. |
 | 3. Qualification (Lead → Opportunité) | Découverte structurée (SPIN puis BANT), scoring honnête, démonstration limitée à ce qui répond au besoin. | Lead sérieux écarté, démonstration pour un lead sans projet, démonstration qui ignore le besoin, contournement mensonger d'un standard. |
 | 4. Closing (Opportunité → Client) | Dimensionner l'offre, argumenter selon la motivation d'achat (SONCAS), traiter les objections, ne concéder que contre une contrepartie, relancer avec valeur ajoutée. | Offre mal dimensionnée, remise hors délégation, dénigrement ou fausse information, fausse urgence, relance oubliée. |
 | Bonus. Fidélisation (Client → Client fidèle) | Piloter la santé des comptes, préparer les renouvellements, mesurer la satisfaction sans biais, obtenir des recommandations. | Incident ignoré, vente additionnelle sur un compte fragile, enquête biaisée, pression au renouvellement, client perdu. |
 
-Le briefing de chaque mission (bouton « Détails ») affiche les critères exacts de réussite, de maîtrise et d'excellence.
+Les missions démarrent directement en jeu (plus d'écran de briefing) : la touche **B** affiche les critères exacts de réussite, de maîtrise et d'excellence. Le plan de visibilité n'existe plus dans le jeu vidéo ; il reste dans le jeu de plateau (manche 1).
 
 ## Débriefing : questions utiles
 

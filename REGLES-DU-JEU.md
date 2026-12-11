@@ -20,13 +20,13 @@ Sur l'écran d'accueil, choisissez :
   - **sédentaire** : vous travaillez depuis votre poste, en visio et au téléphone (plus rapide, mais une démonstration en visio se limite à 3 modules) ;
 - **votre niveau d'exigence** : **standard**, ou **confirmé** (objectifs plus élevés, moins de temps).
 
-Chaque mission commence par un **briefing** : la situation, l'objectif et les critères de réussite (bouton « Détails »).
+Pas d'écran à lire avant de jouer : la mission **démarre directement** dans les bureaux de Veltis. Votre directrice commerciale, Sandrine Morel, vous la confie de vive voix, et le **journal de quêtes** (en haut à gauche) vous guide étape par étape. La touche **B** rappelle à tout moment les objectifs, les consignes et les critères de réussite.
 
 ## Les missions
 
 | Mission | Étape | Votre objectif (niveau standard) |
 |---|---|---|
-| **1. Prospection** | Inconnu → Prospect | Répartir un budget de 5 000 € entre des canaux de visibilité, puis tenir un stand de salon. Atteindre au moins 1 800 visiteurs sur le mois et 5 prospects qualifiés au salon. |
+| **1. Prospection** | Inconnu → Prospect | Tenir le stand Veltis d'un salon (la campagne du marketing amène les visiteurs) et obtenir au moins 5 prospects qualifiés, avec un rendez-vous fixé. |
 | **2. Captation** | Prospect → Lead | Régler le formulaire et l'appel à l'action du site, puis qualifier au moins 8 leads entrants d'ici jeudi soir, en rappelant chaque demande de démonstration dans les 2 heures ouvrées. |
 | **3. Qualification** | Lead → Opportunité | Interroger vos leads (méthodes SPIN et BANT), écarter ceux qui n'ont pas de projet, et réussir au moins 2 démonstrations avec des leads sérieux d'ici mercredi soir. |
 | **4. Closing** | Opportunité → Client | Signer au moins 2 contrats sur 3 opportunités en huit jours ouvrés, sans dépasser votre délégation de remise. |
@@ -34,7 +34,7 @@ Chaque mission commence par un **briefing** : la situation, l'objectif et les cr
 
 ### Conseils par mission
 
-- **Prospection** : choisissez des canaux où se trouve votre cible. Attention aux pièges (fichier d'adresses acheté = non conforme au RGPD, radio grand public = hors cible). Au salon, **lisez le badge** du visiteur (fonction, taille de l'entreprise) avant de lui parler, posez une question ouverte et adaptez votre argument à sa fonction. Obtenez toujours une **prochaine étape datée**.
+- **Prospection** : au salon, **lisez le badge** du visiteur (fonction, taille de l'entreprise) avant de lui parler, posez une question ouverte et adaptez votre argument à sa fonction. Obtenez toujours une **prochaine étape datée**.
 - **Captation** : un formulaire court rapporte plus de contacts, un formulaire long donne plus d'informations. Proposez le bon contenu selon la maturité du contact. **Rappelez vite** les demandes de démonstration : passé le délai, elles sont perdues.
 - **Qualification** : posez les bonnes questions avant de montrer le produit. Une démonstration doit répondre au besoin du client, pas tout montrer. N'écartez pas un lead sérieux, et ne faites pas de démo à un lead sans projet.
 - **Closing** : dimensionnez l'offre au juste besoin. Une remise de plus de **10 %** demande l'accord du manager. **Ne concédez une remise qu'en échange d'une contrepartie.** Relancez les clients en réflexion avant l'échéance, sinon le concurrent signe.
@@ -48,7 +48,7 @@ Dans votre profil (lien « Modifier » sur l'accueil), cochez **« Parcours ench
 - **Étape précédente réussie avec 2 ou 3 étoiles** : un petit avantage (contacts en plus, clients plus confiants ou en meilleure santé).
 - Sinon, la mission démarre normalement.
 
-Le briefing vous indique ce dont vous héritez. Ce qu'on rate en amont se paie en aval.
+Au début de la mission, un message vous indique ce dont vous héritez. Ce qu'on rate en amont se paie en aval.
 
 ## Les quêtes
 
@@ -62,7 +62,7 @@ L'étape suivante ne se dévoile qu'une fois la précédente accomplie, avec un 
 
 | Mission | Étapes de la quête principale (dans l'ordre) |
 |---|---|
-| 1 · Prospection | Construire le plan de visibilité → Mener un premier échange au stand → Obtenir un premier prospect qualifié (RDV fixé) → Obtenir 5 prospects qualifiés (7 en confirmé) → Atteindre 1 800 visiteurs sur le mois (2 000 en confirmé) |
+| 1 · Prospection | Lire un badge et aborder un visiteur de la cible → Obtenir un premier prospect qualifié (RDV fixé) → Obtenir 5 prospects qualifiés (7 en confirmé) |
 | 2 · Captation | Paramétrer le dispositif de conversion → Traiter un premier lead → Fixer un premier rendez-vous → Qualifier 8 leads (10 en confirmé) |
 | 3 · Qualification | Mener un premier appel de découverte → Identifier un lead sérieux (SQL) → Réussir une première démonstration → Réussir 2 démonstrations (3 en confirmé) |
 | 4 · Closing | Envoyer une première proposition → Mener une première soutenance → Signer un premier client → Signer 2 clients (3 en confirmé) |
@@ -129,7 +129,7 @@ Sur l'accueil, **chaque étape du tunnel affiche ses KPI en face** : la dernièr
 
 | Étape | KPI du tableau avant / après |
 |---|---|
-| Prospection | Prospects qualifiés · taux échange → prospect · part des contacts dans la cible (cible ≥ 62 %) · coût par visiteur (≤ 3,40 €) |
+| Prospection | Prospects qualifiés · taux échange → prospect · part des échanges dans la cible (≥ 75 %) · contacts tièdes, sans prochaine étape datée (≤ 1) |
 | Captation | Leads qualifiés · taux de conversion visiteur → lead (≥ 2,5 %) · coût par lead (≤ 60 €) · délai moyen de rappel (≤ 2 h) · rendez-vous obtenus |
 | Qualification | Taux de qualification (SQL ÷ leads traités) · fiabilité du scoring (100 %) · critères BANT connus par lead (≥ 3 / 4) · démonstrations réussies · taux lead → opportunité |
 | Closing | Taux de closing · chiffre d'affaires signé (ARR) · panier moyen · remise moyenne (≤ 10 %) · cycle de vente (≤ 45 jours) · coût d'acquisition client (≤ 600 €) |
@@ -145,6 +145,7 @@ Sur l'accueil, **chaque étape du tunnel affiche ses KPI en face** : la dernièr
 | Parler, agir | E, Espace ou Entrée |
 | Choisir une réponse | Touches 1 à 9 |
 | Ouvrir le CRM | Tab |
+| Objectifs de la mission | B |
 | Tableau de bord · équipe · guide · plan · aide | K · O · G · P · H |
 | Accélérer le temps · couper le son | F · M |
 | Pause et menu | Échap |
