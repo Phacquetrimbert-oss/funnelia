@@ -186,10 +186,16 @@ input, select, textarea { -webkit-user-select: text; user-select: text; font: in
 .btn-icone:hover { background: var(--surface); }
 .btn-icone.actif { background: var(--couleur-niveau); color: var(--texte-niveau); }
 .btn-icone.coupe { opacity: 0.4; }
-/* Rappel des touches utiles : discret, masqué après la première mission */
-.rappel-touches { position: fixed; right: 14px; bottom: 14px; display: flex; gap: 12px; z-index: 3; pointer-events: none; font-size: 12px; font-weight: 600; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+/* Barre des touches en bas de l'écran, visible pendant le déplacement */
+.rappel-touches { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); display: none; gap: 14px; align-items: center; z-index: 3; pointer-events: none; font-size: 12.5px; font-weight: 600; color: #fff; background: rgba(15, 23, 42, 0.72); padding: 6px 14px; border-radius: 999px; white-space: nowrap; backdrop-filter: blur(4px); }
+body.mode-jeu .rappel-touches:not(.cache) { display: flex; }
+.rappel-touches span { display: inline-flex; align-items: center; gap: 3px; }
 .rappel-touches kbd { text-shadow: none; }
-body.avec-panneau .rappel-touches { display: none; }
+.rappel-touches .rt-action { color: #fdba74; }
+.rappel-touches { left: calc(50% + 120px); }
+body.avec-panneau .rappel-touches { left: calc(125px + (100vw - var(--largeur-panneau) - 14px) / 2); }
+body.mode-jeu .indice { bottom: 54px; }
+@media (pointer: coarse), (max-width: 900px) { .rappel-touches, body.mode-jeu .rappel-touches:not(.cache) { display: none; } body.mode-jeu .indice { bottom: 24px; } }
 .btn-mini { min-width: 28px; height: 28px; box-shadow: none; border: 1px solid var(--bord); font-size: 12px; padding: 0 8px; }
 
 /* ===== Indice et messages ===== */

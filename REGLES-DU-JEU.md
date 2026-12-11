@@ -144,15 +144,17 @@ Sur l'accueil, **chaque étape du tunnel affiche ses KPI en face** : la dernièr
 
 | Action | Clavier |
 |---|---|
-| Se déplacer | Z Q S D, W A S D ou flèches |
+| Se déplacer | Flèches ↑ ↓ ← → (ou Z Q S D, W A S D) |
 | Regarder | Souris (cliquer dans la scène) |
-| Parler, agir | E, Espace ou Entrée |
+| Interagir (parler, agir) | Entrée (ou E, Espace) |
 | Choisir une réponse | Touches 1 à 9 |
 | Ouvrir le CRM | Tab |
 | Objectifs de la mission | B |
 | Tableau de bord · équipe · guide · plan · aide | K · O · G · P · H |
 | Accélérer le temps · couper le son | F · M |
 | Pause et menu | Échap |
+
+Pendant le déplacement, une barre en bas de l'écran rappelle les touches : flèches pour se déplacer, **Entrée pour interagir** (en orange), Tab pour le CRM, P pour le plan, H pour l'aide. Devant une personne ou un objet, l'invite affiche aussi « Entrée ».
 
 Le jeu se joue aussi entièrement à la souris, ou au doigt sur tablette.
 

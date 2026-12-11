@@ -1933,7 +1933,7 @@ function majPnjs(dt, actif) {
    imprimante, appel en cabine, point avec un collègue, réunion d'équipe en
    salle Agora, pot à la cafétéria. Les déplacements suivent un graphe de
    navigation (A*) calculé sur le plan de l'étage. Le participant peut
-   échanger avec chacun (touche E) : les échanges construisent son réseau
+   échanger avec chacun (touche Entrée) : les échanges construisent son réseau
    interne, coûtent un peu de temps et apportent parfois un conseil utile. */
 
 /* Navigation : grille de cellules libres et recherche de chemin A* */
@@ -2476,7 +2476,7 @@ function majEtiquettesVie() {
   });
 }
 
-/* Échanges avec les collaborateurs (touche E) */
+/* Échanges avec les collaborateurs (touche Entrée) */
 function collaborateurProche() {
   // Un collègue venu vous solliciter peut être écouté sans être visé
   const dm = vie.demande;
@@ -2715,7 +2715,7 @@ function majDemande(dt) {
       dm.etat = "attente";
       dm.debutAttente = vie.temps;
       parler(e, (EN ? `Got a minute? ${dm.modele.accroche}` : `Tu as une minute ? ${dm.modele.accroche}`), 30);
-      if (jeu.mode === "jeu") message((EN ? `${e.def.nom} wants to talk to you (E key).` : `${e.def.nom} souhaite vous parler (touche E).`), "info", 3200);
+      if (jeu.mode === "jeu") message((EN ? `${e.def.nom} wants to talk to you (Enter key).` : `${e.def.nom} souhaite vous parler (touche Entrée).`), "info", 3200);
     }
     if (vie.temps - dm.debut > 60) abandonnerDemande(true);
   } else if (dm.etat === "attente") {
@@ -4223,7 +4223,7 @@ const M1 = {
   mission: p => (EN ? `Run the Novaborne trade-show stand and win at least ${p.objectifContacts} qualified prospects (meeting booked).` : `Tenez le stand Novaborne du salon et obtenez au moins ${p.objectifContacts} prospects qualifiés (rendez-vous fixé).`),
   consignes: p => [
     (EN ? "The show is open: marketing's campaign brings visitors to the stand all day long." : "Le salon est ouvert : la campagne du marketing amène des visiteurs au stand toute la journée."),
-    (EN ? "Trade show (9 am to 5 pm): visitors come and go throughout the day. Read their badge as you approach, then talk to them (E key)." : "Salon (de 9 h à 17 h) : les visiteurs arrivent et repartent au fil de la journée. Lisez leur badge en vous approchant, puis abordez-les (touche E)."),
+    (EN ? "Trade show (9 am to 5 pm): visitors come and go throughout the day. Read their badge as you approach, then talk to them (Enter key)." : "Salon (de 9 h à 17 h) : les visiteurs arrivent et repartent au fil de la journée. Lisez leur badge en vous approchant, puis abordez-les (touche Entrée)."),
     (EN ? "With a target prospect: open question, argument suited to their role, then badge scan and meeting." : "Avec un prospect de la cible : accroche ouverte, argument adapté à sa fonction, puis scan du badge et rendez-vous."),
     (EN ? "With an out-of-target visitor: stay courteous and keep it short, your time is limited." : "Avec un visiteur hors cible : restez courtois et écourtez, votre temps est compté.")
   ],
@@ -7085,7 +7085,7 @@ function commencerNiveau() {
   if (jeu.mode !== "briefing") return;
   afficherEcran(null);
   $("manette").classList.remove("cache");
-  $("rappel-touches").classList.toggle("cache", resultats.historique.length > 0);
+  $("rappel-touches").classList.remove("cache");
   jeu.mode = "jeu";
   jeu.enCours = true;
   noter("info", (EN ? "Mission started." : "Début de la mission."));
@@ -7793,7 +7793,7 @@ function majInterface() {
   majInvite(proche);
   if (proche) { indice(null); return; }
   if (!vueVerrouillee() && window.matchMedia && window.matchMedia("(pointer: fine)").matches) {
-    indice(T("<kbd>Clic</kbd> regarder à la souris · <kbd>Z Q S D</kbd> / <kbd>W A S D</kbd> se déplacer · <kbd>Tab</kbd> CRM", "<kbd>Click</kbd> look with the mouse · <kbd>W A S D</kbd> / <kbd>Z Q S D</kbd> move · <kbd>Tab</kbd> CRM"));
+    indice(T("<kbd>Clic</kbd> sur la vue : regarder à la souris", "<kbd>Click</kbd> the view: look with the mouse"));
     return;
   }
   if (!estTerrain() && jeu.def.id !== "notoriete" && !auPoste()) { indice((EN ? "Your workstation is in the sales open space (blue beacon)." : "Votre poste de travail est dans l'open space commercial (balise bleue).")); return; }
@@ -7995,7 +7995,7 @@ function ouvrirAide() {
   const touche = (k, t) => `<div class="aide-touche"><span class="aide-kbd">${k}</span><span>${t}</span></div>`;
   const corps = `
     <div class="aide-contexte">
-      <p>${T("Vous êtes commercial chez <strong>Novaborne</strong>, éditeur du logiciel SaaS <strong>Novaborne One</strong>, dans son <strong>immeuble de trois niveaux sur l'esplanade de La Défense</strong>. Tout se joue dans les bureaux : hall et showroom au RDC, plateau commercial au R+1, Academy et direction au R+2, reliés par les ascenseurs. Une quinzaine de collègues y travaillent, prennent un café, se réunissent, téléphonent : <strong>échangez avec eux</strong> (touche E) pour construire votre réseau interne.", "You are a sales rep at <strong>Novaborne</strong>, publisher of the SaaS sales management software <strong>Novaborne One</strong>, in its <strong>three-level building on the Esplanade de La Défense</strong>. Everything happens at the office: lobby and showroom on the ground floor, sales floor on level 1, Academy and leadership on level 2, linked by lifts. Around fifteen colleagues work, have coffee, meet and make calls there: <strong>talk to them</strong> (E key) to build your internal network.")}</p>
+      <p>${T("Vous êtes commercial chez <strong>Novaborne</strong>, éditeur du logiciel SaaS <strong>Novaborne One</strong>, dans son <strong>immeuble de trois niveaux sur l'esplanade de La Défense</strong>. Tout se joue dans les bureaux : hall et showroom au RDC, plateau commercial au R+1, Academy et direction au R+2, reliés par les ascenseurs. Une quinzaine de collègues y travaillent, prennent un café, se réunissent, téléphonent : <strong>échangez avec eux</strong> (touche Entrée) pour construire votre réseau interne.", "You are a sales rep at <strong>Novaborne</strong>, publisher of the SaaS sales management software <strong>Novaborne One</strong>, in its <strong>three-level building on the Esplanade de La Défense</strong>. Everything happens at the office: lobby and showroom on the ground floor, sales floor on level 1, Academy and leadership on level 2, linked by lifts. Around fifteen colleagues work, have coffee, meet and make calls there: <strong>talk to them</strong> (Enter key) to build your internal network.")}</p>
       <p>${T("<strong>Votre fil rouge : le tunnel de conversion.</strong> Chaque mission fait avancer vos contacts d'une étape : <strong>Prospect → Lead → Opportunité → Client</strong>. Votre jauge progresse quand vos décisions font convertir et recule quand elles freinent la conversion. Le <strong>tableau de bord</strong> compare votre CA, votre prévisionnel, votre marge et votre rentabilité à ceux des autres commerciaux.", "<strong>Your common thread: the conversion funnel.</strong> Each mission moves your contacts one stage further: <strong>Prospect → Lead → Opportunity → Customer</strong>. Your funnel gauge moves forward when your decisions make contacts convert and back when they block conversion. The <strong>dashboard</strong> compares your revenue, forecast, margin and profitability with the other sales reps.")}</p>
     </div>
     <div class="aide-boucle">
@@ -8006,17 +8006,18 @@ function ouvrirAide() {
     <h4>${T("Commandes", "Controls")}</h4>
     <div class="aide-touches">
       ${touche(T("Souris (cliquez sur la vue)", "Mouse (click the view)"), T("Regarder autour de vous", "Look around"))}
-      ${touche("Z Q S D · W A S D · ↑ ↓", T("Avancer, reculer, pas de côté", "Walk forward, back, sideways"))}
+      ${touche("↑ ↓ · Z S · W S", T("Avancer, reculer", "Walk forward, back"))}
+      ${touche("Q D · A D", T("Pas de côté", "Step sideways"))}
       ${touche("← →", T("Aller à gauche ou à droite, la vue s'orientant dans cette direction", "Move left or right, the view turning towards that direction"))}
       ${touche(T("Maj + ← →", "Shift + ← →"), T("Tourner la vue", "Turn the view"))}
-      ${touche(T("E · Entrée", "E · Enter"), T("Agir, parler, échanger avec un collègue", "Act, talk, chat with a colleague"))}
+      ${touche(T("Entrée · E", "Enter · E"), T("Interagir : agir, parler, échanger avec un collègue", "Interact: act, talk, chat with a colleague"))}
       ${touche("Tab", T("Piloter le CRM au clavier", "Drive the CRM with the keyboard"))}
       ${touche("1 – 9 · ↑ ↓", T("Choisir une réponse en entretien", "Choose an answer in a conversation"))}
       ${touche("O", T("Équipe : qui fait quoi, où, et vos relations", "Team: who does what, where, and your relationships"))}
       ${touche("B", T("Objectifs de la mission : consignes, critères de réussite et d'excellence", "Mission goals: instructions, success and excellence criteria"))}
       ${touche("K", T("Tableau de bord commercial : CA, prévisionnel, marge, rentabilité, comparaison avec l'équipe", "Sales dashboard: revenue, forecast, margin, profitability, team comparison"))}
       ${touche("P", T("Plan de l'immeuble : niveaux, lieux, destination, carnet d'adresses", "Building map: levels, places, destination, contacts book"))}
-      ${touche(T("E devant un ascenseur", "E at a lift"), T("Appeler l'ascenseur, puis 0 · 1 · 2 ou ↑ ↓ et Entrée pour choisir l'étage", "Call the lift, then 0 · 1 · 2 or ↑ ↓ and Enter to choose the floor"))}
+      ${touche(T("Entrée devant un ascenseur", "Enter at a lift"), T("Appeler l'ascenseur, puis 0 · 1 · 2 ou ↑ ↓ et Entrée pour choisir l'étage", "Call the lift, then 0 · 1 · 2 or ↑ ↓ and Enter to choose the floor"))}
       ${touche("G", T("Guide du commercial", "Sales guide"))}
       ${touche("F", T("Accélérer le temps", "Speed up time"))}
       ${touche("+ / −", T("Champ de vision", "Field of view"))}
@@ -8182,8 +8183,8 @@ function ouvrirCertificat() {
 
 /* ---------- G7. Didacticiel de la première mission ---------- */
 const ETAPES_DIDACTICIEL = [
-  { texte: () => T("Cliquez sur la vue pour regarder à la souris, puis déplacez-vous avec <kbd>Z Q S D</kbd> ou <kbd>W A S D</kbd>.", "Click the view to look around with the mouse, then move with <kbd>W A S D</kbd> or <kbd>Z Q S D</kbd>."), fait: c => Math.hypot(joueur.x - c.x0, joueur.z - c.z0) > 2.5 },
-  { texte: () => T("Approchez-vous d'un collègue et appuyez sur <kbd>E</kbd> pour échanger avec lui.", "Walk up to a colleague and press <kbd>E</kbd> to talk to them."), fait: c => vie.echanges > c.echanges || jeu.mode === "dialogue" },
+  { texte: () => T("Déplacez-vous avec les flèches <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>, et cliquez sur la vue pour regarder à la souris.", "Move with the arrow keys <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>, and click the view to look around with the mouse."), fait: c => Math.hypot(joueur.x - c.x0, joueur.z - c.z0) > 2.5 },
+  { texte: () => T("Approchez-vous d'un collègue et appuyez sur <kbd>Entrée</kbd> pour échanger avec lui.", "Walk up to a colleague and press <kbd>Enter</kbd> to talk to them."), fait: c => vie.echanges > c.echanges || jeu.mode === "dialogue" },
   { texte: () => T("Appuyez sur <kbd>Tab</kbd> pour piloter le CRM de la mission (panneau de droite).", "Press <kbd>Tab</kbd> to drive the mission CRM (right-hand panel)."), fait: () => jeu.focusPanneau || $("panneau-mission").classList.contains("cache") },
   { texte: () => T("Appuyez sur <kbd>O</kbd> pour voir l'équipe, puis <kbd>G</kbd> pour le guide du commercial. Bonne mission !", "Press <kbd>O</kbd> to see the team, then <kbd>G</kbd> for the sales guide. Enjoy the mission!"), fait: c => c.fenetres > 0 }
 ];
@@ -9077,7 +9078,7 @@ function majBoussole() {
 let derniereInvite = "";
 function majInvite(proche) {
   const el = $("invite");
-  const html = proche && jeu.mode === "jeu" && !jeu.focusPanneau ? `<kbd>E</kbd><span>${echapper(majuscule(proche.label))}</span>` : "";
+  const html = proche && jeu.mode === "jeu" && !jeu.focusPanneau ? `<kbd>${EN ? "Enter" : "Entrée"}</kbd><span>${echapper(majuscule(proche.label))}</span>` : "";
   if (html !== derniereInvite) { el.innerHTML = html; el.classList.toggle("cache", !html); derniereInvite = html; }
 }
 
@@ -9162,6 +9163,7 @@ function majInterfaceJeu(dt, proche) {
   majInvite(proche);
   majPerformances(dt);
   document.body.classList.toggle("mode-dialogue", jeu.mode === "dialogue");
+  document.body.classList.toggle("mode-jeu", jeu.mode === "jeu");
   document.body.classList.toggle("mode-ascenseur", jeu.mode === "ascenseur");
   document.body.classList.toggle("en-exploration", jeu.mode === "jeu" && !!jeu.def);
 }

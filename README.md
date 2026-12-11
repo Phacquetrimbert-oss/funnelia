@@ -46,9 +46,9 @@ Formateurs : voir le [guide du formateur](docs/guide-formateur.md).
 
 | Action | Clavier |
 |---|---|
-| Se déplacer | Z Q S D, W A S D ou flèches |
+| Se déplacer | Flèches ↑ ↓ ← → (ou Z Q S D, W A S D) |
 | Regarder | souris (clic dans la scène) |
-| Parler, agir | E, Espace ou Entrée |
+| Interagir (parler, agir) | Entrée (ou E, Espace) |
 | CRM | Tab |
 | Tableau de bord · équipe · guide · plan · aide | K · O · G · P · H |
 | Accélérer le temps · son | F · M |

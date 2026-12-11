@@ -135,9 +135,9 @@ Trois boucles s'emboîtent, de la seconde à la séance.
 
 | Action | Clavier | Souris / tactile |
 |---|---|---|
-| Se déplacer | Z Q S D, W A S D ou flèches | Manette à l'écran sur tablette |
+| Se déplacer | Flèches ↑ ↓ ← → (ou Z Q S D, W A S D) | Manette à l'écran sur tablette |
 | Regarder | Souris (cliquer dans la scène) | Glisser |
-| Parler, agir | E, Espace ou Entrée | Cliquer |
+| Interagir (parler, agir) | Entrée (ou E, Espace) | Cliquer |
 | Choisir une réponse | Touches 1 à 9 | Cliquer |
 | Ouvrir le CRM | Tab | Bouton CRM |
 | Objectifs de la mission | B | Bouton du menu |
