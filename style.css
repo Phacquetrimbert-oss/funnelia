@@ -1386,3 +1386,11 @@ body.demo-active #rappel-touches, body.demo-active #manette, body.demo-active #c
 .aa-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 .suivi-actions { display: flex; gap: 8px; }
 .saisie-avant .badge { background: #eef2ff; color: #3730a3; }
+
+/* KPI en face de chaque étape (cartes de l'accueil) */
+.carte-etape .ke-liste { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--bord); width: 100%; }
+.carte-etape .ke-titre { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--couleur-texte); margin-bottom: 1px; }
+.carte-etape .ke { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; line-height: 1.35; }
+.carte-etape .ke-nom { color: #475569; text-align: left; }
+.carte-etape .ke-val { font-weight: 700; color: #334155; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.carte-etape .ke-val.ke-ok { color: var(--succes); } .carte-etape .ke-val.ke-ko { color: var(--erreur); }

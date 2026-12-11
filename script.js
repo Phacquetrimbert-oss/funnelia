@@ -6992,6 +6992,7 @@ function afficherAccueil() {
       `<span class="nom">${def.phase}</span>` +
       `<span class="transition">${def.transition[0]} <span>→</span> ${def.transition[1]}</span>` +
       (tn ? (EN ? `<span class="ligne-petite">Latest conversion: ${pourcent(tn.taux)}</span>` : `<span class="ligne-petite">Dernière conversion : ${pourcent(tn.taux)}</span>`) : "") +
+      kpisCarteEtape(i) +
       `<span class="score">${score}</span>`;
     carte.addEventListener("click", () => { son("clic"); lancerNiveau(i); });
     grille.appendChild(carte);
@@ -11047,6 +11048,27 @@ const KPI_PERF = [
   { id: "atteinte", g: 5, nom: (EN ? "Target achievement (missions succeeded)" : "Atteinte des objectifs (missions réussies)"), unite: "%", sens: 1 }
 ];
 const KPI_PAR_ID = Object.fromEntries(KPI_PERF.map(k => [k.id, k]));
+// Libellés courts pour les cartes d'étape de l'accueil
+const KPI_COURTS = {
+  prospects: (EN ? "Qualified prospects" : "Prospects qualifiés"), txContactProspect: (EN ? "Conversation → prospect" : "Échange → prospect"), partCible: (EN ? "On target" : "Part dans la cible"), coutVisiteur: (EN ? "Cost per visitor" : "Coût par visiteur"),
+  leads: (EN ? "Qualified leads" : "Leads qualifiés"), txVisiteurLead: (EN ? "Visitor → lead" : "Visiteur → lead"), cpl: (EN ? "Cost per lead" : "Coût par lead"), delaiRappel: (EN ? "Call-back time" : "Délai de rappel"), rdvCaptation: (EN ? "Meetings" : "Rendez-vous"),
+  txQualification: (EN ? "Qualification rate" : "Taux de qualification"), fiabiliteScoring: (EN ? "Scoring reliability" : "Fiabilité du scoring"), bant: (EN ? "BANT per lead" : "BANT par lead"), demos: (EN ? "Successful demos" : "Démos réussies"), txLeadOpportunite: (EN ? "Lead → opportunity" : "Lead → opportunité"),
+  txClosing: (EN ? "Closing rate" : "Taux de closing"), caSigne: (EN ? "Revenue signed" : "CA signé"), panier: (EN ? "Average deal" : "Panier moyen"), remise: (EN ? "Average discount" : "Remise moyenne"), cycle: (EN ? "Sales cycle" : "Cycle de vente"), cpa: (EN ? "Acquisition cost" : "Coût d'acquisition"),
+  retention: (EN ? "Retention" : "Rétention"), churn: "Churn", nrr: "NRR", clv: (EN ? "Average CLV" : "CLV moyenne"), nps: "NPS", recos: (EN ? "Referrals" : "Recommandations")
+};
+// KPI d'une étape, en face de sa carte sur l'accueil : dernière valeur mesurée (couleur selon la cible)
+function kpisCarteEtape(i) {
+  const apres = valeursApres(), avant = (resultats.avant && resultats.avant.valeurs) || {};
+  const lignes = KPI_PERF.filter(k => k.g === i).map(k => {
+    const v = apres[k.id];
+    const etat = k.cible !== undefined && Number.isFinite(v) ? ((v - k.cible) * k.sens >= 0 ? " ke-ok" : " ke-ko") : "";
+    const infos = [k.nom, (EN ? `latest mission: ${formatPerf(k, v)}` : `dernière mission : ${formatPerf(k, v)}`)];
+    if (Number.isFinite(avant[k.id])) infos.push((EN ? `before: ${formatPerf(k, avant[k.id])}` : `avant : ${formatPerf(k, avant[k.id])}`));
+    if (k.cible !== undefined) infos.push((EN ? `target: ${ciblePerf(k)}` : `cible : ${ciblePerf(k)}`));
+    return `<span class="ke" title="${echapper(infos.join(" · "))}"><span class="ke-nom">${echapper(KPI_COURTS[k.id] || k.nom)}</span><span class="ke-val${etat}">${formatPerf(k, v)}</span></span>`;
+  }).join("");
+  return `<span class="ke-liste"><span class="ke-titre">${EN ? "Stage KPIs" : "KPI de l'étape"}</span>${lignes}</span>`;
+}
 
 // Valeurs numériques mesurées à la fin d'une mission (étape i du tunnel)
 function mesuresMission(i, n) {

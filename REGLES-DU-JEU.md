@@ -125,6 +125,8 @@ Si la mission est réussie, le jeu **passe automatiquement à l'étape suivante*
 
 Après les missions, l'onglet **Avant / après** du tableau de bord (bouton « Avant / après » de l'accueil, ou touche K) compare chaque KPI : **avant** (votre saisie), **après** (mesuré dans le jeu, à la dernière mission jouée de chaque étape, profil en cours), **évolution** (en vert si elle va dans le bon sens, en rouge sinon) et **cible**. « Modifier mes données « avant » » corrige la saisie ; « Exporter (CSV) » télécharge le tableau.
 
+Sur l'accueil, **chaque étape du tunnel affiche ses KPI en face** : la dernière valeur mesurée en mission (en vert si la cible est atteinte, en rouge sinon) ; au survol, le libellé complet, votre valeur « avant » et la cible.
+
 | Étape | KPI du tableau avant / après |
 |---|---|
 | Prospection | Prospects qualifiés · taux échange → prospect · part des contacts dans la cible (cible ≥ 62 %) · coût par visiteur (≤ 3,40 €) |
