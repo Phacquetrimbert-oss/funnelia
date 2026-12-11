@@ -8099,18 +8099,18 @@ function afficherOngletAccueil(nom) {
 
 /* ---------- G6. Badges et certificat ---------- */
 const BADGES = [
-  { id: "premier", nom: T("Premiers pas", "First steps"), detail: T("Terminer une première mission.", "Finish a first mission.") },
-  { id: "prospecteur", nom: T("Prospecteur", "Prospector"), detail: T("Réussir l'étape Prospection.", "Pass the Prospecting stage."), etape: 0 },
-  { id: "capteur", nom: T("Capteur de leads", "Lead catcher"), detail: T("Réussir l'étape Captation.", "Pass the Lead capture stage."), etape: 1 },
-  { id: "qualificateur", nom: T("Qualificateur", "Qualifier"), detail: T("Réussir l'étape Qualification.", "Pass the Qualification stage."), etape: 2 },
-  { id: "closer", nom: "Closer", detail: T("Réussir l'étape Closing.", "Pass the Closing stage."), etape: 3 },
-  { id: "fidelisateur", nom: T("Gardien de la CLV", "CLV keeper"), detail: T("Réussir la mission bonus Fidélisation.", "Pass the Retention bonus mission."), etape: 4 },
-  { id: "tunnel", nom: T("Tunnel complet", "Full funnel"), detail: T("Réussir les quatre étapes du tunnel.", "Pass all four funnel stages.") },
-  { id: "excellence", nom: "Excellence", detail: T("Obtenir le niveau Excellence sur une mission.", "Reach Excellence level on a mission.") },
-  { id: "sans_requin", nom: T("Conversion fluide", "Smooth conversion"), detail: T("Réussir une mission sans aucun frein à la conversion.", "Pass a mission without a single conversion blocker.") },
-  { id: "conseiller", nom: T("Étape Opportunité", "Opportunity stage"), detail: T("Atteindre l'étape Opportunité du tunnel (50/100).", "Reach the Opportunity stage of the funnel (50/100).") },
-  { id: "partenaire", nom: T("Étape Client", "Customer stage"), detail: T("Atteindre l'étape Client du tunnel (75/100).", "Reach the Customer stage of the funnel (75/100).") },
-  { id: "reseau", nom: T("Réseau solide", "Strong network"), detail: T("Atteindre un réseau interne de 65/100.", "Reach an internal network of 65/100.") }
+  { id: "premier", nom: T("Rookie lancé", "Rookie unleashed"), detail: T("Terminer une première mission.", "Finish a first mission.") },
+  { id: "prospecteur", nom: T("Radar à prospects", "Prospect radar"), detail: T("Réussir l'étape Prospection.", "Pass the Prospecting stage."), etape: 0 },
+  { id: "capteur", nom: T("Aimant à leads", "Lead magnet"), detail: T("Réussir l'étape Captation.", "Pass the Lead capture stage."), etape: 1 },
+  { id: "qualificateur", nom: T("Œil de lynx", "Eagle eye"), detail: T("Réussir l'étape Qualification.", "Pass the Qualification stage."), etape: 2 },
+  { id: "closer", nom: T("Closer de légende", "Legendary closer"), detail: T("Réussir l'étape Closing.", "Pass the Closing stage."), etape: 3 },
+  { id: "fidelisateur", nom: T("Client pour la vie", "Customer for life"), detail: T("Réussir la mission bonus Fidélisation.", "Pass the Retention bonus mission."), etape: 4 },
+  { id: "tunnel", nom: "Funnel Master", detail: T("Réussir les quatre étapes du tunnel.", "Pass all four funnel stages.") },
+  { id: "excellence", nom: T("Sans-faute", "Flawless"), detail: T("Obtenir le niveau Excellence sur une mission.", "Reach Excellence level on a mission.") },
+  { id: "sans_requin", nom: T("Zéro friction", "Zero friction"), detail: T("Réussir une mission sans aucun frein à la conversion.", "Pass a mission without a single conversion blocker.") },
+  { id: "conseiller", nom: T("Conseiller de confiance", "Trusted advisor"), detail: T("Atteindre l'étape Opportunité du tunnel (50/100).", "Reach the Opportunity stage of the funnel (50/100).") },
+  { id: "partenaire", nom: T("Partenaire stratégique", "Strategic partner"), detail: T("Atteindre l'étape Client du tunnel (75/100).", "Reach the Customer stage of the funnel (75/100).") },
+  { id: "reseau", nom: T("Pilier de la maison", "Office legend"), detail: T("Atteindre un réseau interne de 65/100.", "Reach an internal network of 65/100.") }
 ];
 function badgesObtenus() {
   if (!resultats.badges) resultats.badges = {};
@@ -8143,7 +8143,7 @@ function afficherBadges() {
   $("badges-contenu").innerHTML = `
     <div class="badges-entete">
       <p><strong>${n}/${BADGES.length}</strong> ${T("badges obtenus sur ce poste.", "badges earned on this device.")}</p>
-      <button type="button" id="btn-certificat" class="${certificat ? "btn-principal" : "btn-secondaire"} btn-petit"${certificat ? "" : " disabled"}>${certificat ? T("Voir mon certificat", "View my certificate") : T("Certificat : réussir les 4 étapes du tunnel", "Certificate: pass the 4 funnel stages")}</button>
+      <button type="button" id="btn-certificat" class="${certificat ? "btn-principal" : "btn-secondaire"} btn-petit"${certificat ? "" : " disabled"}>${certificat ? T("Voir mon certificat Funnel Master", "View my Funnel Master certificate") : T("Certificat Funnel Master : réussir les 4 étapes du tunnel", "Funnel Master certificate: pass the 4 funnel stages")}</button>
     </div>
     <div class="badges-grille">${BADGES.map(d => `
       <div class="badge-carte${b[d.id] ? " obtenu" : ""}">
@@ -8163,7 +8163,7 @@ function ouvrirCertificat() {
   const corps = `
     <div class="certificat">
       <div class="marque"><span class="marque-logo" aria-hidden="true">${LOGO_FUNNELIA}</span><div><p class="marque-nom">NovaTeur</p><p class="marque-devise">${T("Simulateur de conversion commerciale", "Sales conversion simulator")}</p></div></div>
-      <p class="certificat-titre">${T("Certificat de parcours", "Certificate of completion")}</p>
+      <p class="certificat-titre">${T("Funnel Master · Permis de signer", "Funnel Master · Licence to close")}</p>
       <p class="certificat-nom">${echapper(resultats.nom || T("Participant", "Participant"))}</p>
       <p class="certificat-texte">${T("a parcouru l'ensemble du tunnel de conversion, de l'inconnu au client signé, en profil", "has completed the whole conversion funnel, from stranger to signed customer, as a")} <strong>${PROFILS[profil].nom}</strong> (${libelleExigence()}).</p>
       <div class="certificat-chiffres">
@@ -8176,7 +8176,7 @@ function ouvrirCertificat() {
       <p class="certificat-date">${T("Délivré le", "Issued on")} ${new Date().toLocaleDateString(LOCALE, { day: "2-digit", month: "long", year: "numeric" })}</p>
     </div>`;
   ouvrirFenetre({
-    titre: T("Certificat NovaTeur", "NovaTeur certificate"), sousTitre: T("À imprimer ou à enregistrer en PDF", "Print it or save it as a PDF"), corps, large: true, navigation: "document",
+    titre: T("Certificat Funnel Master", "Funnel Master certificate"), sousTitre: T("À imprimer ou à enregistrer en PDF", "Print it or save it as a PDF"), corps, large: true, navigation: "document",
     boutons: [{ label: T("Imprimer", "Print"), action: () => { document.body.classList.add("impression-certificat"); window.print(); document.body.classList.remove("impression-certificat"); } }, { label: T("Fermer", "Close"), classe: "btn-principal", action: fermerFenetre }]
   });
 }

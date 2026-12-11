@@ -252,7 +252,7 @@ L'accueil affiche ensuite :
 
 - la **progression dans le tunnel** (0 à 100) et l'évolution mission après mission ;
 - **votre tunnel de conversion** : le taux de chaque étape et le taux global (« sur 1 000 inconnus abordés, X deviennent clients ») ;
-- l'**historique**, les **badges**, le **certificat** et le **classement** (même poste, même profil, même exigence) ;
+- l'**historique**, les **badges**, le **certificat Funnel Master** et le **classement** (même poste, même profil, même exigence) ;
 - le **tableau de bord d'équipe** (touche K) : chiffre d'affaires, prévisionnel, marge, rentabilité et tunnel, comparés à sept commerciaux.
 
 L'**export CSV** (onglet Historique) donne une ligne par mission jouée, abandons compris, pour le formateur.

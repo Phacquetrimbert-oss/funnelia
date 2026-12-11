@@ -119,7 +119,7 @@ Si la mission est réussie, le jeu **passe automatiquement à l'étape suivante*
 - **Votre tunnel personnel (de 0 à 100)** : une bonne pratique vous fait monter (+1 à +2), une erreur descendre (−2), et un **frein à la conversion** (pression, fausse urgence, remise forcée) encore plus (−6).
 - **La valeur de vos clients sur la durée (CLV)** dépend de votre façon de vendre : forcer une vente aujourd'hui fait perdre de la valeur demain.
 - **Le tableau de bord d'équipe** (touche K) vous compare à sept autres commerciaux : chiffre d'affaires, prévisionnel, marge, rentabilité.
-- Badges, classement sur le poste et certificat récompensent votre parcours.
+- Badges (Rookie lancé, Radar à prospects, Aimant à leads, Œil de lynx, Closer de légende, Client pour la vie, Sans-faute, Zéro friction, Conseiller de confiance, Partenaire stratégique, Pilier de la maison, Funnel Master), classement sur le poste et certificat **Funnel Master · Permis de signer** (les 4 étapes du tunnel réussies) récompensent votre parcours.
 
 ## Le tableau de bord avant / après
 
