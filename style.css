@@ -1,9 +1,9 @@
 /* =====================================================================
-   FUNNELIA · Du prospect au client — feuille de style
+   NOVATEUR · Du prospect au client — feuille de style
    ===================================================================== */
 
 :root {
-  /* Marque Funnelia */
+  /* Marque NovaTeur */
   --marque: #0b1f3a;
   --marque-accent: #c2410c;
   --marque-clair: #fff7ed;
@@ -1193,7 +1193,7 @@ body.mode-ascenseur .hud, body.mode-ascenseur .minimap, body.mode-ascenseur .pan
 }
 
 /* =====================================================================
-   Funnelia : tableau de bord commercial et animations du tunnel
+   NovaTeur : tableau de bord commercial et animations du tunnel
    ===================================================================== */
 .btn-kpi-accueil { font-weight: 700; }
 .kpi-onglets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--bord); padding-bottom: 10px; }

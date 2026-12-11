@@ -1,4 +1,4 @@
-# Publication de Funnelia sur GitHub Pages à chaque envoi sur la branche main.
+# Publication de NovaTeur sur GitHub Pages à chaque envoi sur la branche main.
 # Le jeu n'a pas d'étape de compilation : on vérifie les textes FR/EN, on copie
 # les fichiers utiles au jeu dans _site/, et GitHub Pages les sert tels quels.
 name: Publier sur GitHub Pages

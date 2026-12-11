@@ -1,4 +1,4 @@
-/* Funnelia – textes du mode démo (5 minutes, pour une présentation).
+/* NovaTeur – textes du mode démo (5 minutes, pour une présentation).
    Contenu sous licence CC BY-SA 4.0 (voir LICENSE-CONTENUS).
 
    Chaque chapitre a une durée (en secondes) et des légendes qui apparaissent
@@ -26,7 +26,7 @@ window.FUNNELIA_TEXTES.demo = {
       id: "accueil", duree: 35,
       titre: { fr: "Le défi", en: "The challenge" },
       legendes: [
-        { a: 0, texte: { fr: "Funnelia est un simulateur 3D de conversion commerciale B2B. Le joueur est commercial chez Veltis, un éditeur de logiciel fictif.", en: "Funnelia is a 3D B2B sales conversion simulator. The player is a sales rep at Veltis, a fictional software company." } },
+        { a: 0, texte: { fr: "NovaTeur est un simulateur 3D de conversion commerciale B2B. Le joueur est commercial chez Veltis, un éditeur de logiciel fictif.", en: "NovaTeur is a 3D B2B sales conversion simulator. The player is a sales rep at Veltis, a fictional software company." } },
         { a: 9, texte: { fr: "Quatre étapes du tunnel, de l'inconnu au client, puis une mission bonus de fidélisation.", en: "Four funnel stages, from stranger to customer, then a retention bonus mission." } },
         { a: 27, texte: { fr: "Un seul bouton pour commencer : la mission recommandée.", en: "A single button to start: the recommended mission." } }
       ]
@@ -86,7 +86,7 @@ window.FUNNELIA_TEXTES.demo = {
       id: "fin", duree: 15,
       titre: { fr: "Fin", en: "End" },
       legendes: [
-        { a: 0, texte: { fr: "Funnelia se joue dans le navigateur, sans installation, en français et en anglais. Code ouvert (MIT), contenus partagés (CC BY-SA).", en: "Funnelia runs in the browser, with no installation, in French and English. Open code (MIT), shared content (CC BY-SA)." } }
+        { a: 0, texte: { fr: "NovaTeur se joue dans le navigateur, sans installation, en français et en anglais. Code ouvert (MIT), contenus partagés (CC BY-SA).", en: "NovaTeur runs in the browser, with no installation, in French and English. Open code (MIT), shared content (CC BY-SA)." } }
       ]
     }
   ]

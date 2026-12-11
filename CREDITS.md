@@ -1,6 +1,6 @@
 # Crédits
 
-Funnelia est publié par les contributeurs de Funnelia : code sous licence MIT
+NovaTeur est publié par les contributeurs de NovaTeur : code sous licence MIT
 (`LICENSE`), contenus sous licence CC BY-SA 4.0 (`LICENSE-CONTENUS`).
 Ce fichier liste les éléments créés par d'autres et leur licence. Tous autorisent
 la redistribution dans un dépôt public.
@@ -33,7 +33,7 @@ Les couleurs des tenues sont redéfinies dans le jeu.
 | Code de conduite Contributor Covenant 2.1 (traduction française officielle) | Contributor Covenant / Organization for Ethical Source | CC BY 4.0 | `CODE_OF_CONDUCT.md` |
 | Texte de la licence CC BY-SA 4.0 | Creative Commons | CC0 1.0 (texte de licence) | `LICENSE-CONTENUS` |
 
-## Créé pour Funnelia (aucun élément de tiers)
+## Créé pour NovaTeur (aucun élément de tiers)
 
 - **Décor, textures, ciel et ville** : générés par le code au chargement (aucune image externe).
 - **Sons** : synthétisés par le navigateur (Web Audio), aucun fichier audio.

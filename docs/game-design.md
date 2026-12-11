@@ -1,6 +1,6 @@
-# Game design de Funnelia
+# Game design de NovaTeur
 
-Funnelia fait jouer le **tunnel de conversion B2B** (Inconnu → Prospect → Lead → Opportunité → Client, puis Client fidèle) à un commercial débutant, dans les bureaux en 3D d'un éditeur de logiciel fictif, Veltis. Chaque règle du jeu traduit une règle du métier : ce document montre lesquelles et pourquoi.
+NovaTeur fait jouer le **tunnel de conversion B2B** (Inconnu → Prospect → Lead → Opportunité → Client, puis Client fidèle) à un commercial débutant, dans les bureaux en 3D d'un éditeur de logiciel fictif, Veltis. Chaque règle du jeu traduit une règle du métier : ce document montre lesquelles et pourquoi.
 
 Public : étudiants en commerce et commerciaux débutants. Durée d'une mission : une séance de cours. Le jeu s'ouvre dans un navigateur, sans installation, en français ou en anglais.
 
@@ -97,7 +97,7 @@ Cibles du cahier des charges, par étage : moins de 300 appels de dessin ✔, mo
 
 ## 6. Version physique
 
-Le jeu de plateau ([plateau/funnelia-plateau.pdf](../plateau/funnelia-plateau.pdf)) transpose les mêmes règles du métier pour 2 à 5 équipes et un animateur, en 45 à 60 minutes :
+Le jeu de plateau ([plateau/novateur-plateau.pdf](../plateau/novateur-plateau.pdf)) transpose les mêmes règles du métier pour 2 à 5 équipes et un animateur, en 45 à 60 minutes :
 
 | Jeu vidéo | Jeu de plateau |
 |---|---|

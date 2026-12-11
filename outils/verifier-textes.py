@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vérifie que les textes FR et EN de Funnelia restent synchronisés.
+"""Vérifie que les textes FR et EN de NovaTeur restent synchronisés.
 
 Usage : python3 outils/verifier-textes.py
 

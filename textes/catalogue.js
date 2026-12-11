@@ -1,4 +1,4 @@
-/* Funnelia – textes du catalogue commercial (offre, modules, motivations SONCAS,
+/* NovaTeur – textes du catalogue commercial (offre, modules, motivations SONCAS,
    concurrence, comptes du territoire, cible idéale).
    Contenu sous licence CC BY-SA 4.0 (voir LICENSE-CONTENUS).
 

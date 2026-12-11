@@ -1,4 +1,4 @@
-"""Prépare un personnage glTF (.glb) pour Funnelia.
+"""Prépare un personnage glTF (.glb) pour NovaTeur.
 
 1. Ne garde que les animations utiles au bureau (les autres sont retirées du fichier).
 2. Reconstruit le tampon binaire sans les données devenues inutiles.

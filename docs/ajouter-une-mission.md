@@ -1,6 +1,6 @@
 # Ajouter ou modifier une mission
 
-Une mission de Funnelia est **un objet JavaScript** qui décrit une situation commerciale : textes du briefing, paramètres, mise en place du décor, règles de réussite. Le moteur du jeu (accueil, briefing, HUD, bilan, sauvegarde, export CSV) est commun aux cinq missions et appelle les fonctions de cet objet.
+Une mission de NovaTeur est **un objet JavaScript** qui décrit une situation commerciale : textes du briefing, paramètres, mise en place du décor, règles de réussite. Le moteur du jeu (accueil, briefing, HUD, bilan, sauvegarde, export CSV) est commun aux cinq missions et appelle les fonctions de cet objet.
 
 Les cinq missions s'appellent `M1` à `M5` dans `script.js` et sont rangées dans la liste `NIVEAUX` :
 
@@ -95,7 +95,7 @@ Puis testez :
 L'extraction des textes vers le dossier `textes/` se fait par étapes. Pour une nouvelle mission, privilégiez un fichier `textes/mission-<id>.js` :
 
 ```js
-/* Funnelia – textes de la mission « … » (CC BY-SA 4.0, voir LICENSE-CONTENUS). */
+/* NovaTeur – textes de la mission « … » (CC BY-SA 4.0, voir LICENSE-CONTENUS). */
 window.FUNNELIA_TEXTES = window.FUNNELIA_TEXTES || {};
 window.FUNNELIA_TEXTES.missionExemple = {
   phase: { fr: "Négociation", en: "Negotiation" },

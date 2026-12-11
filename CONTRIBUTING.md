@@ -1,6 +1,6 @@
-# Contribuer à Funnelia
+# Contribuer à NovaTeur
 
-Merci de votre intérêt. Funnelia est un jeu pédagogique : chaque contribution doit garder le jeu **jouable**, **bilingue** et **simple à ouvrir**.
+Merci de votre intérêt. NovaTeur est un jeu pédagogique : chaque contribution doit garder le jeu **jouable**, **bilingue** et **simple à ouvrir**.
 
 ## Les cinq règles du projet
 

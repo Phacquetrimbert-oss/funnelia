@@ -1,6 +1,6 @@
-# Funnelia : gameplay et règles du jeu
+# NovaTeur : gameplay et règles du jeu
 
-**Document de référence** du jeu pédagogique Funnelia, dans ses deux versions : le **jeu vidéo** (navigateur, 3D) et le **jeu de plateau** (version physique). Il décrit l'intention, les boucles de jeu, toutes les règles, chaque mission, les indicateurs (KPI) et leur calcul.
+**Document de référence** du jeu pédagogique NovaTeur, dans ses deux versions : le **jeu vidéo** (navigateur, 3D) et le **jeu de plateau** (version physique). Il décrit l'intention, les boucles de jeu, toutes les règles, chaque mission, les indicateurs (KPI) et leur calcul.
 
 Sommaire :
 
@@ -29,7 +29,7 @@ Sommaire :
 | **Durée** | 20 à 30 min par mission, 5 missions | 45 à 60 min pour tout le tunnel, puis 15 min de débriefing |
 | **Langues** | Français et anglais | Français |
 | **Public** | Étudiants en commerce (BTS NDRC, bachelor, master), commerciaux débutants, toute équipe à sensibiliser à la performance commerciale | |
-| **Où jouer** | https://funnelia-tau.vercel.app (Vercel) · https://phacquetrimbert-oss.github.io/funnelia/ (GitHub Pages) · ou `index.html` en double-clic | [plateau/funnelia-plateau.pdf](../plateau/funnelia-plateau.pdf) |
+| **Où jouer** | https://funnelia-tau.vercel.app (Vercel) · https://phacquetrimbert-oss.github.io/funnelia/ (GitHub Pages) · ou `index.html` en double-clic | [plateau/novateur-plateau.pdf](../plateau/novateur-plateau.pdf) |
 
 **Le pitch.** Vous êtes commercial chez Veltis, éditeur d'un logiciel de gestion commerciale pour les PME. Votre métier : faire passer des contacts d'une étape à l'autre du tunnel de conversion, sans jamais forcer la vente.
 
@@ -494,7 +494,7 @@ Chaque équipe est un commercial de Veltis. Elle commence avec **20 contacts inc
 | Jetons Aide | 2 par équipe |
 | Dé à six faces, crayons | 1 dé |
 
-Tout est dans [plateau/funnelia-plateau.pdf](../plateau/funnelia-plateau.pdf) (20 pages).
+Tout est dans [plateau/novateur-plateau.pdf](../plateau/novateur-plateau.pdf) (20 pages).
 
 ### 8.3 Les rôles
 
@@ -767,4 +767,4 @@ Les résultats du jeu vidéo s'exportent en CSV (onglet Historique) ; ceux du pl
 
 ---
 
-*Funnelia · contenu sous licence CC BY-SA 4.0. Entreprises, personnes et données fictives.*
+*NovaTeur · contenu sous licence CC BY-SA 4.0. Entreprises, personnes et données fictives.*

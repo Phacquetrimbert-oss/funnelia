@@ -27,7 +27,7 @@ MOTIFS = {
 }
 # Adresses publiques attendues : licences, crédits, co-auteur des commits
 AUTORISEES = re.compile(r"(noreply|users\.noreply\.github\.com|@anthropic\.com$|example\.)", re.I)
-# Fichiers de tiers (bibliothèques, police, modèles) : non écrits pour Funnelia
+# Fichiers de tiers (bibliothèques, police, modèles) : non écrits pour NovaTeur
 EXCLUS = ("vendor/", "fonts/", "assets/")
 
 

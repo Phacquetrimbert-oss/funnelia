@@ -1,6 +1,6 @@
 # Guide du formateur
 
-Funnelia fait vivre les quatre étapes du tunnel de conversion B2B, plus une mission bonus de fidélisation. Le joueur incarne un commercial de Veltis, éditeur fictif d'un logiciel de gestion commerciale, dans un immeuble de bureaux en 3D. Chaque mission est une situation complète : préparer, agir, mesurer.
+NovaTeur fait vivre les quatre étapes du tunnel de conversion B2B, plus une mission bonus de fidélisation. Le joueur incarne un commercial de Veltis, éditeur fictif d'un logiciel de gestion commerciale, dans un immeuble de bureaux en 3D. Chaque mission est une situation complète : préparer, agir, mesurer.
 
 Public visé : étudiants en commerce, négociation et relation client (BTS NDRC, bachelor, master), et commerciaux débutants en entreprise.
 
@@ -30,7 +30,7 @@ Un message au début de la mission explique l'effet au joueur, et la colonne « 
 
 ## Format court : le jeu de plateau
 
-Pour sensibiliser un groupe en une seule séance (45 à 60 minutes, puis 15 minutes de débriefing), utilisez la version physique : [plateau/funnelia-plateau.pdf](../plateau/funnelia-plateau.pdf). Elle couvre les cinq étapes, et sa fiche de l'animateur donne le déroulé minuté et les questions de débriefing. Le jeu vidéo prend ensuite le relais pour approfondir chaque étape.
+Pour sensibiliser un groupe en une seule séance (45 à 60 minutes, puis 15 minutes de débriefing), utilisez la version physique : [plateau/novateur-plateau.pdf](../plateau/novateur-plateau.pdf). Elle couvre les cinq étapes, et sa fiche de l'animateur donne le déroulé minuté et les questions de débriefing. Le jeu vidéo prend ensuite le relais pour approfondir chaque étape.
 
 ## Déroulé conseillé
 

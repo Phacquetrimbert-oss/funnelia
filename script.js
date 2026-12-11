@@ -1,6 +1,6 @@
 "use strict";
 
-/* Stockage local : toutes les clés de Funnelia commencent par « funnelia. ».
+/* Stockage local : toutes les clés de NovaTeur commencent par « funnelia. ».
    Les sauvegardes des versions précédentes (anciens noms du jeu) sont reprises
    automatiquement au premier lancement ; les anciennes clés ne sont jamais
    effacées, pour qu'aucune progression ne puisse être perdue. */
@@ -47,9 +47,9 @@ function traduire(v) {
 }
 function traduireHTML() {
   if (!EN) return;
-  document.title = "Funnelia – From prospect to customer";
+  document.title = "NovaTeur – From prospect to customer";
   const meta = document.querySelector('meta[name="description"]');
-  if (meta) meta.content = "Funnelia: a 3D B2B sales conversion simulator, in English and French. Move every contact through the funnel, from prospect to lead, opportunity and loyal customer, with team KPI dashboards.";
+  if (meta) meta.content = "NovaTeur: a 3D B2B sales conversion simulator, in English and French. Move every contact through the funnel, from prospect to lead, opportunity and loyal customer, with team KPI dashboards.";
   document.querySelectorAll("[data-en]").forEach(el => { el.innerHTML = el.dataset.en; });
   [["data-en-title", "title"], ["data-en-placeholder", "placeholder"], ["data-en-aria-label", "aria-label"]].forEach(([source, cible]) =>
     document.querySelectorAll(`[${source}]`).forEach(el => el.setAttribute(cible, el.getAttribute(source))));
@@ -57,7 +57,7 @@ function traduireHTML() {
 traduireHTML();
 
 /* =====================================================================
-   FUNNELIA · Du prospect au client (FR / EN)
+   NOVATEUR · Du prospect au client (FR / EN)
    Simulateur 3D de conversion commerciale B2B
    ---------------------------------------------------------------------
    Univers : Veltis, éditeur du logiciel SaaS « Veltis One » (gestion
@@ -201,7 +201,7 @@ const jeu = {
 };
 
 const CLE_SAUVEGARDE = CLES_STOCKAGE.parcours;
-// Logo Funnelia : entonnoir en 4 bandes, une par étape du tunnel (Prospect, Lead, Opportunité, Client)
+// Logo NovaTeur : entonnoir en 4 bandes, une par étape du tunnel (Prospect, Lead, Opportunité, Client)
 const LOGO_FUNNELIA = '<svg viewBox="0 0 48 48" role="img"><rect width="48" height="48" rx="11" fill="#0b1f3a"/><path d="M8 10h32l-3.2 6.5H11.2z" fill="#94a3b8"/><path d="M12.4 18.5h23.2l-3.2 6.5H15.6z" fill="#3b82f6"/><path d="M16.8 27h14.4l-3.2 6.5h-8z" fill="#8b5cf6"/><path d="M21 35.5h6l-1.2 4.5h-3.6z" fill="#22c55e"/></svg>';
 // Progression vierge (nouveau joueur ; aussi utilisée, en mémoire seulement, par le mode démo)
 function resultatsVierges() {
@@ -7326,7 +7326,7 @@ function exporterCSV() {
   const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
   const lien = document.createElement("a");
   lien.href = URL.createObjectURL(blob);
-  lien.download = `funnelia-${EN ? "results" : "resultats"}-${new Date().toISOString().slice(0, 10)}.csv`;
+  lien.download = `novateur-${EN ? "results" : "resultats"}-${new Date().toISOString().slice(0, 10)}.csv`;
   document.body.appendChild(lien);
   lien.click();
   lien.remove();
@@ -7994,7 +7994,7 @@ function ouvrirAide() {
       <li>${T("Jauge du tunnel : Prospect → Lead → Opportunité → Client. Chaque passage d'étape est animé ; elle fixe aussi la durée de vie projetée de vos clients.", "Funnel gauge: Prospect → Lead → Opportunity → Customer. Every stage change is animated; it also sets your customers' projected lifetime.")}</li>
       <li>${T("Chaque contact qui passe d'une étape à la suivante pendant une mission (prospect → lead → opportunité → client) est signalé par une animation.", "Every contact moving from one stage to the next during a mission (prospect → lead → opportunity → customer) is highlighted by an animation.")}</li>
     </ul>`;
-  ouvrirFenetre({ titre: jeu.mode === "menu" ? T("Comment ça marche ?", "How does it work?") : T("Aide et commandes", "Help and controls"), sousTitre: "Funnelia", corps, large: true, navigation: "document", boutons: [{ label: T("Fermer", "Close"), classe: "btn-principal", action: fermerFenetre }] });
+  ouvrirFenetre({ titre: jeu.mode === "menu" ? T("Comment ça marche ?", "How does it work?") : T("Aide et commandes", "Help and controls"), sousTitre: "NovaTeur", corps, large: true, navigation: "document", boutons: [{ label: T("Fermer", "Close"), classe: "btn-principal", action: fermerFenetre }] });
 }
 
 /* ---------- G4. Notifications empilées ---------- */
@@ -8120,7 +8120,7 @@ function ouvrirCertificat() {
   const nb = portefeuille();
   const corps = `
     <div class="certificat">
-      <div class="marque"><span class="marque-logo" aria-hidden="true">${LOGO_FUNNELIA}</span><div><p class="marque-nom">Funnelia</p><p class="marque-devise">${T("Simulateur de conversion commerciale", "Sales conversion simulator")}</p></div></div>
+      <div class="marque"><span class="marque-logo" aria-hidden="true">${LOGO_FUNNELIA}</span><div><p class="marque-nom">NovaTeur</p><p class="marque-devise">${T("Simulateur de conversion commerciale", "Sales conversion simulator")}</p></div></div>
       <p class="certificat-titre">${T("Certificat de parcours", "Certificate of completion")}</p>
       <p class="certificat-nom">${echapper(resultats.nom || T("Participant", "Participant"))}</p>
       <p class="certificat-texte">${T("a parcouru l'ensemble du tunnel de conversion, de l'inconnu au client signé, en profil", "has completed the whole conversion funnel, from stranger to signed customer, as a")} <strong>${PROFILS[profil].nom}</strong> (${libelleExigence()}).</p>
@@ -8134,7 +8134,7 @@ function ouvrirCertificat() {
       <p class="certificat-date">${T("Délivré le", "Issued on")} ${new Date().toLocaleDateString(LOCALE, { day: "2-digit", month: "long", year: "numeric" })}</p>
     </div>`;
   ouvrirFenetre({
-    titre: T("Certificat Funnelia", "Funnelia certificate"), sousTitre: T("À imprimer ou à enregistrer en PDF", "Print it or save it as a PDF"), corps, large: true, navigation: "document",
+    titre: T("Certificat NovaTeur", "NovaTeur certificate"), sousTitre: T("À imprimer ou à enregistrer en PDF", "Print it or save it as a PDF"), corps, large: true, navigation: "document",
     boutons: [{ label: T("Imprimer", "Print"), action: () => { document.body.classList.add("impression-certificat"); window.print(); document.body.classList.remove("impression-certificat"); } }, { label: T("Fermer", "Close"), classe: "btn-principal", action: fermerFenetre }]
   });
 }
@@ -11112,7 +11112,7 @@ function exporterAvantApres() {
   const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
   const lien = document.createElement("a");
   lien.href = URL.createObjectURL(blob);
-  lien.download = `funnelia-${EN ? "before-after" : "avant-apres"}-${new Date().toISOString().slice(0, 10)}.csv`;
+  lien.download = `novateur-${EN ? "before-after" : "avant-apres"}-${new Date().toISOString().slice(0, 10)}.csv`;
   document.body.appendChild(lien); lien.click(); lien.remove();
   setTimeout(() => URL.revokeObjectURL(lien.href), 1000);
 }

@@ -1,10 +1,10 @@
 # Ouverture du code (lot 5)
 
-Objectif : que n'importe quel formateur, étudiant ou développeur puisse **jouer**, **réutiliser** et **améliorer** Funnelia, en sachant ce qu'il a le droit de faire, sans exposer de donnée personnelle.
+Objectif : que n'importe quel formateur, étudiant ou développeur puisse **jouer**, **réutiliser** et **améliorer** NovaTeur, en sachant ce qu'il a le droit de faire, sans exposer de donnée personnelle.
 
 ## Choix à défendre
 
-- **Deux licences, une règle par dossier.** Le code est sous MIT : la licence la plus simple et la plus répandue, qui autorise tout usage, y compris dans une formation payante. Les contenus pédagogiques (`textes/`, `docs/`, README) sont sous CC BY-SA 4.0 : on peut les adapter, à condition de citer Funnelia et de partager l'adaptation sous la même licence, pour que les améliorations reviennent à la communauté. La frontière suit les dossiers, ce qui la rend vérifiable d'un coup d'œil.
+- **Deux licences, une règle par dossier.** Le code est sous MIT : la licence la plus simple et la plus répandue, qui autorise tout usage, y compris dans une formation payante. Les contenus pédagogiques (`textes/`, `docs/`, README) sont sous CC BY-SA 4.0 : on peut les adapter, à condition de citer NovaTeur et de partager l'adaptation sous la même licence, pour que les améliorations reviennent à la communauté. La frontière suit les dossiers, ce qui la rend vérifiable d'un coup d'œil.
 - **Éléments de tiers compatibles.** Three.js (MIT), la police Inter (OFL) et les personnages Quaternius (CC0) autorisent tous la redistribution. Tout le reste (décor, textures, sons, logo) est généré par le code. Chaque élément est listé dans `CREDITS.md`.
 - **Textes dans des fichiers `.js`, pas `.json`.** Un fichier JSON se charge par `fetch`, que les navigateurs bloquent quand on ouvre `index.html` par double-clic (`file://`). Un fichier `.js` chargé par une balise `<script>` fonctionne partout, sans serveur.
 - **Le français et l'anglais côte à côte.** Chaque texte s'écrit `{ fr: "…", en: "…" }` : un traducteur voit les deux versions ensemble, et `outils/verifier-textes.py` refuse une paire incomplète. C'est la règle « FR et EN toujours synchronisés » rendue vérifiable par une machine.
