@@ -7246,7 +7246,7 @@ function terminerNiveau(succes, etoiles, texte, options = {}) {
 }
 
 /* Passage automatique à l'étape suivante après une mission réussie (bilan). */
-const DELAI_SUITE_AUTO = 15;   // secondes
+const DELAI_SUITE_AUTO = 10;   // secondes
 let suiteAuto = null;
 function annulerSuiteAuto() {
   if (suiteAuto) clearInterval(suiteAuto);

@@ -243,7 +243,7 @@ Puis **3 points sont retirés par aide** utilisée (score final entre 0 et 100).
 
 À la fin de chaque mission, le **bilan** affiche : statut, étoiles, score, erreurs (sur 5), durée réelle, KPI de l'étape avec leur cible, compétences mobilisées (en %), journal des décisions, rang au classement du poste, et ce qu'il faut retenir.
 
-**Passage automatique à l'étape suivante.** Quand la mission est réussie (et qu'il reste une étape après elle), le bouton principal du bilan devient « Étape suivante : *phase* (15 s) » : un compte à rebours de 15 secondes ouvre ensuite tout seul le briefing de l'étape suivante. Le joueur peut y aller tout de suite en cliquant sur le bouton, cliquer sur « Rester sur le bilan » pour arrêter le compte à rebours et lire tranquillement, ou choisir « Rejouer la mission » / « Changer d'étape ». Après un échec, rien n'est automatique : le bouton principal propose de recommencer la mission. Pas de passage automatique non plus après la dernière étape (Fidélisation) ni en mode démonstration.
+**Passage automatique à l'étape suivante.** Quand la mission est réussie (et qu'il reste une étape après elle), le bouton principal du bilan devient « Étape suivante : *phase* (10 s) » : un compte à rebours de 10 secondes ouvre ensuite tout seul le briefing de l'étape suivante. Le joueur peut y aller tout de suite en cliquant sur le bouton, cliquer sur « Rester sur le bilan » pour arrêter le compte à rebours et lire tranquillement, ou choisir « Rejouer la mission » / « Changer d'étape ». Après un échec, rien n'est automatique : le bouton principal propose de recommencer la mission. Pas de passage automatique non plus après la dernière étape (Fidélisation) ni en mode démonstration.
 
 L'accueil affiche ensuite :
 

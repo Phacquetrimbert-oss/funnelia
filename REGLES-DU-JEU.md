@@ -80,7 +80,7 @@ Pendant une mission, des situations hors script peuvent arriver : une journalist
 
 À la fin de chaque mission, un **bilan** affiche votre score sur 100, vos indicateurs (KPI), les compétences travaillées et vos erreurs expliquées.
 
-Si la mission est réussie, le jeu **passe automatiquement à l'étape suivante** au bout de 15 secondes (compte à rebours affiché sur le bouton). Cliquez sur « Rester sur le bilan » pour prendre le temps de le lire. Après un échec, vous restez sur le bilan et pouvez recommencer.
+Si la mission est réussie, le jeu **passe automatiquement à l'étape suivante** au bout de 10 secondes (compte à rebours affiché sur le bouton). Cliquez sur « Rester sur le bilan » pour prendre le temps de le lire. Après un échec, vous restez sur le bilan et pouvez recommencer.
 
 **Mission réussie :**
 45 points
