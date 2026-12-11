@@ -219,6 +219,21 @@
     </div>
   </div>
 
+  <!-- Saisie des KPI « avant » (connexion) -->
+  <div id="ecran-avant" class="ecran cache">
+    <div class="carte-ecran carte-large saisie-avant">
+      <p class="badge" data-en="Before / after dashboard">Tableau de bord avant / après</p>
+      <h2 data-en="Your performance before playing">Votre performance avant de jouer</h2>
+      <p class="contexte" data-en="Enter your current sales KPIs (your real figures, or your best estimate). After the missions, the dashboard compares them with the same KPIs measured in the game. Every field is optional: leave blank what you don't track.">Saisissez vos KPI commerciaux actuels (vos chiffres réels, ou votre meilleure estimation). Après les missions, le tableau de bord les compare aux mêmes KPI mesurés dans le jeu. Tous les champs sont facultatifs : laissez vide ce que vous ne suivez pas.</p>
+      <label class="champ aa-periode"><span data-en="Reference period">Période de référence</span><input id="avant-periode" type="text" maxlength="40" placeholder="ex. : 3 derniers mois" data-en-placeholder="e.g. last 3 months" autocomplete="off"></label>
+      <div id="avant-formulaire" class="aa-formulaire"></div>
+      <div class="boutons">
+        <button id="btn-avant-plus-tard" class="btn-secondaire" data-en="Later">Plus tard</button>
+        <button id="btn-avant-valider" class="btn-principal" data-en="Save and continue">Enregistrer et continuer</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Accueil -->
   <div id="ecran-accueil" class="ecran cache">
     <div class="carte-ecran carte-large accueil">
@@ -301,7 +316,8 @@
 
       <div class="suivi-entete">
         <h2 data-en="Your progress">Votre suivi</h2>
-        <button id="btn-kpi-accueil" class="btn-secondaire btn-petit" data-en="Sales dashboard">Tableau de bord</button>
+        <span class="suivi-actions"><button id="btn-avant-apres-accueil" class="btn-secondaire btn-petit" data-en="Before / after">Avant / après</button>
+        <button id="btn-kpi-accueil" class="btn-secondaire btn-petit" data-en="Sales dashboard">Tableau de bord</button></span>
       </div>
       <nav class="onglets-accueil" role="tablist" aria-label="Suivi" data-en-aria-label="Progress">
         <button type="button" role="tab" data-onglet-accueil="progression" class="onglet-accueil" data-en="Progress">Progression</button>

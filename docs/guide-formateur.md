@@ -70,6 +70,9 @@ Le briefing de chaque mission (bouton « Détails ») affiche les critères exac
 
 ## Récupérer les résultats
 
+**Tableau de bord avant / après.** À la connexion, chaque participant saisit ses KPI commerciaux actuels (réels ou estimés) ; après les missions, l'onglet « Avant / après » du tableau de bord les compare aux mêmes KPI mesurés en jeu, avec la cible et le sens de l'évolution. Demandez aux participants de remplir l'écran avant la première mission (5 minutes), puis d'exporter le tableau en CSV à la fin de la séance : c'est une bonne base pour le débriefing (« quel KPI avez-vous le plus fait bouger ? lequel reste à travailler ? »).
+
+
 Onglet **Historique** de l'accueil (rubrique « Votre suivi ») → **Exporter (CSV)**. Le fichier s'ouvre dans un tableur (séparateur point-virgule, UTF-8) et contient une ligne par mission jouée : date, participant, portefeuille (avec la mention « réelle » ou « par défaut »), profil, étape, exigence, statut, niveau, score, erreurs, aides, durée, résultats et indicateurs. Les dernières colonnes servent aux tests joueurs : fin de mission (terminée ou abandon), durée réelle, temps en pause et en accéléré (en secondes), nombre d'accélérations, durée simulée et horodatage.
 
 Les missions **abandonnées** (retour à l'accueil, autre mission, onglet fermé) figurent aussi dans l'export, mais pas dans l'historique affiché ni dans le classement.

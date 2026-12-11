@@ -472,6 +472,21 @@ Une demande de démonstration non rappelée à temps est **perdue** : le prospec
 | Toutes | CLV | ARR × marge brute (80 %) × durée de vie | — |
 | Toutes | Taux de conversion global | Produit des taux de chaque étape | « sur 1 000 inconnus, X clients » |
 
+### Le tableau de bord avant / après
+
+Le joueur saisit à la **connexion** (après « Commencer ») ses KPI actuels, réels ou estimés, avec une période de référence ; tous les champs sont facultatifs et modifiables plus tard. Le jeu enregistre à la fin de chaque mission (réussie, échouée ou interrompue) les valeurs numériques des mêmes KPI. L'onglet **Avant / après** du tableau de bord (touche K, ou bouton « Avant / après » de l'accueil) affiche pour chacun : avant, après (dernière mission jouée de chaque étape, pour le profil en cours), évolution colorée selon le sens du KPI (un coût ou un délai qui baisse est une amélioration) et cible du jeu. Quatre tuiles résument : KPI améliorés, KPI à travailler, nombre de KPI saisis avant et mesurés après. Le tableau s'exporte en CSV.
+
+| Étape | KPI du tableau avant / après |
+|---|---|
+| Prospection | Prospects qualifiés · taux échange → prospect · part des contacts dans la cible (cible ≥ 62 %) · coût par visiteur (≤ 3,40 €) |
+| Captation | Leads qualifiés · taux de conversion visiteur → lead (≥ 2,5 %) · coût par lead (≤ 60 €) · délai moyen de rappel (≤ 2 h) · rendez-vous obtenus |
+| Qualification | Taux de qualification (SQL ÷ leads traités) · fiabilité du scoring (100 %) · critères BANT connus par lead (≥ 3 / 4) · démonstrations réussies · taux lead → opportunité |
+| Closing | Taux de closing · chiffre d'affaires signé (ARR) · panier moyen · remise moyenne (≤ 10 %) · cycle de vente (≤ 45 jours) · coût d'acquisition client (≤ 600 €) |
+| Fidélisation | Taux de rétention · taux d'attrition (churn) · rétention nette du revenu (≥ 105 %) · valeur vie client (CLV) · NPS (≥ +30) · recommandations |
+| Tunnel global | Conversion globale prospect → client (produit des taux des étapes 2 à 4) · atteinte des objectifs (part des missions réussies) |
+
+Les **taux et ratios** se comparent directement ; les **volumes** (prospects, leads, chiffre d'affaires) dépendent de la période et servent surtout au débriefing.
+
 ---
 
 ## 8. Jeu de plateau : règles complètes

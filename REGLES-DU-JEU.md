@@ -119,6 +119,21 @@ Si la mission est réussie, le jeu **passe automatiquement à l'étape suivante*
 - **Le tableau de bord d'équipe** (touche K) vous compare à sept autres commerciaux : chiffre d'affaires, prévisionnel, marge, rentabilité.
 - Badges, classement sur le poste et certificat récompensent votre parcours.
 
+## Le tableau de bord avant / après
+
+À la **connexion** (bouton « Commencer »), le jeu vous demande vos **KPI commerciaux actuels** : vos chiffres réels, ou votre meilleure estimation, sur une période de référence (par exemple « 3 derniers mois »). Tous les champs sont facultatifs ; « Plus tard » permet de passer, et l'écran revient à la connexion suivante tant que rien n'est saisi.
+
+Après les missions, l'onglet **Avant / après** du tableau de bord (bouton « Avant / après » de l'accueil, ou touche K) compare chaque KPI : **avant** (votre saisie), **après** (mesuré dans le jeu, à la dernière mission jouée de chaque étape, profil en cours), **évolution** (en vert si elle va dans le bon sens, en rouge sinon) et **cible**. « Modifier mes données « avant » » corrige la saisie ; « Exporter (CSV) » télécharge le tableau.
+
+| Étape | KPI du tableau avant / après |
+|---|---|
+| Prospection | Prospects qualifiés · taux échange → prospect · part des contacts dans la cible (cible ≥ 62 %) · coût par visiteur (≤ 3,40 €) |
+| Captation | Leads qualifiés · taux de conversion visiteur → lead (≥ 2,5 %) · coût par lead (≤ 60 €) · délai moyen de rappel (≤ 2 h) · rendez-vous obtenus |
+| Qualification | Taux de qualification (SQL ÷ leads traités) · fiabilité du scoring (100 %) · critères BANT connus par lead (≥ 3 / 4) · démonstrations réussies · taux lead → opportunité |
+| Closing | Taux de closing · chiffre d'affaires signé (ARR) · panier moyen · remise moyenne (≤ 10 %) · cycle de vente (≤ 45 jours) · coût d'acquisition client (≤ 600 €) |
+| Fidélisation | Taux de rétention · taux d'attrition (churn) · rétention nette du revenu (≥ 105 %) · valeur vie client (CLV) · NPS (≥ +30) · recommandations |
+| Tunnel global | Conversion globale prospect → client (produit des taux des étapes 2 à 4) · atteinte des objectifs (part des missions réussies) |
+
 ## Les commandes
 
 | Action | Clavier |

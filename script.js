@@ -215,6 +215,8 @@ function resultatsVierges() {
     trajectoire: { terrain: [], sedentaire: [] },
     tunnels: { terrain: Array(NB_ETAPES).fill(null), sedentaire: Array(NB_ETAPES).fill(null) },
     historique: [],
+    mesures: { terrain: Array(NB_ETAPES).fill(null), sedentaire: Array(NB_ETAPES).fill(null) },   // KPI « après » (dernière mission de chaque étape)
+    avant: null,            // KPI « avant » saisis à la connexion : { valeurs, periode, date }
     abandons: []            // missions quittées avant la fin (tests joueurs), hors historique et classement
   };
 }
@@ -6778,7 +6780,7 @@ const PROFILS = {
   terrain: { nom: (EN ? "Field" : "Terrain"), description: (EN ? "Field sales rep: you meet your customers face to face in the client rooms on the floor (demos, presentations, business reviews). You read body language, but each in-person meeting takes time and a room." : "Commercial terrain : vous recevez vos clients en face à face dans les salons clients de l'étage (démonstrations, soutenances, revues d'activité). Vous lisez le non-verbal, mais chaque rendez-vous présentiel mobilise du temps et une salle.") },
   sedentaire: { nom: (EN ? "Inside sales" : "Sédentaire"), description: (EN ? "Inside sales rep: you work from your desk in the sales open space (phone, video, email). You handle more volume, with subtler signals, switchboards to get past and voicemails." : "Commercial sédentaire : vous travaillez depuis votre poste de l'open space commercial (téléphone, visio, e-mail). Vous gérez plus de volume, avec des signaux plus discrets, des standards à franchir et des messageries.") }
 };
-const ECRANS = ["ecran-demarrage", "ecran-accueil", "ecran-briefing", "ecran-bilan", "ecran-pause"];
+const ECRANS = ["ecran-demarrage", "ecran-avant", "ecran-accueil", "ecran-briefing", "ecran-bilan", "ecran-pause"];
 function afficherEcran(id) {
   ECRANS.forEach(e => $(e).classList.toggle("cache", e !== id));
   liberer();
@@ -6786,6 +6788,7 @@ function afficherEcran(id) {
 }
 function focusEcran() {
   if (jeu.mode === "menu" && demarrageVisible()) focusInitial($("ecran-demarrage"), "#btn-commencer");
+  else if (jeu.mode === "menu" && avantVisible()) focusInitial($("ecran-avant"), "#avant-periode");
   else if (jeu.mode === "menu") focusInitial($("ecran-accueil"), "#btn-hero");
   else if (jeu.mode === "briefing") focusInitial($("ecran-briefing"), "#btn-demarrer");
   else if (jeu.mode === "bilan") focusInitial($("bilan-boutons"), ".btn-principal");
@@ -7233,6 +7236,7 @@ function terminerNiveau(succes, etoiles, texte, options = {}) {
     ...tempsDetailles(date), fin: "terminee"
   };
   jeu.enCours = false;
+  enregistrerMesures(i, n, statut);
   resultats.historique.push(entree);
   if (resultats.historique.length > 500) resultats.historique.splice(0, resultats.historique.length - 500);
   sauverResultats();
@@ -7427,6 +7431,7 @@ $("btn-son").addEventListener("click", basculerSon);
 $("btn-pause-equipe").addEventListener("click", () => ouvrirOrganigramme());
 $("btn-pause-kpi").addEventListener("click", () => ouvrirTableauDeBord());
 $("btn-kpi-accueil").addEventListener("click", () => ouvrirTableauDeBord());
+$("btn-avant-apres-accueil").addEventListener("click", () => ouvrirTableauDeBord("avantapres"));
 $("btn-guide-accueil").addEventListener("click", ouvrirGuide);
 $("btn-briefing-guide").addEventListener("click", ouvrirGuide);
 // Briefing : « Détails » déplie objectif, tunnel, profil et critères (souris ou clavier ← →)
@@ -7460,6 +7465,7 @@ $("btn-reinitialiser").addEventListener("click", () => {
     trajectoire: { terrain: [], sedentaire: [] },
     tunnels: { terrain: Array(NB_ETAPES).fill(null), sedentaire: Array(NB_ETAPES).fill(null) },
     historique: [],
+    mesures: { terrain: Array(NB_ETAPES).fill(null), sedentaire: Array(NB_ETAPES).fill(null) },
     abandons: []
   });
   sauverResultats();
@@ -7588,6 +7594,7 @@ document.addEventListener("keydown", e => {
     case "fenetre": clavierFenetre(e, cle); return;
     case "dialogue": clavierEntretien(e, cle); return;
     case "menu":
+      if (avantVisible()) { clavierGrille(e, cle, $("ecran-avant")); return; }
       if (cle === "g" && !e.repeat && !demarrageVisible()) { ouvrirGuide(); return; }
       if (cle === "h" && !e.repeat && !demarrageVisible()) { ouvrirAide(); return; }
       if (cle === "k" && !e.repeat && !demarrageVisible()) { ouvrirTableauDeBord(); return; }
@@ -8241,7 +8248,11 @@ function majDidacticiel() {
 /* ---------- G8. Liaisons de l'interface ---------- */
 document.querySelectorAll("[data-langue]").forEach(b => b.addEventListener("click", () => { son("clic"); choisirLangue(b.dataset.langue); }));
 document.querySelectorAll("[data-onglet-accueil]").forEach(b => b.addEventListener("click", () => { son("clic"); afficherOngletAccueil(b.dataset.ongletAccueil); }));
-$("btn-commencer").addEventListener("click", () => { son("clic"); afficherAccueil(); });
+$("btn-commencer").addEventListener("click", () => {
+  son("clic");
+  // Connexion : saisie des KPI « avant » tant qu'aucun n'a été enregistré
+  if (!resultats.avant || !Object.keys(resultats.avant.valeurs || {}).length) afficherSaisieAvant(); else afficherAccueil();
+});
 $("btn-aide-accueil").addEventListener("click", () => ouvrirAide());
 $("btn-reglages-accueil").addEventListener("click", () => ouvrirReglages());
 $("btn-pause-aide").addEventListener("click", () => ouvrirAide());
@@ -10900,9 +10911,11 @@ const tuileKpi = (label, valeur, detail, ton = "") => `<div class="kpi-tuile ${t
 /* ---------- K3. Tableau de bord commercial ---------- */
 const ONGLETS_KPI = [
   ["synthese", T("Synthèse", "Overview")], ["ca", T("Évolution du CA", "Revenue trend")], ["previsionnel", T("CA prévisionnel", "Forecast")],
-  ["marge", T("Marge et rentabilité", "Margin and profitability")], ["tunnel", T("Tunnel de conversion", "Conversion funnel")]
+  ["marge", T("Marge et rentabilité", "Margin and profitability")], ["tunnel", T("Tunnel de conversion", "Conversion funnel")],
+  ["avantapres", T("Avant / après", "Before / after")]
 ];
 function contenuKpi(onglet) {
+  if (onglet === "avantapres") return contenuAvantApres();
   const { liste, moyenne, moi } = donneesEquipe();
   const tri = cle => liste.slice().sort((a, b) => b[cle] - a[cle]);
   const lignes = (cle, l = tri(cle)) => l.map(x => ({ label: x.moi ? T("Vous", "You") : x.nom, valeur: x[cle], moi: x.moi }));
@@ -10975,6 +10988,8 @@ function ouvrirTableauDeBord(onglet = "synthese") {
     onOuverture: corps => {
       rendre_(corps);
       corps.addEventListener("click", e => {
+        const aa = e.target.closest("[data-aa]");
+        if (aa) { son("clic"); if (aa.dataset.aa === "csv") exporterAvantApres(); else { fermerFenetre(); afficherSaisieAvant(); } return; }
         const b = e.target.closest("[data-kpi]");
         if (!b) return;
         actuel = Number(b.dataset.kpi);
@@ -10986,6 +11001,197 @@ function ouvrirTableauDeBord(onglet = "synthese") {
   });
 }
 function ouvrirTableauEquipe() { ouvrirTableauDeBord("synthese"); }
+
+/* ---------- K5. Tableau de bord avant / après ----------
+   « Avant » : la performance du participant saisie à la connexion (ses chiffres
+   réels ou son estimation, sur une période de référence). « Après » : les mêmes
+   indicateurs mesurés dans le jeu, à la dernière mission jouée de chaque étape
+   (profil en cours). Tous les KPI de suivi d'un commercial, étape par étape. */
+const GROUPES_PERF = [
+  { cle: 0, nom: (EN ? "Prospecting" : "Prospection"), couleur: "#1e3a8a" },
+  { cle: 1, nom: (EN ? "Lead capture" : "Captation"), couleur: "#0e7490" },
+  { cle: 2, nom: "Qualification", couleur: "#047857" },
+  { cle: 3, nom: "Closing", couleur: "#92400e" },
+  { cle: 4, nom: (EN ? "Retention" : "Fidélisation"), couleur: "#6b2140" },
+  { cle: 5, nom: (EN ? "Overall funnel" : "Tunnel global"), couleur: "#334155" }
+];
+// unite : % · € · nb · h · j · /4 · pts ; sens : 1 = plus c'est haut mieux c'est, -1 = l'inverse
+const KPI_PERF = [
+  { id: "prospects", g: 0, nom: (EN ? "Qualified prospects (meeting booked)" : "Prospects qualifiés (RDV fixé)"), unite: "nb", sens: 1 },
+  { id: "txContactProspect", g: 0, nom: (EN ? "Conversation → prospect rate" : "Taux échange → prospect"), unite: "%", sens: 1 },
+  { id: "partCible", g: 0, nom: (EN ? "Share of contacts on target" : "Part des contacts dans la cible"), unite: "%", sens: 1, cible: 62 },
+  { id: "coutVisiteur", g: 0, nom: (EN ? "Cost per visitor" : "Coût par visiteur"), unite: "€", sens: -1, cible: 3.4, precis: true },
+  { id: "leads", g: 1, nom: (EN ? "Qualified leads" : "Leads qualifiés"), unite: "nb", sens: 1 },
+  { id: "txVisiteurLead", g: 1, nom: (EN ? "Visitor → lead conversion rate" : "Taux de conversion visiteur → lead"), unite: "%", sens: 1, cible: 2.5, precis: true },
+  { id: "cpl", g: 1, nom: (EN ? "Cost per lead (CPL)" : "Coût par lead (CPL)"), unite: "€", sens: -1, cible: 60 },
+  { id: "delaiRappel", g: 1, nom: (EN ? "Average call-back time" : "Délai moyen de rappel"), unite: "h", sens: -1, cible: 2, precis: true },
+  { id: "rdvCaptation", g: 1, nom: (EN ? "Meetings booked" : "Rendez-vous obtenus"), unite: "nb", sens: 1 },
+  { id: "txQualification", g: 2, nom: (EN ? "Qualification rate (SQL ÷ leads handled)" : "Taux de qualification (SQL ÷ leads traités)"), unite: "%", sens: 1 },
+  { id: "fiabiliteScoring", g: 2, nom: (EN ? "Scoring reliability" : "Fiabilité du scoring"), unite: "%", sens: 1, cible: 100 },
+  { id: "bant", g: 2, nom: (EN ? "BANT criteria known per lead" : "Critères BANT connus par lead"), unite: "/4", sens: 1, cible: 3, precis: true },
+  { id: "demos", g: 2, nom: (EN ? "Successful demos" : "Démonstrations réussies"), unite: "nb", sens: 1 },
+  { id: "txLeadOpportunite", g: 2, nom: (EN ? "Lead → opportunity rate" : "Taux lead → opportunité"), unite: "%", sens: 1 },
+  { id: "txClosing", g: 3, nom: (EN ? "Closing rate (opportunity → customer)" : "Taux de closing (opportunité → client)"), unite: "%", sens: 1 },
+  { id: "caSigne", g: 3, nom: (EN ? "Revenue signed (ARR)" : "Chiffre d'affaires signé (ARR)"), unite: "€", sens: 1 },
+  { id: "panier", g: 3, nom: (EN ? "Average deal size (ARR per contract)" : "Panier moyen (ARR par contrat)"), unite: "€", sens: 1 },
+  { id: "remise", g: 3, nom: (EN ? "Average discount" : "Remise moyenne"), unite: "%", sens: -1, cible: 10, precis: true },
+  { id: "cycle", g: 3, nom: (EN ? "Average sales cycle" : "Cycle de vente moyen"), unite: "j", sens: -1, cible: 45 },
+  { id: "cpa", g: 3, nom: (EN ? "Customer acquisition cost (CPA)" : "Coût d'acquisition client (CPA)"), unite: "€", sens: -1, cible: 600 },
+  { id: "retention", g: 4, nom: (EN ? "Customer retention rate" : "Taux de rétention client"), unite: "%", sens: 1 },
+  { id: "churn", g: 4, nom: (EN ? "Churn rate" : "Taux d'attrition (churn)"), unite: "%", sens: -1 },
+  { id: "nrr", g: 4, nom: (EN ? "Net revenue retention (NRR)" : "Rétention nette du revenu (NRR)"), unite: "%", sens: 1, cible: 105 },
+  { id: "clv", g: 4, nom: (EN ? "Average customer lifetime value (CLV)" : "Valeur vie client moyenne (CLV)"), unite: "€", sens: 1 },
+  { id: "nps", g: 4, nom: "Net Promoter Score (NPS)", unite: "pts", sens: 1, cible: 30 },
+  { id: "recos", g: 4, nom: (EN ? "Referrals obtained" : "Recommandations obtenues"), unite: "nb", sens: 1 },
+  { id: "txGlobal", g: 5, nom: (EN ? "Overall conversion (prospect → customer)" : "Conversion globale (prospect → client)"), unite: "%", sens: 1, precis: true },
+  { id: "atteinte", g: 5, nom: (EN ? "Target achievement (missions succeeded)" : "Atteinte des objectifs (missions réussies)"), unite: "%", sens: 1 }
+];
+const KPI_PAR_ID = Object.fromEntries(KPI_PERF.map(k => [k.id, k]));
+
+// Valeurs numériques mesurées à la fin d'une mission (étape i du tunnel)
+function mesuresMission(i, n) {
+  const ratio = (a, b) => (b > 0 ? a / b * 100 : null);
+  const fini = v => (Number.isFinite(v) ? v : null);
+  if (i === 0) {
+    const r = M1.resultats(n);
+    return { prospects: n.contacts, txContactProspect: ratio(n.contacts, n.rencontres), partCible: fini(r.partCible), coutVisiteur: fini(r.cpv) };
+  }
+  if (i === 1) {
+    const r = M2.calculs(n);
+    return { leads: n.qualifies, txVisiteurLead: fini(r.conversion), cpl: fini(r.cpl), delaiRappel: r.delai === null ? null : r.delai / 60, rdvCaptation: n.rdv };
+  }
+  if (i === 2) {
+    const traites = n.comptes.filter(a => !["a_appeler", "message"].includes(a.etat)).length;
+    const sql = n.comptes.filter(a => a.decision === "sql").length;
+    return {
+      txQualification: ratio(sql, traites), fiabiliteScoring: ratio(n.justes, n.decisions),
+      bant: n.couverture.length ? n.couverture.reduce((a, b) => a + b, 0) / n.couverture.length : null,
+      demos: n.rdv, txLeadOpportunite: ratio(n.rdv, n.comptes.length)
+    };
+  }
+  if (i === 3) {
+    const s = M4.stats(n), k = s.signes.length;
+    return { txClosing: ratio(k, n.opps.length), caSigne: s.ca, panier: k ? s.panier : null, remise: k ? s.remise : null, cycle: k ? s.cycle : null, cpa: fini(s.cpa) };
+  }
+  const r = M5.calculs(n);
+  return { retention: fini(r.retention), churn: Number.isFinite(r.retention) ? 100 - r.retention : null, nrr: fini(r.nrr), clv: fini(r.clv), nps: r.nps, recos: n.recos };
+}
+function enregistrerMesures(i, n, statut) {
+  if (!resultats.mesures) resultats.mesures = { terrain: Array(NB_ETAPES).fill(null), sedentaire: Array(NB_ETAPES).fill(null) };
+  let valeurs = {};
+  try { valeurs = mesuresMission(i, n); } catch (e) { valeurs = {}; }
+  resultats.mesures[jeu.profil][i] = { valeurs, statut, date: new Date().toLocaleDateString(LOCALE) };
+}
+// « Après » : dernière mesure de chaque étape pour le profil en cours, plus les KPI globaux
+function valeursApres(profil = resultats.profil) {
+  const v = {};
+  const mes = (resultats.mesures && resultats.mesures[profil]) || [];
+  mes.forEach(m => { if (m) Object.entries(m.valeurs || {}).forEach(([k, x]) => { if (x !== null && x !== undefined) v[k] = x; }); });
+  const tn = resultats.tunnels[profil];
+  if (tn.slice(1, 4).every(Boolean)) v.txGlobal = tn.slice(1, 4).reduce((p, t) => p * t.taux / 100, 1) * 100;
+  const jouees = mes.filter(Boolean);
+  if (jouees.length) v.atteinte = jouees.filter(m => m.statut === "reussi").length / jouees.length * 100;
+  return v;
+}
+function formatPerf(k, v) {
+  if (v === null || v === undefined || !Number.isFinite(v)) return "—";
+  const d = k.precis ? Math.round(v * 10) / 10 : Math.round(v);
+  const txt = k.precis ? decimal(d) : nombre(d);
+  if (k.unite === "%") return EN ? `${txt}%` : `${txt} %`;
+  if (k.unite === "€") return k.precis ? eurosPrecis(v) : euros(v);
+  if (k.unite === "h") return `${txt} h`;
+  if (k.unite === "j") return EN ? `${txt} days` : `${txt} j`;
+  if (k.unite === "/4") return `${txt} / 4`;
+  if (k.unite === "pts") return `${v > 0 ? "+" : ""}${txt}`;
+  return txt;
+}
+function ecartPerf(k, avant, apres) {
+  if (![avant, apres].every(Number.isFinite)) return { html: "—", ton: "" };
+  const d = apres - avant;
+  const ton = d === 0 ? "" : d * k.sens > 0 ? "kpi-plus" : "kpi-moins";
+  const val = k.unite === "%" ? `${decimal(Math.round(Math.abs(d) * 10) / 10)} pts` : formatPerf(Object.assign({}, k, { unite: k.unite === "pts" ? "nb" : k.unite }), Math.abs(d));
+  const sensTxt = d === 0 ? "stable" : d * k.sens > 0 ? (EN ? "better" : "mieux") : (EN ? "worse" : "moins bien");
+  return { html: `${d > 0 ? "▲ +" : d < 0 ? "▼ −" : "= "}${val} · ${sensTxt}`, ton };
+}
+const ciblePerf = k => (k.cible === undefined ? "—" : `${k.sens > 0 ? "≥" : "≤"} ${formatPerf(k, k.cible)}`);
+function lireNombre(txt) {
+  const t = String(txt || "").replace(/[\s  €%]/g, "").replace(/[a-zA-Z]/g, "").replace(",", ".");
+  if (!t) return null;
+  const v = parseFloat(t);
+  return Number.isFinite(v) ? v : null;
+}
+
+// Onglet « Avant / après » du tableau de bord
+function contenuAvantApres() {
+  const avant = (resultats.avant && resultats.avant.valeurs) || {};
+  const apres = valeursApres();
+  let mieux = 0, moins = 0, comparables = 0;
+  KPI_PERF.forEach(k => { const a = avant[k.id], b = apres[k.id]; if (Number.isFinite(a) && Number.isFinite(b)) { comparables++; if ((b - a) * k.sens > 0) mieux++; else if ((b - a) * k.sens < 0) moins++; } });
+  const nbAvant = KPI_PERF.filter(k => Number.isFinite(avant[k.id])).length;
+  const nbApres = KPI_PERF.filter(k => Number.isFinite(apres[k.id])).length;
+  const periode = resultats.avant && resultats.avant.periode ? echapper(resultats.avant.periode) : (EN ? "not specified" : "non précisée");
+  let h = `<div class="kpi-tuiles">
+    ${tuileKpi((EN ? "KPIs improved" : "KPI améliorés"), `${mieux} / ${comparables}`, (EN ? "among KPIs filled in before and measured in the game" : "parmi les KPI saisis avant et mesurés en jeu"), mieux && mieux >= moins ? "bon" : "")}
+    ${tuileKpi((EN ? "KPIs to work on" : "KPI à travailler"), `${moins}`, (EN ? "worse after than before" : "moins bons après qu'avant"), moins ? "faible" : "")}
+    ${tuileKpi((EN ? "“Before” filled in" : "« Avant » saisis"), `${nbAvant} / ${KPI_PERF.length}`, (EN ? `reference period: ${periode}` : `période de référence : ${periode}`))}
+    ${tuileKpi((EN ? "“After” measured" : "« Après » mesurés"), `${nbApres} / ${KPI_PERF.length}`, (EN ? `latest mission of each stage · ${PROFILS[resultats.profil].nom} profile` : `dernière mission de chaque étape · profil ${PROFILS[resultats.profil].nom}`))}
+  </div>`;
+  h += `<div class="aa-tableau"><table class="kpi-table aa-table"><thead><tr><th>${EN ? "Indicator" : "Indicateur"}</th><th>${EN ? "Before" : "Avant"}</th><th>${EN ? "After (game)" : "Après (jeu)"}</th><th>${EN ? "Change" : "Évolution"}</th><th>${EN ? "Target" : "Cible"}</th></tr></thead><tbody>`;
+  GROUPES_PERF.forEach(g => {
+    h += `<tr class="aa-groupe"><th colspan="5" style="--c:${g.couleur}">${echapper(g.nom)}</th></tr>`;
+    KPI_PERF.filter(k => k.g === g.cle).forEach(k => {
+      const a = avant[k.id], b = apres[k.id], e = ecartPerf(k, a, b);
+      const atteint = k.cible !== undefined && Number.isFinite(b) ? ((b - k.cible) * k.sens >= 0 ? " aa-ok" : " aa-ko") : "";
+      h += `<tr><td>${echapper(k.nom)}</td><td>${formatPerf(k, a)}</td><td class="aa-apres${atteint}">${formatPerf(k, b)}</td><td class="${e.ton}">${e.html}</td><td class="cc-detail">${ciblePerf(k)}</td></tr>`;
+    });
+  });
+  h += `</tbody></table></div>`;
+  h += `<p class="cc-detail kpi-note">${EN ? "“Before”: your own figures (or your estimate) entered when you logged in. “After”: the same indicators measured in the game, at the latest mission played for each stage. Volumes (prospects, leads, revenue) depend on the period: compare rates and ratios first." : "« Avant » : vos chiffres (ou votre estimation) saisis à la connexion. « Après » : les mêmes indicateurs mesurés dans le jeu, à la dernière mission jouée de chaque étape. Les volumes (prospects, leads, CA) dépendent de la période : comparez d'abord les taux et les ratios."}</p>`;
+  h += `<div class="aa-actions">${jeu.mode === "fenetre" && !jeu.def ? `<button class="btn-secondaire btn-petit" data-aa="modifier">${EN ? "Edit my “before” figures" : "Modifier mes données « avant »"}</button>` : ""}<button class="btn-secondaire btn-petit" data-aa="csv">${EN ? "Export (CSV)" : "Exporter (CSV)"}</button></div>`;
+  return h;
+}
+function exporterAvantApres() {
+  const avant = (resultats.avant && resultats.avant.valeurs) || {};
+  const apres = valeursApres();
+  const brut = v => (Number.isFinite(v) ? String(Math.round(v * 100) / 100).replace(".", EN ? "." : ",") : "");
+  const entete = [(EN ? "Stage" : "Étape"), (EN ? "Indicator" : "Indicateur"), (EN ? "Unit" : "Unité"), (EN ? "Before" : "Avant"), (EN ? "After (game)" : "Après (jeu)"), (EN ? "Change" : "Écart"), (EN ? "Target" : "Cible")];
+  const lignes = KPI_PERF.map(k => [GROUPES_PERF[k.g].nom, k.nom, k.unite, brut(avant[k.id]), brut(apres[k.id]),
+    Number.isFinite(avant[k.id]) && Number.isFinite(apres[k.id]) ? brut(apres[k.id] - avant[k.id]) : "", ciblePerf(k)]);
+  const tete = [["Participant", resultats.nom || ""], [(EN ? "Reference period (before)" : "Période de référence (avant)"), (resultats.avant && resultats.avant.periode) || ""], [(EN ? "Profile" : "Profil"), PROFILS[resultats.profil].nom], []];
+  const csv = [...tete, entete, ...lignes].map(l => l.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
+  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" });
+  const lien = document.createElement("a");
+  lien.href = URL.createObjectURL(blob);
+  lien.download = `funnelia-${EN ? "before-after" : "avant-apres"}-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(lien); lien.click(); lien.remove();
+  setTimeout(() => URL.revokeObjectURL(lien.href), 1000);
+}
+
+// Écran de saisie « avant », proposé à la connexion (bouton Commencer) tant que rien n'est saisi
+const avantVisible = () => !$("ecran-avant").classList.contains("cache");
+function afficherSaisieAvant() {
+  jeu.mode = "menu";
+  const av = resultats.avant || { valeurs: {}, periode: "" };
+  const unite = k => ({ "%": "%", "€": "€", nb: (EN ? "number" : "nombre"), h: (EN ? "hours" : "heures"), j: (EN ? "days" : "jours"), "/4": "/ 4", pts: (EN ? "−100 to +100" : "−100 à +100") }[k.unite]);
+  const champ = k => {
+    const v = av.valeurs[k.id];
+    return `<label class="aa-champ"><span>${echapper(k.nom)}</span><span class="aa-saisie"><input type="text" inputmode="decimal" maxlength="12" data-kpi-avant="${k.id}" value="${Number.isFinite(v) ? decimal(v) : ""}" autocomplete="off" spellcheck="false"><small>${unite(k)}</small></span></label>`;
+  };
+  $("avant-periode").value = av.periode || "";
+  $("avant-formulaire").innerHTML = GROUPES_PERF.map(g => `<fieldset class="aa-bloc" style="--c:${g.couleur}"><legend>${echapper(g.nom)}</legend>${KPI_PERF.filter(k => k.g === g.cle).map(champ).join("")}</fieldset>`).join("");
+  ["hud", "manette", "indice", "minimap", "rappel-touches"].forEach(id => $(id).classList.add("cache"));
+  afficherEcran("ecran-avant");
+}
+function enregistrerSaisieAvant() {
+  const valeurs = {};
+  document.querySelectorAll("[data-kpi-avant]").forEach(inp => { const v = lireNombre(inp.value); if (v !== null) valeurs[inp.dataset.kpiAvant] = v; });
+  resultats.avant = { valeurs, periode: $("avant-periode").value.trim(), date: new Date().toLocaleDateString(LOCALE) };
+  sauverResultats();
+  message(Object.keys(valeurs).length ? (EN ? `${Object.keys(valeurs).length} “before” KPIs saved.` : `${Object.keys(valeurs).length} KPI « avant » enregistrés.`) : (EN ? "No figures entered: you can fill them in later from the dashboard." : "Aucun chiffre saisi : vous pourrez les compléter depuis le tableau de bord."), "ok", 3200);
+  afficherAccueil();
+}
+$("btn-avant-valider").addEventListener("click", () => { son("clic"); enregistrerSaisieAvant(); });
+$("btn-avant-plus-tard").addEventListener("click", () => { son("clic"); afficherAccueil(); });
 // Échange avec un commercial : comparer ses chiffres
 function choixComparaison(cle) {
   const c = COMMERCIAUX.find(x => x.cle === cle);
