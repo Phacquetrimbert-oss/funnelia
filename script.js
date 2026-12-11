@@ -6681,6 +6681,98 @@ function lancerImprevu(imp) {
 }
 
 /* ---------- F2. Déroulement : accueil, briefing, mission, bilan ---------- */
+/* Journal de quêtes : la quête principale de chaque mission est découpée en
+   étapes qui se débloquent l'une après l'autre (l'étape suivante n'apparaît
+   qu'une fois la précédente accomplie). La dernière étape est l'objectif de
+   réussite de la mission. */
+const etapeQuete = (titre, fait, progres = "") => ({ titre, fait: !!fait, progres });
+const progresQuete = (v, obj) => `${Math.min(v, obj)} / ${obj}`;
+M1.quetes = n => {
+  const p = n.p, visiteurs = M1.resultats(n).visiteurs;
+  return [
+    etapeQuete((EN ? "Build the visibility plan" : "Construire le plan de visibilité"), n.plan),
+    etapeQuete((EN ? "Hold a first conversation at the stand" : "Mener un premier échange au stand"), n.rencontres >= 1),
+    etapeQuete((EN ? "Win a first qualified prospect (meeting booked)" : "Obtenir un premier prospect qualifié (RDV fixé)"), n.contacts >= 1),
+    etapeQuete((EN ? `Win ${p.objectifContacts} qualified prospects` : `Obtenir ${p.objectifContacts} prospects qualifiés`), n.contacts >= p.objectifContacts, progresQuete(n.contacts, p.objectifContacts)),
+    etapeQuete((EN ? `Reach ${nombre(p.objectifVisiteurs)} visitors over the month` : `Atteindre ${nombre(p.objectifVisiteurs)} visiteurs sur le mois`), visiteurs >= p.objectifVisiteurs, `${nombre(visiteurs)} / ${nombre(p.objectifVisiteurs)}`)
+  ];
+};
+M2.quetes = n => {
+  const p = n.p, leads = n.leads || [];
+  return [
+    etapeQuete((EN ? "Set up the conversion system" : "Paramétrer le dispositif de conversion"), n.form),
+    etapeQuete((EN ? "Handle a first lead" : "Traiter un premier lead"), leads.some(l => ["traite", "disqualifie"].includes(l.etat))),
+    etapeQuete((EN ? "Book a first meeting" : "Fixer un premier rendez-vous"), n.rdv >= 1),
+    etapeQuete((EN ? `Qualify ${p.objectif} leads` : `Qualifier ${p.objectif} leads`), n.qualifies >= p.objectif, progresQuete(n.qualifies, p.objectif))
+  ];
+};
+M3.quetes = n => {
+  const p = n.p, comptes = n.comptes || [];
+  return [
+    etapeQuete((EN ? "Hold a first discovery call" : "Mener un premier appel de découverte"), comptes.some(a => !["a_appeler", "message"].includes(a.etat))),
+    etapeQuete((EN ? "Identify a serious lead (SQL)" : "Identifier un lead sérieux (SQL)"), comptes.some(a => a.decision === "sql")),
+    etapeQuete((EN ? "Deliver a first successful demo" : "Réussir une première démonstration"), n.rdv >= 1),
+    etapeQuete((EN ? `Deliver ${p.objectif} successful demos` : `Réussir ${p.objectif} démonstrations`), n.rdv >= p.objectif, progresQuete(n.rdv, p.objectif))
+  ];
+};
+M4.quetes = n => {
+  const p = n.p, opps = n.opps || [], signes = opps.filter(o => o.etat === "signe").length;
+  return [
+    etapeQuete((EN ? "Send a first proposal" : "Envoyer une première proposition"), opps.some(o => o.calc)),
+    etapeQuete((EN ? "Deliver a first presentation" : "Mener une première soutenance"), opps.some(o => o.soutenue)),
+    etapeQuete((EN ? "Sign a first customer" : "Signer un premier client"), signes >= 1),
+    etapeQuete((EN ? `Sign ${p.objectif} customers` : `Signer ${p.objectif} clients`), signes >= p.objectif, progresQuete(signes, p.objectif))
+  ];
+};
+M5.quetes = n => {
+  const p = n.p, clients = n.clients || [], perdus = clients.filter(c => c.parti).length;
+  const semaine = Math.min(13, Math.floor((jeu.minutes - jeu.debutMinutes) / SEMAINE) + 1);
+  const total = Math.max(1, Math.round((jeu.finMinutes - jeu.debutMinutes) / SEMAINE));
+  return [
+    etapeQuete((EN ? "Handle a first customer issue" : "Traiter un premier sujet client"), (n.evenements || []).some(e => e.etat === "traite")),
+    etapeQuete((EN ? "Secure a first renewal" : "Obtenir un premier renouvellement"), clients.some(c => c.renouvele)),
+    etapeQuete(p.churnMax === 0 ? (EN ? "Hold the quarter without losing a customer" : "Tenir le trimestre sans perdre de client") : (EN ? `Hold the quarter: at most ${p.churnMax} customer lost` : `Tenir le trimestre : au plus ${p.churnMax} client perdu`),
+      jeu.minutes >= jeu.finMinutes && perdus <= p.churnMax,
+      (EN ? `week ${Math.min(semaine, total)}/${total} · ${perdus} lost` : `semaine ${Math.min(semaine, total)}/${total} · ${perdus} perdu${perdus > 1 ? "s" : ""}`))
+  ];
+};
+
+const quete = { faits: 0, html: "" };
+function reinitialiserQuete() { quete.faits = 0; quete.html = ""; const el = $("hud-quetes"); el.innerHTML = ""; el.classList.add("cache"); }
+// Nombre d'étapes accomplies dans l'ordre (une étape n'est validée que si les précédentes le sont)
+function etapesAccomplies(liste) { const i = liste.findIndex(e => !e.fait); return i < 0 ? liste.length : i; }
+function majQuetes() {
+  const el = $("hud-quetes");
+  if (!jeu.def || !jeu.n || !jeu.def.quetes || !jeu.n.p) { el.classList.add("cache"); return; }
+  const liste = jeu.def.quetes(jeu.n);
+  const faits = Math.max(etapesAccomplies(liste), quete.faits);
+  if (faits > quete.faits && jeu.mode !== "bilan") {
+    for (let k = quete.faits; k < faits; k++) {
+      const titre = liste[k].titre, derniere = k === liste.length - 1;
+      noter("info", (EN ? `Quest: step completed, ${titre}.` : `Quête : étape accomplie, ${titre}.`));
+      setTimeout(() => {
+        if (jeu.mode === "bilan") return;
+        message(derniere ? (EN ? `Main quest completed: ${titre}!` : `Quête principale accomplie : ${titre} !`) : (EN ? `Quest step completed: ${titre}` : `Étape de quête accomplie : ${titre}`), "quete", 3600);
+        son(derniere ? "victoire" : "badge");
+      }, 400 + (k - quete.faits) * 900);
+    }
+  }
+  quete.faits = faits;
+  const termine = faits >= liste.length;
+  let html = `<div class="q-entete"><span>${termine ? (EN ? "Main quest completed" : "Quête principale accomplie") : (EN ? "Main quest" : "Quête principale")}</span><span class="q-compte">${faits} / ${liste.length}</span></div><ol class="q-liste">`;
+  liste.slice(0, faits).forEach(e => { html += `<li class="q-fait"><span class="q-puce">✓</span><span>${echapper(e.titre)}</span></li>`; });
+  if (!termine) {
+    const e = liste[faits];
+    html += `<li class="q-cours"><span class="q-puce">▸</span><span>${echapper(e.titre)}</span>${e.progres ? `<span class="q-progres">${echapper(e.progres)}</span>` : ""}</li>`;
+    const restent = liste.length - faits - 1;
+    if (restent > 0) html += `<li class="q-masque"><span class="q-puce">?</span><span>${restent > 1 ? (EN ? `${restent} steps still to discover` : `${restent} étapes encore à découvrir`) : (EN ? "1 step still to discover" : "1 étape encore à découvrir")}</span></li>`;
+  }
+  html += `</ol>`;
+  if (termine) html += `<div class="q-suite">${EN ? "Target reached. Keep going to aim for more stars." : "Objectif atteint. Continuez pour viser plus d'étoiles."}</div>`;
+  if (html !== quete.html) { el.innerHTML = html; quete.html = html; }
+  el.classList.remove("cache");
+}
+
 const NIVEAUX = [M1, M2, M3, M4, M5];
 const PROFILS = {
   terrain: { nom: (EN ? "Field" : "Terrain"), description: (EN ? "Field sales rep: you meet your customers face to face in the client rooms on the floor (demos, presentations, business reviews). You read body language, but each in-person meeting takes time and a room." : "Commercial terrain : vous recevez vos clients en face à face dans les salons clients de l'étage (démonstrations, soutenances, revues d'activité). Vous lisez le non-verbal, mais chaque rendez-vous présentiel mobilise du temps et une salle.") },
@@ -6975,6 +7067,7 @@ function libelleHeritage(her) {
 
 function lancerNiveau(i) {
   annulerSuiteAuto();
+  reinitialiserQuete();
   enregistrerAbandon();
   viderNiveau();
   const def = NIVEAUX[i];
@@ -7756,6 +7849,7 @@ function boucle() {
 
   if (jeu.def && jeu.n && ["jeu", "dialogue", "fenetre", "pause", "briefing"].includes(jeu.mode) && jeu.def.hud) {
     jeu.def.hud(jeu.n);
+    majQuetes();
     hudTunnel(jeu.def.tunnel ? jeu.def.tunnel(jeu.n) : null);
     surveillerTunnel();
   }
@@ -7960,7 +8054,7 @@ function ouvrirAide() {
 }
 
 /* ---------- G4. Notifications empilées ---------- */
-const ICONES_TOAST = { ok: "✓", ko: "!", alerte: "•", info: "i", badge: "★" };
+const ICONES_TOAST = { ok: "✓", ko: "!", alerte: "•", info: "i", badge: "★", quete: "◆" };
 function message(texte, type = "", duree = 2800) {
   const zone = $("toasts");
   const existant = [...zone.children].find(t => t.dataset.texte === texte);

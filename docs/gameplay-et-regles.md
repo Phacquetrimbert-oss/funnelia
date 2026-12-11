@@ -110,8 +110,8 @@ Trois boucles s'emboîtent, de la seconde à la séance.
 
 | Boucle | Durée | Ce que fait le joueur | Ce qu'il reçoit |
 |---|---|---|---|
-| **Action** | quelques secondes | Lit un badge, une fiche CRM ou un signal non verbal ; choisit une réponse parmi 3 ou 4 ; règle un budget ou une offre | Un retour immédiat : ✓, « à revoir » ou erreur ; la jauge de confiance du client ; le mini-tunnel de la mission ; le temps qui passe |
-| **Mission** | une séance (20 à 30 min) | Atteint un objectif chiffré dans un temps simulé | Un bilan : score sur 100, étoiles, KPI réels de l'étape, compétences mobilisées, journal des décisions, « à retenir » |
+| **Action** | quelques secondes | Lit un badge, une fiche CRM ou un signal non verbal ; choisit une réponse parmi 3 ou 4 ; règle un budget ou une offre | Un retour immédiat : ✓, « à revoir » ou erreur ; la jauge de confiance du client ; le mini-tunnel de la mission ; le temps qui passe ; l'étape de quête suivante quand la précédente est accomplie |
+| **Mission** | une séance (20 à 30 min) | Accomplit la quête principale (des étapes qui se débloquent l'une après l'autre jusqu'à l'objectif chiffré) dans un temps simulé | Un bilan : score sur 100, étoiles, KPI réels de l'étape, compétences mobilisées, journal des décisions, « à retenir » |
 | **Progression** | plusieurs séances | Enchaîne les 4 étapes et la mission bonus, en profil terrain ou sédentaire, en exigence standard ou confirmé | Sa position dans le tunnel (0 à 100), la durée de vie projetée de ses clients (CLV), des badges, un classement, un certificat |
 
 **Le cycle d'une mission** : Accueil → Briefing (situation, objectif chiffré, critères) → Mission (observer → agir → retour) → Bilan → (mission réussie : briefing de l'étape suivante, automatiquement) ou Accueil.
@@ -253,6 +253,28 @@ L'accueil affiche ensuite :
 - le **tableau de bord d'équipe** (touche K) : chiffre d'affaires, prévisionnel, marge, rentabilité et tunnel, comparés à sept commerciaux.
 
 L'**export CSV** (onglet Historique) donne une ligne par mission jouée, abandons compris, pour le formateur.
+
+### 5.12 Le journal de quêtes
+
+Inspiré des jeux d'aventure à quêtes, chaque mission est une **quête principale** découpée en 3 à 5 étapes. Le **journal de quêtes** (en haut à gauche, sous l'objectif de la mission) affiche les étapes accomplies (✓), l'étape en cours (▸) avec sa progression chiffrée, et le nombre d'étapes encore cachées (?).
+
+**Règles.**
+
+- Les étapes se débloquent **dans l'ordre** : l'étape suivante n'apparaît qu'une fois l'étape en cours accomplie. Si plusieurs étapes sont remplies en même temps, elles se valident l'une après l'autre.
+- Chaque étape accomplie déclenche un message (« Étape de quête accomplie : … ») et un son, et s'inscrit au journal de mission (visible dans le bilan).
+- Une étape accomplie le reste, même si la situation change ensuite.
+- La **dernière étape est le critère de réussite** de la mission. Quand elle est atteinte, le journal affiche « Quête principale accomplie » et invite à continuer pour viser plus d'étoiles : la mission se termine toujours à la fin du temps simulé (ou quand tous les dossiers sont traités, missions 3 et 4).
+- Les premières étapes ne rapportent pas de points à elles seules : elles guident le joueur vers les gestes clés de l'étape du tunnel, dans le bon ordre. Le score reste calculé comme indiqué en 5.10.
+
+| Mission | Étapes de la quête principale (dans l'ordre) |
+|---|---|
+| 1 · Prospection | Construire le plan de visibilité → Mener un premier échange au stand → Obtenir un premier prospect qualifié (RDV fixé) → Obtenir 5 prospects qualifiés (7 en confirmé) → Atteindre 1 800 visiteurs sur le mois (2 000 en confirmé) |
+| 2 · Captation | Paramétrer le dispositif de conversion → Traiter un premier lead → Fixer un premier rendez-vous → Qualifier 8 leads (10 en confirmé) |
+| 3 · Qualification | Mener un premier appel de découverte → Identifier un lead sérieux (SQL) → Réussir une première démonstration → Réussir 2 démonstrations (3 en confirmé) |
+| 4 · Closing | Envoyer une première proposition → Mener une première soutenance → Signer un premier client → Signer 2 clients (3 en confirmé) |
+| Bonus · Fidélisation | Traiter un premier sujet client → Obtenir un premier renouvellement → Tenir le trimestre avec au plus 1 client perdu (aucun en confirmé) |
+
+**Intention pédagogique.** Le découpage en quêtes rend visible la **séquence métier** de chaque étape du tunnel (préparer, premier contact, première conversion, volume) et donne au joueur un objectif proche et atteignable à tout moment, au lieu d'un seul objectif chiffré lointain.
 
 ---
 

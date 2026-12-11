@@ -50,6 +50,24 @@ Dans votre profil (lien « Modifier » sur l'accueil), cochez **« Parcours ench
 
 Le briefing vous indique ce dont vous héritez. Ce qu'on rate en amont se paie en aval.
 
+## Les quêtes
+
+Chaque mission est une **quête principale** découpée en étapes. Le **journal de quêtes**, en haut à gauche de l'écran, affiche :
+
+- les étapes déjà accomplies (✓) ;
+- l'étape en cours (▸), avec sa progression chiffrée quand il y en a une (par exemple « 2 / 5 ») ;
+- le nombre d'étapes encore à découvrir (?).
+
+L'étape suivante ne se dévoile qu'une fois la précédente accomplie, avec un message « Étape de quête accomplie ». La **dernière étape est l'objectif de réussite** de la mission : quand elle est atteinte, la quête principale est accomplie. Continuez alors jusqu'à la fin de la mission pour gagner plus d'étoiles.
+
+| Mission | Étapes de la quête principale (dans l'ordre) |
+|---|---|
+| 1 · Prospection | Construire le plan de visibilité → Mener un premier échange au stand → Obtenir un premier prospect qualifié (RDV fixé) → Obtenir 5 prospects qualifiés (7 en confirmé) → Atteindre 1 800 visiteurs sur le mois (2 000 en confirmé) |
+| 2 · Captation | Paramétrer le dispositif de conversion → Traiter un premier lead → Fixer un premier rendez-vous → Qualifier 8 leads (10 en confirmé) |
+| 3 · Qualification | Mener un premier appel de découverte → Identifier un lead sérieux (SQL) → Réussir une première démonstration → Réussir 2 démonstrations (3 en confirmé) |
+| 4 · Closing | Envoyer une première proposition → Mener une première soutenance → Signer un premier client → Signer 2 clients (3 en confirmé) |
+| Bonus · Fidélisation | Traiter un premier sujet client → Obtenir un premier renouvellement → Tenir le trimestre avec au plus 1 client perdu (aucun en confirmé) |
+
 ## Comment on joue
 
 - **Observer** : badge du visiteur, fiche CRM, réactions du client.
