@@ -4566,7 +4566,7 @@ const M2 = {
     ]);
   },
   panneau(n) {
-    if (!n.form) return (EN ? `<div class="pm-vide">Setting up the conversion system.</div>` : `<div class="pm-vide">Paramétrage du dispositif de conversion en cours.</div>`);
+    if (!n.form) return (EN ? `<div class="pm-vide">Léa is waiting for your website settings.</div>` : `<div class="pm-vide">Léa attend tes réglages du site.</div>`);
     const t = jeu.minutes - jeu.debutMinutes;
     const nouveaux = n.leads.filter(l => l.etat === "nouveau").sort((a, b) => a.arrivee - b.arrivee);
     const traites = n.leads.filter(l => ["traite", "perdu", "refroidi", "disqualifie"].includes(l.etat));
@@ -4638,39 +4638,24 @@ const M2 = {
   }
 };
 
+// Réglage du site en conversation avec Léa (marketing), dans le jeu : plus de formulaire à remplir.
 function ouvrirParametrage(n) {
-  const forms = Object.entries(FORMULAIRES).map(([k, f]) => (EN ? `
-    <label class="choix-carte"><input type="radio" name="form" value="${k}"><span class="cc-corps"><span class="cc-titre">${f.nom}</span><span class="cc-detail">${f.detail}</span><span class="cc-chiffres">Observed completion rate: <strong>${pourcentPrecis(f.taux * 100)}</strong></span></span></label>` : `
-    <label class="choix-carte"><input type="radio" name="form" value="${k}"><span class="cc-corps"><span class="cc-titre">${f.nom}</span><span class="cc-detail">${f.detail}</span><span class="cc-chiffres">Taux de remplissage observé : <strong>${pourcentPrecis(f.taux * 100)}</strong></span></span></label>`)).join("");
-  const ctas = Object.entries(CTAS).map(([k, c]) => `
-    <label class="choix-carte"><input type="radio" name="cta" value="${k}"><span class="cc-corps"><span class="cc-titre">${c.nom}</span><span class="cc-detail">${c.detail}</span></span></label>`).join("");
-  ouvrirFenetre({
-    titre: (EN ? "Conversion system set-up" : "Paramétrage du dispositif de conversion"),
-    sousTitre: (EN ? "Lead capture · website forms and calls to action" : "Intérêt · formulaires et appels à l'action du site"),
-    large: true,
-    fermable: false,
-    corps: (EN ? `
-      <p class="fen-intro">${nombre(VISITEURS_SITE)} visitors are expected on the website this month. Content production budget (guide, white paper, case study, webinar): ${euros(COUT_CONTENUS)}.</p>
-      <h4>Download form</h4><div class="choix-grille trois">${forms}</div>
-      <h4>Website calls to action</h4><div class="choix-grille trois">${ctas}</div>` : `
-      <p class="fen-intro">${nombre(VISITEURS_SITE)} visiteurs sont attendus sur le site ce mois-ci. Budget de production des contenus (guide, livre blanc, étude de cas, webinaire) : ${euros(COUT_CONTENUS)}.</p>
-      <h4>Formulaire de téléchargement</h4><div class="choix-grille trois">${forms}</div>
-      <h4>Appels à l'action du site</h4><div class="choix-grille trois">${ctas}</div>`),
-    boutons: [{ label: (EN ? "Confirm and open the CRM" : "Valider et ouvrir le CRM"), classe: "btn-principal", id: "btn-valider-param", action: () => validerParametrage(n) }],
-    onOuverture: racine => {
-      lierCartesChoix(racine);
-      const maj = () => { $("btn-valider-param").disabled = !(racine.querySelector('input[name="form"]:checked') && racine.querySelector('input[name="cta"]:checked')); };
-      racine.addEventListener("change", maj);
-      maj();
-    }
+  const lea = employe("marketing");
+  const focus = lea && lea.mesh.visible && lea.etage === joueur.etage ? lea.mesh : null;
+  const inter = interlocuteurCollegue("marketing");
+  const questionCta = () => ouvrirEntretien({
+    interlocuteur: inter, canal: (EN ? "Website set-up" : "Réglage du site"), focus,
+    texte: (EN ? "“Got it. And what do we put on the website pages to get visitors to leave their details?”" : "« C'est noté. Et sur les pages du site, on met quoi pour que les visiteurs laissent leurs coordonnées ? »"),
+    choix: melangerChoix(Object.entries(CTAS).map(([k, c]) => ({ label: (EN ? `${c.nom}: ${c.detail}` : `${c.nom} : ${c.detail}`), action: () => { n.cta = k; fermerEntretien(); appliquerParametrage(n); } })))
+  });
+  ouvrirEntretien({
+    interlocuteur: inter, canal: (EN ? "Website set-up" : "Réglage du site"), focus,
+    texte: (EN ? `“Hi! ${nombre(VISITEURS_SITE)} visitors are expected on the website this month, and our content is ready (guide, white paper, case study, webinar). Which download form do I switch on?”` : `« Salut ! ${nombre(VISITEURS_SITE)} visiteurs sont attendus sur le site ce mois-ci, et nos contenus sont prêts (guide, livre blanc, étude de cas, webinaire). J'active quel formulaire de téléchargement ? »`),
+    choix: melangerChoix(Object.entries(FORMULAIRES).map(([k, f]) => ({ label: (EN ? `${f.nom}: ${f.detail} (completion rate ${pourcentPrecis(f.taux * 100)})` : `${f.nom} : ${f.detail} (taux de remplissage ${pourcentPrecis(f.taux * 100)})`), action: () => { n.form = k; questionCta(); } })))
   });
 }
 
-function validerParametrage(n) {
-  const racine = $("fenetre-corps");
-  n.form = racine.querySelector('input[name="form"]:checked').value;
-  n.cta = racine.querySelector('input[name="cta"]:checked').value;
-  fermerFenetre();
+function appliquerParametrage(n) {
   const f = FORMULAIRES[n.form], c = CTAS[n.cta];
   n.leadsGeneres = Math.round(VISITEURS_SITE * f.taux * c.coef);
   if (n.form === "equilibre") reussite((EN ? "Balanced form: good compromise between volume and qualification." : "Formulaire équilibré : bon compromis entre volume et qualification."), "ciblage", { silencieux: true, muet: true });
@@ -6602,7 +6587,7 @@ M1.quetes = n => {
 M2.quetes = n => {
   const p = n.p, leads = n.leads || [];
   return [
-    etapeQuete((EN ? "Set up the conversion system" : "Paramétrer le dispositif de conversion"), n.form),
+    etapeQuete((EN ? "Set up the website with Léa (form and calls to action)" : "Régler le site avec Léa (formulaire et appels à l'action)"), n.form),
     etapeQuete((EN ? "Handle a first lead" : "Traiter un premier lead"), leads.some(l => ["traite", "disqualifie"].includes(l.etat))),
     etapeQuete((EN ? "Book a first meeting" : "Fixer un premier rendez-vous"), n.rdv >= 1),
     etapeQuete((EN ? `Qualify ${p.objectif} leads` : `Qualifier ${p.objectif} leads`), n.qualifies >= p.objectif, progresQuete(n.qualifies, p.objectif))

@@ -270,7 +270,7 @@ Inspiré des jeux d'aventure à quêtes, chaque mission est une **quête princip
 | Mission | Étapes de la quête principale (dans l'ordre) |
 |---|---|
 | 1 · Prospection | Lire un badge et aborder un visiteur de la cible → Obtenir un premier prospect qualifié (RDV fixé) → Obtenir 5 prospects qualifiés (7 en confirmé) |
-| 2 · Captation | Paramétrer le dispositif de conversion → Traiter un premier lead → Fixer un premier rendez-vous → Qualifier 8 leads (10 en confirmé) |
+| 2 · Captation | Régler le site avec Léa (formulaire et appels à l'action) → Traiter un premier lead → Fixer un premier rendez-vous → Qualifier 8 leads (10 en confirmé) |
 | 3 · Qualification | Mener un premier appel de découverte → Identifier un lead sérieux (SQL) → Réussir une première démonstration → Réussir 2 démonstrations (3 en confirmé) |
 | 4 · Closing | Envoyer une première proposition → Mener une première soutenance → Signer un premier client → Signer 2 clients (3 en confirmé) |
 | Bonus · Fidélisation | Traiter un premier sujet client → Obtenir un premier renouvellement → Tenir le trimestre avec au plus 1 client perdu (aucun en confirmé) |
@@ -313,7 +313,7 @@ Inspiré des jeux d'aventure à quêtes, chaque mission est une **quête princip
 
 ### Mission 2 · Captation (Prospect → Lead)
 
-**Contexte.** La campagne a amené 2 400 visiteurs sur le site. Léa Chevalier vous demande de paramétrer le dispositif de conversion, puis de traiter les leads entrants du lundi au jeudi.
+**Contexte.** La campagne a amené 2 400 visiteurs sur le site. Dès le début de la mission, Léa Chevalier (marketing) vient vous demander comment régler le site, puis vous traitez de traiter les leads entrants du lundi au jeudi.
 
 **Objectif.**
 
@@ -324,7 +324,7 @@ Inspiré des jeux d'aventure à quêtes, chaque mission est une **quête princip
 
 **Déroulé.**
 
-1. **Paramétrage.** Choisir la longueur du formulaire (court : beaucoup de leads mais peu d'informations ; équilibré : bon compromis ; long, 12 champs : beaucoup d'abandons) et le type d'appels à l'action (un seul « Demander une démo », ou des contenus gradués : guide, étude de cas, webinaire, démonstration).
+1. **Réglage du site, en conversation avec Léa.** Plus de formulaire à remplir : Léa pose deux questions dans le jeu. Elle demande d'abord la longueur du formulaire (court : beaucoup de leads mais peu d'informations ; équilibré : bon compromis ; long, 12 champs : beaucoup d'abandons), puis le type d'appels à l'action (un seul « Demander une démo », ou des contenus gradués : guide, étude de cas, webinaire, démonstration).
 2. **Leads entrants.** Ils arrivent dans le CRM au fil des jours. Pour chacun, le joueur lit la source, les pages consultées et le message, estime la **maturité** et choisit le traitement :
 
 | Maturité du lead | Bon traitement |

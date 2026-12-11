@@ -63,7 +63,7 @@ L'étape suivante ne se dévoile qu'une fois la précédente accomplie, avec un 
 | Mission | Étapes de la quête principale (dans l'ordre) |
 |---|---|
 | 1 · Prospection | Lire un badge et aborder un visiteur de la cible → Obtenir un premier prospect qualifié (RDV fixé) → Obtenir 5 prospects qualifiés (7 en confirmé) |
-| 2 · Captation | Paramétrer le dispositif de conversion → Traiter un premier lead → Fixer un premier rendez-vous → Qualifier 8 leads (10 en confirmé) |
+| 2 · Captation | Régler le site avec Léa (formulaire et appels à l'action) → Traiter un premier lead → Fixer un premier rendez-vous → Qualifier 8 leads (10 en confirmé) |
 | 3 · Qualification | Mener un premier appel de découverte → Identifier un lead sérieux (SQL) → Réussir une première démonstration → Réussir 2 démonstrations (3 en confirmé) |
 | 4 · Closing | Envoyer une première proposition → Mener une première soutenance → Signer un premier client → Signer 2 clients (3 en confirmé) |
 | Bonus · Fidélisation | Traiter un premier sujet client → Obtenir un premier renouvellement → Tenir le trimestre avec au plus 1 client perdu (aucun en confirmé) |
