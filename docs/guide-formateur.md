@@ -84,4 +84,3 @@ L'onglet **Classement** compare les participants qui ont joué **sur le même po
 - **Les résultats restent dans le navigateur du poste.** Ils ne sont envoyés nulle part. Changer d'ordinateur, de navigateur, ou jouer en navigation privée repart de zéro.
 - **Exportez avant d'effacer.** Le bouton « Effacer » de l'historique supprime définitivement les résultats de ce poste.
 - **Accessibilité** : tout se joue au clavier ; les Paramètres proposent un texte plus grand, des animations réduites, une vue stable (sans balancement de la marche), l'inversion de l'axe vertical et le réglage du champ de vision.
-- **Données fictives** : entreprises, personnes et chiffres sont inventés ; vous pouvez le rappeler aux participants.

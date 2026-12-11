@@ -66,7 +66,7 @@ Sommaire :
 
 ### L'entreprise
 
-**Novaborne** (fictive) édite **Novaborne One**, un logiciel de gestion commerciale pour les PME de 20 à 250 salariés : CRM, devis, relances, facturation. Elle occupe un immeuble de trois niveaux sur l'esplanade de La Défense (accueil et forum au rez-de-chaussée, plateau commercial et salons clients au R+1, direction au R+2).
+**Novaborne** édite **Novaborne One**, un logiciel de gestion commerciale pour les PME de 20 à 250 salariés : CRM, devis, relances, facturation. Elle occupe un immeuble de trois niveaux sur l'esplanade de La Défense (accueil et forum au rez-de-chaussée, plateau commercial et salons clients au R+1, direction au R+2).
 
 ### L'offre (catalogue du jeu)
 
@@ -769,4 +769,4 @@ Les résultats du jeu vidéo s'exportent en CSV (onglet Historique) ; ceux du pl
 
 ---
 
-*NovaTeur · contenu sous licence CC BY-SA 4.0. Entreprises, personnes et données fictives.*
+*NovaTeur · contenu sous licence CC BY-SA 4.0.*

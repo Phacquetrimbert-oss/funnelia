@@ -83,9 +83,9 @@ Les contributions sont bienvenues : corrections, traductions, nouvelles situatio
 - **Contenus** (`textes/`, `docs/`, ce README) : [CC BY-SA 4.0](LICENSE-CONTENUS). Vous pouvez les réutiliser et les adapter en citant « NovaTeur, les contributeurs de NovaTeur » et en partageant vos adaptations sous la même licence.
 - **Éléments de tiers** (Three.js, police Inter, personnages 3D) : leur propre licence, détaillée dans [CREDITS.md](CREDITS.md).
 
-## Données fictives
+## Données
 
-Novaborne, ses produits, ses clients, ses concurrents et toutes les personnes du jeu sont **inventés**. Toute ressemblance avec une entreprise ou une personne réelle serait fortuite. Le jeu ne collecte aucune donnée : la progression reste dans le navigateur du joueur (`localStorage`) et ne quitte l'ordinateur que si le joueur exporte lui-même le CSV.
+Le jeu ne collecte aucune donnée : la progression reste dans le navigateur du joueur (`localStorage`) et ne quitte l'ordinateur que si le joueur exporte lui-même le CSV.
 
 ## Contact
 
@@ -96,6 +96,6 @@ Novaborne, ses produits, ses clients, ses concurrents et toutes les personnes du
 
 ## In English
 
-**NovaTeur** is a 3D B2B sales conversion simulator (French and English). As a sales rep at Novaborne, a fictional software company, you move contacts through the funnel: Prospect → Lead → Opportunity → Customer, then retain them. Play online (link above, or [watch the 5-minute demo](https://phacquetrimbert-oss.github.io/funnelia/?demo)) or download the repository and double-click `index.html`: it runs offline, with no server. Switch to English with the **EN** button on the home screen.
+**NovaTeur** is a 3D B2B sales conversion simulator (French and English). As a sales rep at Novaborne, you move contacts through the funnel: Prospect → Lead → Opportunity → Customer, then retain them. Play online (link above, or [watch the 5-minute demo](https://phacquetrimbert-oss.github.io/funnelia/?demo)) or download the repository and double-click `index.html`: it runs offline, with no server. Switch to English with the **EN** button on the home screen.
 
-Code under the MIT licence, content (`textes/`, `docs/`, README) under CC BY-SA 4.0, third-party assets listed in CREDITS.md. All companies and people in the game are fictional.
+Code under the MIT licence, content (`textes/`, `docs/`, README) under CC BY-SA 4.0, third-party assets listed in CREDITS.md.
